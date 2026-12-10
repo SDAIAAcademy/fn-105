@@ -1,0 +1,35 @@
+{
+ "__frame__": {
+  "columns": [
+   "kind",
+   "where",
+   "auc_before",
+   "auc_after"
+  ],
+  "index": [
+   0,
+   1,
+   2
+  ],
+  "data": [
+   [
+    "target",
+    "parts_ordered_after_visit is recorded after the first visit",
+    0.979,
+    0.911
+   ],
+   [
+    "duplicate",
+    "tickets exported twice sit on both sides of a random split",
+    0.911,
+    0.805
+   ],
+   [
+    "temporal",
+    "tech_repeat_rate uses later tickets and the label; the split is random in time",
+    0.805,
+    0.757
+   ]
+  ]
+ }
+}

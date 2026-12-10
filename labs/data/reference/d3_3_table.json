@@ -1,0 +1,27 @@
+{
+ "__frame__": {
+  "columns": [
+   "without the policy",
+   "with the policy"
+  ],
+  "index": [
+   "supported",
+   "abstained",
+   "unsupported"
+  ],
+  "data": [
+   [
+    5,
+    17
+   ],
+   [
+    4,
+    0
+   ],
+   [
+    11,
+    3
+   ]
+  ]
+ }
+}

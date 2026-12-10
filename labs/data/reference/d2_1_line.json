@@ -1,0 +1,1 @@
+"Take the random forest forward: AUC 0.789 over five folds (spread 0.011). The gap to the logistic regression is 0.005, no larger than the spread, and the random forest is ahead in 2 of 5 folds."

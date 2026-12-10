@@ -1,0 +1,3 @@
+model,harness,tasks,full_completions,partial_score,source
+claude-3-7-sonnet-20250219,OpenHands CodeAct 0.28.1,175,46,36.41,https://github.com/TheAgentCompany/experiments/tree/main/evaluation/1.0.0/20250510_OpenHands-0.28.1-sonnet-20250219
+claude-3-7-sonnet,OpenHands-Versa,175,54,40.18,https://github.com/TheAgentCompany/experiments/tree/main/evaluation/1.0.0/20250614_OpenHands-Versa-claude-3.7-sonnet

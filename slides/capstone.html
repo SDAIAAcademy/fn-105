@@ -1,0 +1,125 @@
+<section class="slide title" id="title" data-auto="title">
+  <aside class="notes"><p>Today is theirs: keep your own talking to the opening and the closing. Confirm the running order and the setup first: each participant must be able to open their public repository on this screen and rerun one notebook cell. The supervised AI-off check (scenario items on splits, leakage, metrics, tokens and model limits) is held separately; its items are not in this repository.</p></aside>
+</section>
+
+<section class="slide" id="agenda" data-label="Agenda">
+  <div class="kicker">Capstone</div>
+  <h2>How the day runs</h2>
+  <div class="agenda">
+    <div class="item now"><div><b>The brief and the last hours of work</b><small>the report, the behaviour sheet, the README with measured results</small></div></div>
+    <div class="item"><div><b>Defences</b><small>each one timed: present, then rerun one experiment</small></div></div>
+    <div class="item"><div><b>Review and closing</b><small>the trainer's review, the follow-up task, what next</small></div></div>
+  </div>
+  <aside class="notes"><p>Most of the capstone hours are working time on the repository, with the trainer circulating. Defences take ten minutes each. Breaks are not slides: press B.</p></aside>
+</section>
+
+<section class="slide" id="the-brief" data-label="The brief" data-lo="LO2 LO3 LO4 LO5 LO6">
+  <div class="kicker">The brief</div>
+  <h2>Two questions from Rukn's installation service, answered with measurements</h2>
+  <div class="cols cols-2">
+    <div class="card c-teal"><h4>A modelling report</h4><p class="small">Which installation appointments will be rescheduled? 4,000 synthetic appointments, a new cost table.</p><p class="small mb0">A baseline, two models over five folds, a threshold from the costs, a leakage check, error by group.</p></div>
+    <div class="card c-purple"><h4>A behaviour sheet</h4><p class="small">Can one language model be trusted with warranty questions?</p><p class="small mb0">Tokens, agreement over repeated runs, recall by position, unsupported answers. Every line cites logged runs.</p></div>
+  </div>
+  <div class="callout tip mt"><b>Submitted as a public repository.</b> Its README reports the measured results and what each number does not show. The brief and the templates are in <code>labs/capstone</code>.</div>
+  <aside class="notes"><p>AI-full: assistants are allowed for the capstone, which is why it is defended live. The export has one column that must be questioned (reschedule_reason_code, recorded after the outcome); do not say which. Participants new to public repositories use the upload route in the brief.</p></aside>
+</section>
+
+<section class="slide" id="rubric" data-label="The rubric">
+  <div class="kicker">How the repository is scored</div>
+  <h2>The rubric</h2>
+  <div class="bars">
+    <div class="row"><span>Modelling and validation</span><div class="bar c-teal" style="--w:100%"></div><span class="val">30%</span></div>
+    <div class="row"><span>Leakage and threshold</span><div class="bar c-cyan" style="--w:83%"></div><span class="val">25%</span></div>
+    <div class="row"><span>Language model behaviour sheet</span><div class="bar c-coral" style="--w:83%"></div><span class="val">25%</span></div>
+    <div class="row"><span>Honesty of claims</span><div class="bar c-purple" style="--w:67%"></div><span class="val">20%</span></div>
+  </div>
+  <div class="callout tip mt"><b>A claim without a logged number is a plan, not a result.</b> Every figure in the README points to a cell or a run that produced it.</div>
+  <aside class="notes"><p>Full marks, criterion by criterion: a baseline, two models, the spread over folds and the test set opened once; every column checked for when it is known, with the score before and after, and a threshold table with its expected cost; four measured behaviours with counts and cited runs; a README that says what each number supports and what it does not, with subgroup errors and small counts stated.</p></aside>
+</section>
+
+<section class="slide" id="assessment" data-label="Assessment">
+  <div class="kicker">The course mark</div>
+  <h2>Three parts, and two conditions to pass</h2>
+  <div class="cols cols-3">
+    <div class="stat center"><div class="big">30%</div><div class="lbl">supervised AI-off check: splits, leakage, metrics, tokens, model limits</div></div>
+    <div class="stat center"><div class="big">50%</div><div class="lbl">the capstone repository, by the rubric</div></div>
+    <div class="stat center"><div class="big">20%</div><div class="lbl">the defence of one result</div></div>
+  </div>
+  <div class="callout note mt"><b>To pass.</b> 70% overall, and at least 60% on the AI-off check.</div>
+  <aside class="notes"><p>The AI-off check is supervised and individual. Its floor of 60% means a strong repository cannot carry someone who cannot reason about a split or a leak without help.</p></aside>
+</section>
+
+<section class="slide" id="format" data-label="Format">
+  <div class="kicker">Format</div>
+  <h2>10 minutes for each defence</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>1 · Two results · 6 minutes</h4><p class="small mb0">The model you chose and the threshold, then the behaviour sheet. For each: the number, how it was measured, what it does not show.</p></div>
+    <div class="card c-cyan"><h4>2 · Rerun · 2 minutes</h4><p class="small mb0">The assessor names one experiment. You rerun it from your repository on this screen.</p></div>
+    <div class="card c-coral"><h4>3 · One number · 2 minutes</h4><p class="small mb0">The assessor selects a number from your README. You explain where it comes from and what would change it.</p></div>
+  </div>
+  <div class="callout note mt"><b>Authenticity.</b> Run logs with seeds and the moment of each run are in the repository. A number that cannot be rerun or explained does not count.</div>
+  <aside class="notes"><p>The catalog gives ten minutes for the defence and requires the live rerun and the explained number; the split into six and four minutes is this build's decision. Choose the experiment to rerun before the participant starts, from their README, and prefer one that takes under a minute (a threshold table, a subgroup table, one logged-run count).</p></aside>
+</section>
+
+<section class="slide order" id="running-order" data-label="Running order">
+  <div class="kicker">Running order</div>
+  <h2>Who defends when</h2>
+  <table class="t small">
+    <tr><th>#</th><th>Participant</th><th>Repository</th></tr>
+    <tr><td>1</td><td><input placeholder="name"></td><td><input placeholder="repository"></td></tr>
+    <tr><td>2</td><td><input placeholder="name"></td><td><input placeholder="repository"></td></tr>
+    <tr><td>3</td><td><input placeholder="name"></td><td><input placeholder="repository"></td></tr>
+    <tr><td>4</td><td><input placeholder="name"></td><td><input placeholder="repository"></td></tr>
+    <tr><td>5</td><td><input placeholder="name"></td><td><input placeholder="repository"></td></tr>
+    <tr><td>6</td><td><input placeholder="name"></td><td><input placeholder="repository"></td></tr>
+    <tr><td>7</td><td><input placeholder="name"></td><td><input placeholder="repository"></td></tr>
+    <tr><td>8</td><td><input placeholder="name"></td><td><input placeholder="repository"></td></tr>
+  </table>
+  <aside class="notes"><p>Type the names in at the start; the fields can be edited live and are not saved, so keep the list in your notes too.</p></aside>
+</section>
+
+<section class="slide dark" id="final-prep" data-label="Before the first defence">
+  <div class="kicker">Before the first defence</div>
+  <h1>Final check · 20 minutes</h1>
+  <div class="timer" data-minutes="20"></div>
+  <p class="lead">Open your repository on this screen, rerun one cell, and read your README as a stranger would.</p>
+  <aside class="notes"><p>Press T to start the timer. Breaks are not slides: press B when the room needs one.</p></aside>
+</section>
+
+<section class="slide dark presenting" id="now-presenting" data-label="Now defending">
+  <div class="kicker center">Now defending</div>
+  <div class="center"><input placeholder="Participant · repository"></div>
+  <div class="timers mt">
+    <div><h3>Two results</h3><div class="timer" data-minutes="6"></div></div>
+    <div><h3>Rerun and one number</h3><div class="timer" data-minutes="4"></div></div>
+  </div>
+  <aside class="notes"><p>Type the participant's name and press T to start the timers. Reuse this slide for every participant. Score against the rubric during the first timer and the defence during the second.</p></aside>
+</section>
+
+<section class="slide" id="review" data-label="Trainer review">
+  <div class="kicker">Trainer review</div>
+  <h2>What the defences showed</h2>
+  <div class="cols cols-3">
+    <div class="card c-teal"><h4>Strongest patterns</h4><p class="small mb0">What several repositories got right.</p></div>
+    <div class="card c-coral"><h4>Common gaps</h4><p class="small mb0">What most would fix next.</p></div>
+    <div class="card c-purple"><h4>One surprise</h4><p class="small mb0">Something nobody expected.</p></div>
+  </div>
+  <aside class="notes"><p>Fill these in from your scoring notes during the last break. Name repositories for strengths; keep gaps anonymous. Usual gaps: a test set opened more than once, a subgroup rate without its count, a behaviour-sheet line without runs.</p></aside>
+</section>
+
+<section class="slide" id="what-next" data-label="After the course">
+  <div class="kicker">After the course</div>
+  <h2>Keep going</h2>
+  <ul class="bullets">
+    <li><b>The follow-up task:</b> repeat the modelling report on the product returns dataset in <code>labs/followup</code> and add its results table to your repository</li>
+    <li><b>Next in the foundations:</b> FN-106 Responsible Data and AI Practice in the Kingdom decides which data may reach a hosted model</li>
+    <li><b>Then the tracks:</b> AE-203 Building Applications on Language Models starts from today's tokens, context and logged runs</li>
+  </ul>
+  <aside class="notes"><p>The follow-up task is tracked: agree the date with the group before they leave. FN-106 names this course as a prerequisite, and AE-203 does too.</p></aside>
+</section>
+
+<section class="slide dark" id="thanks" data-label="Thank you">
+  <div class="kicker">SDAIA Academy</div>
+  <h1>Thank you</h1>
+  <p class="lead">How Machine Learning and Language Models Work</p>
+</section>

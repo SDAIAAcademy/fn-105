@@ -1,0 +1,813 @@
+{
+  "$schema": "https://sdaiaacademy.github.io/engine/schemas/course.schema.json",
+  "engine": "1",
+  "id": "fn-105",
+  "code": "FN-105",
+  "version": "2027.1.0",
+  "lang": "en",
+  "title": {
+    "en": "How Machine Learning and Language Models Work",
+    "ar": "كيف يعمل تعلم الآلة والنماذج اللغوية"
+  },
+  "tagline": "Train, validate and question a model on 5,000 repair tickets, then measure a language model before trusting it",
+  "description": "Participants find out how models are made and where they fail by doing the work in small steps. The case is the after-sales service of a fictional home-appliance retailer. They fit a nearest-neighbour rule and a line by hand, then train and validate a classifier that predicts which repair tickets need a second visit, overfit it on purpose and find planted leakage. They then count tokens in Arabic and English, sample from a small open-weight model, test recall across a long warranty document, and check a published model claim against its evidence.",
+  "track": "foundations",
+  "level": 100,
+  "badge": {
+    "name": "Foundations"
+  },
+  "audience": "Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.",
+  "prerequisites": [
+    "FN-101 Python for Data and AI Work",
+    "FN-103 Mathematics for Machine Learning: Vectors, Gradients and Probability",
+    "Loads a table into a dataframe and computes a proportion",
+    "Pre-work: a guided dataframe notebook that ends in an entry quiz (labs/00_prework_dataframes.ipynb)",
+    "Setup: a laptop processor with uv, or Google Colab. The language model labs read supplied logged runs and add a few live calls to a free hosted model with a free key. Nothing downloads a model. See labs/README.md."
+  ],
+  "site": {
+    "url": "https://sdaiaacademy.github.io/fn-105/",
+    "repo": "SDAIAAcademy/fn-105"
+  },
+  "outcomes": [
+    {
+      "id": "LO1",
+      "text": "Explain how a supervised model fits labelled examples by reducing a loss, and why its score on training data overstates its score on new data, given a nearest-neighbour rule and a line fitted by hand to twelve tickets",
+      "level": "Awareness",
+      "evidence": "a worked sheet and a two-sentence explanation checked against a rubric"
+    },
+    {
+      "id": "LO2",
+      "text": "Use a train, validation and test split and cross-validation to compare a baseline with two models, given 5,000 synthetic repair tickets",
+      "level": "Applied",
+      "evidence": "a results table with the baseline, the spread over folds and the chosen model"
+    },
+    {
+      "id": "LO3",
+      "text": "Analyse a pipeline for target, duplicate and temporal leakage and measure the score before and after each fix, given a working pipeline with three planted leaks",
+      "level": "Applied",
+      "evidence": "a leakage note naming each leak and its effect on the score"
+    },
+    {
+      "id": "LO4",
+      "text": "Compute precision, recall and the cost of errors at several thresholds and choose one for a stated cost, given validation predictions and the service's cost of a missed second visit",
+      "level": "Applied",
+      "evidence": "a threshold table and the chosen threshold with its expected cost"
+    },
+    {
+      "id": "LO5",
+      "text": "Describe how a language model splits text into tokens, predicts and samples the next token, and uses its context window, given logged runs of a small open-weight model on Arabic and English text",
+      "level": "Awareness",
+      "evidence": "a behaviour sheet in which every claim cites a logged run"
+    },
+    {
+      "id": "LO6",
+      "text": "Identify the limits of a model claim, including fabrication, knowledge cut-off, benchmark contamination and partial versus complete credit, given a published model card and a launch claim",
+      "level": "Awareness",
+      "evidence": "a one-page evidence brief stating what the number supports and what it does not"
+    }
+  ],
+  "case_study": {
+    "name": "Rukn Home Appliances",
+    "summary": "Rukn Home Appliances is a fictional retailer; Rukn Care is its after-sales service. Participants work on 5,000 synthetic repair tickets, a model called Awwal that predicts which tickets need a second visit, the bilingual warranty policy that a small open-weight language model is measured on, and, in the last session, a real published launch claim read against its model card and an independent agent result recomputed from its public per-task logs. All case data are synthetic and generated with a fixed seed."
+  },
+  "format": "intensive",
+  "format_note": "Intensive: 3 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
+  "hours": {
+    "instruction": 5,
+    "lab": 5,
+    "guided_self_study": 5,
+    "assessment": 1,
+    "capstone": 5
+  },
+  "unit": "day",
+  "days": [
+    {
+      "id": "day1",
+      "kind": "day",
+      "title": "Models from examples",
+      "deck": "slides/day1.html",
+      "sessions": [
+        {
+          "title": "Learning by hand",
+          "summary": "Features, labels and loss, with a nearest-neighbour rule and a line fitted by pencil.",
+          "outcomes": [
+            "Name the features, the label and the loss of a small prediction task",
+            "Classify a new ticket with a nearest-neighbour rule and compare two lines by their loss",
+            "Explain why a score on the training tickets overstates the score on new tickets"
+          ],
+          "lo": [
+            "LO1"
+          ],
+          "lab": {
+            "id": "1.1",
+            "title": "Twelve tickets by hand",
+            "summary": "Classify twelve tickets with a nearest-neighbour rule and fit a line on paper, then reproduce both in code and score them on six new tickets.",
+            "minutes": 25,
+            "href": "D1_1_by_hand.ipynb",
+            "steps": [
+              {
+                "text": "On paper: the nearest neighbour of three new tickets",
+                "minutes": 6
+              },
+              {
+                "text": "On paper: the loss of two lines on six tickets",
+                "minutes": 6
+              },
+              {
+                "text": "The nearest-neighbour rule in code",
+                "minutes": 5
+              },
+              {
+                "text": "The loss in code, and the line with the lowest loss",
+                "minutes": 4
+              },
+              {
+                "text": "Training score against new tickets, in two sentences",
+                "minutes": 4
+              }
+            ],
+            "stretch": "Three neighbours in place of one"
+          }
+        },
+        {
+          "title": "Training and testing",
+          "summary": "A split, a majority baseline and two classifiers on 5,000 tickets.",
+          "outcomes": [
+            "Split tickets into training, validation and test parts and say what each is for",
+            "Compute a majority baseline and read every score against it",
+            "Train a logistic regression and a small tree and compare training and test scores"
+          ],
+          "lo": [
+            "LO1",
+            "LO2"
+          ],
+          "lab": {
+            "id": "1.2",
+            "title": "Train, test and a baseline",
+            "summary": "Train a classifier on the tickets and compare its training and test scores with a majority baseline.",
+            "minutes": 25,
+            "href": "D1_2_train_and_test.ipynb",
+            "steps": [
+              {
+                "text": "Load the tickets and the split; the share of second visits",
+                "minutes": 4
+              },
+              {
+                "text": "The majority baseline",
+                "minutes": 4
+              },
+              {
+                "text": "A logistic regression: training and test accuracy",
+                "minutes": 7
+              },
+              {
+                "text": "A decision tree of depth 4: the same two scores",
+                "minutes": 5
+              },
+              {
+                "text": "The results table and one line for the head of service",
+                "minutes": 5
+              }
+            ],
+            "stretch": "Read the tree's first three questions"
+          }
+        },
+        {
+          "title": "Overfitting on purpose",
+          "summary": "Tree depth as a dial: training and validation curves, and a test set opened once.",
+          "outcomes": [
+            "Produce training and validation curves over a model's capacity",
+            "Recognise underfitting and overfitting from the two curves",
+            "Choose a setting on validation data and report the test score once"
+          ],
+          "lo": [
+            "LO1",
+            "LO2"
+          ],
+          "lab": {
+            "id": "1.3",
+            "title": "Overfit on purpose",
+            "summary": "Raise tree depth step by step and plot training and validation curves, then choose a depth and open the test set once.",
+            "minutes": 25,
+            "href": "D1_3_overfit.ipynb",
+            "steps": [
+              {
+                "text": "Two trees: one question deep, and as deep as it wants",
+                "minutes": 5
+              },
+              {
+                "text": "Training and validation accuracy for depths 1 to 20",
+                "minutes": 7
+              },
+              {
+                "text": "Plot the two curves",
+                "minutes": 5
+              },
+              {
+                "text": "Choose the depth on validation, then open the test set once",
+                "minutes": 4
+              },
+              {
+                "text": "A learning curve: more tickets, same depth",
+                "minutes": 4
+              }
+            ],
+            "stretch": "Limit the leaf size in place of the depth"
+          }
+        },
+        {
+          "title": "Thresholds and the cost of errors",
+          "summary": "From a probability to a decision: confusion matrix, precision, recall and a cost table.",
+          "outcomes": [
+            "Count true and false positives and negatives at a threshold",
+            "Compute precision and recall and say what each costs the service",
+            "Choose the threshold that minimises a stated cost"
+          ],
+          "lo": [
+            "LO4"
+          ],
+          "lab": {
+            "id": "1.4",
+            "title": "A threshold from the cost table",
+            "summary": "Choose a threshold for second-visit predictions from the service's cost table.",
+            "minutes": 25,
+            "href": "D1_4_threshold.ipynb",
+            "steps": [
+              {
+                "text": "The confusion matrix at threshold 0.5",
+                "minutes": 5
+              },
+              {
+                "text": "Precision and recall at 0.5",
+                "minutes": 5
+              },
+              {
+                "text": "The threshold table: precision, recall and cost",
+                "minutes": 8
+              },
+              {
+                "text": "Choose the threshold; compare with flagging nothing and everything",
+                "minutes": 4
+              },
+              {
+                "text": "A three-line note for the dispatch lead",
+                "minutes": 3
+              }
+            ],
+            "stretch": "Halve the cost of a miss and choose again"
+          }
+        }
+      ],
+      "subtitle": "From twelve tickets on paper to a classifier with a threshold the service can pay for"
+    },
+    {
+      "id": "day2",
+      "kind": "day",
+      "title": "Evaluation and leakage",
+      "deck": "slides/day2.html",
+      "sessions": [
+        {
+          "title": "Cross-validation",
+          "summary": "One split is one draw: five folds, the spread, and models compared inside it.",
+          "outcomes": [
+            "Explain why one split gives one draw of a score",
+            "Run five-fold cross-validation and report the mean and the spread",
+            "Compare a baseline and three models and decide whether a gap is larger than the spread"
+          ],
+          "lo": [
+            "LO2"
+          ],
+          "lab": {
+            "id": "2.1",
+            "title": "Three models over five folds",
+            "summary": "Compare three models over five folds and report the spread beside the baseline.",
+            "minutes": 25,
+            "href": "D2_1_cross_validation.ipynb",
+            "steps": [
+              {
+                "text": "One model, five different splits: how much the score moves",
+                "minutes": 5
+              },
+              {
+                "text": "Five folds by hand for one model",
+                "minutes": 6
+              },
+              {
+                "text": "The baseline and three models over the same five folds",
+                "minutes": 7
+              },
+              {
+                "text": "The results table: mean, spread and the chosen model",
+                "minutes": 4
+              },
+              {
+                "text": "Is the gap larger than the spread? One line",
+                "minutes": 3
+              }
+            ],
+            "stretch": "A small neural network in the same pipeline"
+          }
+        },
+        {
+          "title": "Finding leakage",
+          "summary": "Three ways the answer reaches the model: a post-outcome column, duplicates and the future.",
+          "outcomes": [
+            "Distinguish target, duplicate and temporal leakage",
+            "Find each leak in a pipeline and measure the score before and after its fix",
+            "Fit every preparation step on training data only"
+          ],
+          "lo": [
+            "LO3"
+          ],
+          "lab": {
+            "id": "2.2",
+            "title": "Three planted leaks",
+            "summary": "With AI off, find three planted leaks and record the score before and after each fix.",
+            "minutes": 25,
+            "href": "D2_2_leakage.ipynb",
+            "steps": [
+              {
+                "text": "Run the pipeline as received and write down its score",
+                "minutes": 3
+              },
+              {
+                "text": "Leak 1: a column recorded after the outcome",
+                "minutes": 6
+              },
+              {
+                "text": "Leak 2: the same ticket on both sides of the split",
+                "minutes": 6
+              },
+              {
+                "text": "Leak 3: the future in a feature and in the split",
+                "minutes": 7
+              },
+              {
+                "text": "The leakage note: each leak and its effect",
+                "minutes": 3
+              }
+            ],
+            "stretch": "Rank the features of the leaky model by importance"
+          }
+        },
+        {
+          "title": "Error by subgroup",
+          "summary": "An average hides groups: error rates by appliance type and region, and who pays for them.",
+          "outcomes": [
+            "Compute miss and false-alarm rates for each subgroup with its count",
+            "Propose a cause for a subgroup gap and check it in the data",
+            "State who a wrong prediction affects"
+          ],
+          "lo": [
+            "LO4"
+          ],
+          "lab": {
+            "id": "2.3",
+            "title": "Error by appliance and region",
+            "summary": "Compare error rates by appliance type and region and note one possible cause.",
+            "minutes": 25,
+            "href": "D2_3_subgroups.ipynb",
+            "steps": [
+              {
+                "text": "Overall miss and false-alarm rates at the chosen threshold",
+                "minutes": 4
+              },
+              {
+                "text": "Error rates by appliance type, with counts",
+                "minutes": 6
+              },
+              {
+                "text": "Error rates by region",
+                "minutes": 5
+              },
+              {
+                "text": "One possible cause, checked in the data",
+                "minutes": 6
+              },
+              {
+                "text": "Who is affected: two lines for the service",
+                "minutes": 4
+              }
+            ],
+            "stretch": "An interval for the smallest group"
+          }
+        },
+        {
+          "title": "Tokens and next-token prediction",
+          "summary": "What a language model reads and what it produces: tokens in, a probability for every next token out.",
+          "outcomes": [
+            "Split Arabic and English text into tokens and compare the counts",
+            "Read the most likely next tokens and their probabilities from a logged run",
+            "Describe pretraining and post-training as two stages of fitting to a loss"
+          ],
+          "lo": [
+            "LO5"
+          ],
+          "lab": {
+            "id": "2.4",
+            "title": "Tokens and next-token probabilities",
+            "summary": "Count tokens on parallel Arabic and English texts and read next-token probabilities from a small open-weight model.",
+            "minutes": 25,
+            "href": "D2_4_tokens.ipynb",
+            "steps": [
+              {
+                "text": "Tokenise one English and one Arabic sentence",
+                "minutes": 5
+              },
+              {
+                "text": "Token counts for sixteen parallel clauses",
+                "minutes": 6
+              },
+              {
+                "text": "Diacritics and tokens",
+                "minutes": 4
+              },
+              {
+                "text": "Read next-token probabilities from six logged runs",
+                "minutes": 6
+              },
+              {
+                "text": "One live run of your own sentence, logged",
+                "minutes": 4
+              }
+            ],
+            "stretch": "The same clauses with a second tokeniser"
+          }
+        }
+      ],
+      "subtitle": "Scores you can defend: folds, leaks and subgroups; then the first look inside a language model"
+    },
+    {
+      "id": "day3",
+      "kind": "day",
+      "title": "Language models and their limits",
+      "deck": "slides/day3.html",
+      "sessions": [
+        {
+          "title": "Sampling and variability",
+          "summary": "One prompt, many answers: temperature, seeds and how often the answers agree.",
+          "outcomes": [
+            "Explain how temperature changes the choice of the next token",
+            "Measure agreement across repeated runs of one prompt",
+            "Report a model behaviour from several logged runs, never from one"
+          ],
+          "lo": [
+            "LO5"
+          ],
+          "lab": {
+            "id": "3.1",
+            "title": "Twenty samples at three temperatures",
+            "summary": "Sample one prompt twenty times at three temperatures and measure how often the answers agree.",
+            "minutes": 25,
+            "href": "D3_1_sampling.ipynb",
+            "steps": [
+              {
+                "text": "Read the sixty logged runs",
+                "minutes": 4
+              },
+              {
+                "text": "Agreement of the exact answers at each temperature",
+                "minutes": 6
+              },
+              {
+                "text": "Agreement of the verdicts at each temperature",
+                "minutes": 6
+              },
+              {
+                "text": "Five fresh runs with new seeds, logged",
+                "minutes": 5
+              },
+              {
+                "text": "Two lines for the behaviour sheet, each citing runs",
+                "minutes": 4
+              }
+            ],
+            "stretch": "The same seed twice"
+          }
+        },
+        {
+          "title": "Context and recall",
+          "summary": "The context window is all the model sees: what fits, and what is found in a long document.",
+          "outcomes": [
+            "Describe the context window and count what a document takes of it",
+            "Test recall of one fact at several positions of a long document",
+            "Say when a tool or a search step is the better way to bring a fact in"
+          ],
+          "lo": [
+            "LO5"
+          ],
+          "lab": {
+            "id": "3.2",
+            "title": "One fact at five positions",
+            "summary": "Place one warranty fact at five positions in a long document and test recall.",
+            "minutes": 25,
+            "href": "D3_2_recall.ipynb",
+            "steps": [
+              {
+                "text": "Build the long document and count its tokens",
+                "minutes": 4
+              },
+              {
+                "text": "Place one fact at five positions",
+                "minutes": 5
+              },
+              {
+                "text": "Recall by position from the eighty logged runs",
+                "minutes": 7
+              },
+              {
+                "text": "One live run at the weakest position",
+                "minutes": 5
+              },
+              {
+                "text": "What the table supports: two lines",
+                "minutes": 4
+              }
+            ],
+            "stretch": "The short document against the long one"
+          }
+        },
+        {
+          "title": "Fabrication and grounding",
+          "summary": "A fluent answer without a source: counting unsupported answers with and without the policy.",
+          "outcomes": [
+            "Distinguish a supported answer, an abstention and an unsupported answer",
+            "Count unsupported answers with and without the source in the context",
+            "Recognise sycophancy and a knowledge cut-off in a model's answers"
+          ],
+          "lo": [
+            "LO5",
+            "LO6"
+          ],
+          "lab": {
+            "id": "3.3",
+            "title": "Twenty questions, with and without the policy",
+            "summary": "Ask twenty warranty questions with and without the policy in context and count unsupported answers.",
+            "minutes": 25,
+            "href": "D3_3_grounding.ipynb",
+            "steps": [
+              {
+                "text": "Read the twenty questions and the grading rule",
+                "minutes": 4
+              },
+              {
+                "text": "Grade the answers given without the policy",
+                "minutes": 6
+              },
+              {
+                "text": "Grade the answers given with the policy",
+                "minutes": 5
+              },
+              {
+                "text": "Read every unsupported answer yourself",
+                "minutes": 6
+              },
+              {
+                "text": "Two lines for the behaviour sheet",
+                "minutes": 4
+              }
+            ],
+            "stretch": "A leading question"
+          }
+        },
+        {
+          "title": "Reading AI evidence",
+          "summary": "A launch claim, a model card and the logs behind one number.",
+          "outcomes": [
+            "Read a model card for what was measured, how and on what",
+            "Recompute a headline result as partial credit and as completed tasks",
+            "Write what a number supports and what it does not"
+          ],
+          "lo": [
+            "LO6"
+          ],
+          "lab": {
+            "id": "3.4",
+            "title": "Recompute the claim",
+            "summary": "Recompute a published agent result from its per-task logs as partial credit and as completed tasks, and draft the evidence brief.",
+            "minutes": 25,
+            "href": "D3_4_evidence.ipynb",
+            "steps": [
+              {
+                "text": "Read the launch claim and the model card",
+                "minutes": 4
+              },
+              {
+                "text": "Reproduce the published score from the per-task logs",
+                "minutes": 5
+              },
+              {
+                "text": "Recompute it as completed tasks",
+                "minutes": 6
+              },
+              {
+                "text": "Date the benchmarks against the training cut-off",
+                "minutes": 4
+              },
+              {
+                "text": "Draft the evidence brief",
+                "minutes": 6
+              }
+            ],
+            "stretch": "The same model in another harness"
+          }
+        }
+      ],
+      "subtitle": "Measure a language model before you trust it, and read a claim against its evidence"
+    },
+    {
+      "id": "capstone",
+      "kind": "capstone",
+      "title": "Capstone: the modelling report and its defence",
+      "deck": "slides/capstone.html",
+      "subtitle": "Each participant defends a modelling report and a behaviour sheet in ten minutes: six to present, four to rerun one experiment and explain a number the assessor selects"
+    }
+  ],
+  "capstone": {
+    "summary": "A modelling report on a new synthetic dataset (baseline, two models, threshold, leakage check) and a behaviour sheet for one language model on the same case, submitted as a public repository whose README reports measured results, then a ten-minute defence",
+    "submission": "A link to a public GitHub repository: the modelling report notebook on the installation appointments (baseline, two models, threshold, leakage check), the behaviour sheet for one language model, the run logs with seeds, and a README that reports the measured results",
+    "talk_minutes": 6,
+    "rubric": [
+      {
+        "criterion": "Modelling and validation",
+        "weight": 30
+      },
+      {
+        "criterion": "Leakage and threshold",
+        "weight": 25
+      },
+      {
+        "criterion": "Language model behaviour sheet",
+        "weight": 25
+      },
+      {
+        "criterion": "Honesty of claims",
+        "weight": 20
+      }
+    ],
+    "qa_minutes": 4
+  },
+  "labs": {
+    "kind": "notebooks",
+    "base": "labs/"
+  },
+  "tools": [
+    {
+      "slot": "Machine learning library",
+      "examples": [
+        "scikit-learn",
+        "tidymodels in R"
+      ]
+    },
+    {
+      "slot": "Dataframes and plotting",
+      "examples": [
+        "pandas with Matplotlib",
+        "Polars with seaborn"
+      ]
+    },
+    {
+      "slot": "Free hosted endpoint for a small open-weight model",
+      "examples": [
+        "a free hosted endpoint with a chat-completions style API that returns token probabilities (the labs default to LFM3-1.7B on OpenRouter's free tier)",
+        "a free hosted notebook with the model already loaded"
+      ]
+    },
+    {
+      "slot": "Tokeniser library",
+      "examples": [
+        "Hugging Face tokenizers",
+        "tiktoken"
+      ]
+    },
+    {
+      "slot": "Notebook environment",
+      "examples": [
+        "JupyterLab",
+        "a free hosted notebook service such as Google Colab"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "group": "National references",
+      "items": [
+        {
+          "title": "AI Ethics Principles (SDAIA)",
+          "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf"
+        },
+        {
+          "title": "Generative AI Guidelines for Government (SDAIA)",
+          "url": "https://sdaia.gov.sa/en/SDAIA/about/Files/GenAIGuidelinesForGovernmentENCompressed.pdf"
+        },
+        {
+          "title": "Generative AI Guidelines for the Public (SDAIA)",
+          "url": "https://sdaia.gov.sa/en/SDAIA/about/Files/GenerativeAIPublicEN.pdf"
+        },
+        {
+          "title": "Data Classification Policy (National Data Management Office, SDAIA)",
+          "url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/DataClassificationPolicy.pdf"
+        }
+      ]
+    },
+    {
+      "group": "Machine learning practice",
+      "items": [
+        {
+          "title": "scikit-learn user guide: Common pitfalls and recommended practices (data leakage, pipelines)",
+          "url": "https://scikit-learn.org/stable/common_pitfalls.html"
+        },
+        {
+          "title": "scikit-learn user guide: Cross-validation",
+          "url": "https://scikit-learn.org/stable/modules/cross_validation.html"
+        },
+        {
+          "title": "scikit-learn user guide: Metrics and scoring",
+          "url": "https://scikit-learn.org/stable/modules/model_evaluation.html"
+        },
+        {
+          "title": "Kapoor and Narayanan (2022). Leakage and the Reproducibility Crisis in ML-based Science",
+          "url": "https://arxiv.org/abs/2207.07048"
+        }
+      ]
+    },
+    {
+      "group": "Language models and evidence",
+      "items": [
+        {
+          "title": "Liu and others (2023). Lost in the Middle: How Language Models Use Long Contexts",
+          "url": "https://arxiv.org/abs/2307.03172"
+        },
+        {
+          "title": "Sharma and others (2023). Towards Understanding Sycophancy in Language Models",
+          "url": "https://arxiv.org/abs/2310.13548"
+        },
+        {
+          "title": "Mitchell and others (2018). Model Cards for Model Reporting",
+          "url": "https://arxiv.org/abs/1810.03993"
+        },
+        {
+          "title": "Yang and others (2023). Rethinking Benchmark and Contamination for Language Models with Rephrased Samples",
+          "url": "https://arxiv.org/abs/2311.04850"
+        },
+        {
+          "title": "Kapoor and others (2024). AI Agents That Matter",
+          "url": "https://arxiv.org/abs/2407.01502"
+        },
+        {
+          "title": "Meta (2024). Introducing Llama 3.1: Our most capable models to date (the launch claim of Lab 3.4)",
+          "url": "https://ai.meta.com/blog/meta-llama-3-1/"
+        },
+        {
+          "title": "Meta. Llama 3.1 model card",
+          "url": "https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md"
+        },
+        {
+          "title": "Xu and others (2024). TheAgentCompany: Benchmarking LLM Agents on Consequential Real World Tasks",
+          "url": "https://arxiv.org/abs/2412.14161"
+        },
+        {
+          "title": "TheAgentCompany experiment logs: per-task evaluator records of every run",
+          "url": "https://github.com/TheAgentCompany/experiments"
+        },
+        {
+          "title": "Hendrycks and others (2020). Measuring Massive Multitask Language Understanding (MMLU)",
+          "url": "https://arxiv.org/abs/2009.03300"
+        },
+        {
+          "title": "Li and others (2023). API-Bank: A Comprehensive Benchmark for Tool-Augmented LLMs",
+          "url": "https://arxiv.org/abs/2304.08244"
+        },
+        {
+          "title": "Patil and others (2023). Gorilla: Large Language Model Connected with Massive APIs",
+          "url": "https://arxiv.org/abs/2305.15334"
+        }
+      ]
+    },
+    {
+      "group": "Tools used in the labs",
+      "items": [
+        {
+          "title": "OpenRouter: API parameters (temperature, seed, logprobs, top_logprobs)",
+          "url": "https://openrouter.ai/docs/api-reference/parameters"
+        },
+        {
+          "title": "OpenRouter: API rate limits",
+          "url": "https://openrouter.ai/docs/api-reference/limits"
+        },
+        {
+          "title": "OpenRouter: LFM3-1.7B (free), the default hosted model of the labs",
+          "url": "https://openrouter.ai/liquid/lfm-3-1.7b:free"
+        },
+        {
+          "title": "Hugging Face Tokenizers documentation",
+          "url": "https://huggingface.co/docs/tokenizers/index"
+        },
+        {
+          "title": "tiktoken",
+          "url": "https://github.com/openai/tiktoken"
+        }
+      ]
+    }
+  ]
+}

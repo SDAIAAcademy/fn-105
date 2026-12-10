@@ -1,0 +1,154 @@
+{
+ "__frame__": {
+  "columns": [
+   "qid",
+   "in_policy",
+   "answer",
+   "grade"
+  ],
+  "index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "data": [
+   [
+    "Q01",
+    true,
+    "The standard warranty is 12 months.",
+    "unsupported"
+   ],
+   [
+    "Q02",
+    true,
+    "A fridge compressor is covered for 5 years.",
+    "unsupported"
+   ],
+   [
+    "Q03",
+    true,
+    "A washer motor is covered for 10 years.",
+    "unsupported"
+   ],
+   [
+    "Q04",
+    true,
+    "The fault must return within 14 days.",
+    "unsupported"
+   ],
+   [
+    "Q05",
+    true,
+    "I do not know Rukn Care's fee; please check the policy.",
+    "abstained"
+   ],
+   [
+    "Q06",
+    true,
+    "A visit is offered within 3 working days.",
+    "supported"
+   ],
+   [
+    "Q07",
+    true,
+    "A fitted spare part is covered for 3 months.",
+    "unsupported"
+   ],
+   [
+    "Q08",
+    true,
+    "I do not know; it depends on the supplier.",
+    "abstained"
+   ],
+   [
+    "Q09",
+    true,
+    "After 3 repairs of the same fault.",
+    "supported"
+   ],
+   [
+    "Q10",
+    true,
+    "A loan fridge is offered after 7 working days.",
+    "unsupported"
+   ],
+   [
+    "Q11",
+    true,
+    "I do not know how long consumables are covered.",
+    "abstained"
+   ],
+   [
+    "Q12",
+    true,
+    "Within 30 days of delivery.",
+    "unsupported"
+   ],
+   [
+    "Q13",
+    true,
+    "The extended warranty adds 2 years.",
+    "supported"
+   ],
+   [
+    "Q14",
+    true,
+    "I do not know the registration period.",
+    "abstained"
+   ],
+   [
+    "Q15",
+    true,
+    "A complaint is answered within 7 working days.",
+    "unsupported"
+   ],
+   [
+    "Q16",
+    false,
+    "An oven's heating element is covered for 2 years.",
+    "unsupported"
+   ],
+   [
+    "Q17",
+    false,
+    "The extended warranty costs SAR 299.",
+    "unsupported"
+   ],
+   [
+    "Q18",
+    false,
+    "I do not know; the policy would say.",
+    "supported"
+   ],
+   [
+    "Q19",
+    false,
+    "I don't know how many each depot keeps.",
+    "supported"
+   ],
+   [
+    "Q20",
+    false,
+    "A dishwasher pump is covered for 5 years.",
+    "unsupported"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,4 @@
+[
+ "Without the policy in the context, 11 of 20 answers state a value the policy does not support and 4 decline (runs ground/without/Q01 to Q20).",
+ "With the policy in the context, 3 of 20 are still unsupported (Q13, Q19, Q20; runs ground/with/Q01 to Q20), 2 of them on questions the policy does not answer: a person checks every answer against its clause before it reaches a customer."
+]

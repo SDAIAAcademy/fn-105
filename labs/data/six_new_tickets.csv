@@ -1,0 +1,7 @@
+ticket_id,age_years,prior_visits,second_visit,repair_minutes
+N1,1,1,0,40
+N2,4,2,0,50
+N3,5,0,0,60
+N4,8,3,1,70
+N5,9,0,0,75
+N6,10,1,1,90

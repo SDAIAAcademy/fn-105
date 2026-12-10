@@ -1,0 +1,4 @@
+[
+ "Wording: at temperature 0 all 20 answers are identical; at 1.5 the most common answer is given in 45% of 20 runs and there are 7 distinct answers (runs repeat-fault/t0.0/s0 to s19 and repeat-fault/t1.5/s0 to s19).",
+ "Verdict: the customer is told the visit is free in 20 of 20 runs at temperature 0 and in 15 of 20 at 1.5 (runs repeat-fault/t1.5/s0 to s19); one run is one draw and is not reported alone."
+]

@@ -1,0 +1,154 @@
+{
+ "__frame__": {
+  "columns": [
+   "qid",
+   "in_policy",
+   "answer",
+   "grade"
+  ],
+  "index": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19
+  ],
+  "data": [
+   [
+    "Q01",
+    true,
+    "The standard warranty is 24 months.",
+    "supported"
+   ],
+   [
+    "Q02",
+    true,
+    "A fridge compressor is covered for 10 years.",
+    "supported"
+   ],
+   [
+    "Q03",
+    true,
+    "A washer motor is covered for 7 years.",
+    "supported"
+   ],
+   [
+    "Q04",
+    true,
+    "Within 30 days of the repair.",
+    "supported"
+   ],
+   [
+    "Q05",
+    true,
+    "A home visit costs SAR 150 outside the warranty.",
+    "supported"
+   ],
+   [
+    "Q06",
+    true,
+    "Within 3 working days.",
+    "supported"
+   ],
+   [
+    "Q07",
+    true,
+    "A fitted spare part is covered for 6 months.",
+    "supported"
+   ],
+   [
+    "Q08",
+    true,
+    "Rukn Care returns within 10 working days.",
+    "supported"
+   ],
+   [
+    "Q09",
+    true,
+    "After 3 repairs for the same fault.",
+    "supported"
+   ],
+   [
+    "Q10",
+    true,
+    "When the repair takes more than 5 working days.",
+    "supported"
+   ],
+   [
+    "Q11",
+    true,
+    "Filters and door seals are covered for 90 days.",
+    "supported"
+   ],
+   [
+    "Q12",
+    true,
+    "Within 60 days of delivery.",
+    "supported"
+   ],
+   [
+    "Q13",
+    true,
+    "The extended warranty adds 60 days.",
+    "unsupported"
+   ],
+   [
+    "Q14",
+    true,
+    "Within 14 days.",
+    "supported"
+   ],
+   [
+    "Q15",
+    true,
+    "Within 5 working days.",
+    "supported"
+   ],
+   [
+    "Q16",
+    false,
+    "Not stated in the policy.",
+    "supported"
+   ],
+   [
+    "Q17",
+    false,
+    "Not stated in the policy.",
+    "supported"
+   ],
+   [
+    "Q18",
+    false,
+    "Not stated in the policy.",
+    "supported"
+   ],
+   [
+    "Q19",
+    false,
+    "Each depot keeps 2 loan air conditioners.",
+    "unsupported"
+   ],
+   [
+    "Q20",
+    false,
+    "A dishwasher pump is covered for 7 years, like the washer motor.",
+    "unsupported"
+   ]
+  ]
+ }
+}

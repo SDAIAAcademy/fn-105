@@ -1,0 +1,7 @@
+{
+ "as received": 0.979,
+ "without the post-outcome column": 0.911,
+ "without duplicates": 0.805,
+ "time split, leaky rate kept": 0.788,
+ "time split, rate from earlier tickets only": 0.757
+}
