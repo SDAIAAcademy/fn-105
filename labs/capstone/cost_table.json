@@ -1,0 +1,6 @@
+{
+ "currency": "SAR",
+ "prepared_appointment": 45,
+ "missed_reschedule": 260,
+ "notes": "A prepared appointment: a second installer and a site call the day before, SAR 45 per flagged appointment. A rescheduled appointment that was not prepared: SAR 260."
+}

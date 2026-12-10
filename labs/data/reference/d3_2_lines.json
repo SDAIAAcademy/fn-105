@@ -1,0 +1,4 @@
+[
+ "Supported: in a document of about 15,791 tokens the fact was recalled in 4 of 8 runs at the 50% position and in 8 of 8 at the start (runs recall/long/*), while in the 1,882-token document it was recalled in every run.",
+ "Not supported: 'the model cannot read the middle of long documents'. Eight runs per position, four facts, one document and one model do not carry a general statement; the claim is limited to this test."
+]

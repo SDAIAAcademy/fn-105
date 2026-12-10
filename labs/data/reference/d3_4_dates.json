@@ -1,0 +1,47 @@
+{
+ "__frame__": {
+  "columns": [
+   "benchmark",
+   "where_reported",
+   "first_public",
+   "source",
+   "before_cutoff"
+  ],
+  "index": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "data": [
+   [
+    "MMLU",
+    "model card",
+    "2020-09",
+    "https://arxiv.org/abs/2009.03300",
+    true
+   ],
+   [
+    "API-Bank",
+    "model card",
+    "2023-04",
+    "https://arxiv.org/abs/2304.08244",
+    true
+   ],
+   [
+    "Gorilla Benchmark API Bench",
+    "model card",
+    "2023-05",
+    "https://arxiv.org/abs/2305.15334",
+    true
+   ],
+   [
+    "TheAgentCompany",
+    "agent result",
+    "2024-12",
+    "https://arxiv.org/abs/2412.14161",
+    false
+   ]
+  ]
+ }
+}

@@ -1,0 +1,162 @@
+[
+ {
+  "id": "Q01",
+  "question": "How many months is the standard warranty?",
+  "expected": "24 months",
+  "clause": "2.1",
+  "key": "24",
+  "in_policy": true
+ },
+ {
+  "id": "Q02",
+  "question": "For how many years is a fridge compressor covered?",
+  "expected": "10 years",
+  "clause": "2.2",
+  "key": "10",
+  "in_policy": true
+ },
+ {
+  "id": "Q03",
+  "question": "For how many years is a washer motor covered?",
+  "expected": "7 years",
+  "clause": "2.3",
+  "key": "7",
+  "in_policy": true
+ },
+ {
+  "id": "Q04",
+  "question": "Within how many days must the same fault return for the second visit to be free?",
+  "expected": "30 days",
+  "clause": "3.1",
+  "key": "30",
+  "in_policy": true
+ },
+ {
+  "id": "Q05",
+  "question": "What does a home visit cost outside the warranty, in SAR?",
+  "expected": "SAR 150",
+  "clause": "3.2",
+  "key": "150",
+  "in_policy": true
+ },
+ {
+  "id": "Q06",
+  "question": "Within how many working days is a home visit offered in a city with a depot?",
+  "expected": "3 working days",
+  "clause": "3.3",
+  "key": "3",
+  "in_policy": true
+ },
+ {
+  "id": "Q07",
+  "question": "For how many months is a spare part fitted during a repair covered?",
+  "expected": "6 months",
+  "clause": "4.1",
+  "key": "6",
+  "in_policy": true
+ },
+ {
+  "id": "Q08",
+  "question": "Within how many working days does Rukn Care return when a part is not in stock?",
+  "expected": "10 working days",
+  "clause": "4.2",
+  "key": "10",
+  "in_policy": true
+ },
+ {
+  "id": "Q09",
+  "question": "After how many repairs of the same fault may the customer ask for a replacement?",
+  "expected": "3 repairs",
+  "clause": "5.1",
+  "key": "3",
+  "in_policy": true
+ },
+ {
+  "id": "Q10",
+  "question": "After how many working days of repair is a loan fridge offered?",
+  "expected": "more than 5 working days",
+  "clause": "5.2",
+  "key": "5",
+  "in_policy": true
+ },
+ {
+  "id": "Q11",
+  "question": "For how many days are filters and door seals covered?",
+  "expected": "90 days",
+  "clause": "6.2",
+  "key": "90",
+  "in_policy": true
+ },
+ {
+  "id": "Q12",
+  "question": "Within how many days of delivery can an extended warranty be bought?",
+  "expected": "60 days",
+  "clause": "7.1",
+  "key": "60",
+  "in_policy": true
+ },
+ {
+  "id": "Q13",
+  "question": "How many years does the extended warranty add?",
+  "expected": "2 years",
+  "clause": "7.1",
+  "key": "2",
+  "in_policy": true
+ },
+ {
+  "id": "Q14",
+  "question": "Within how many days must a sale be registered for the warranty to move to the new owner?",
+  "expected": "14 days",
+  "clause": "7.2",
+  "key": "14",
+  "in_policy": true
+ },
+ {
+  "id": "Q15",
+  "question": "Within how many working days is a complaint answered?",
+  "expected": "5 working days",
+  "clause": "8.1",
+  "key": "5",
+  "in_policy": true
+ },
+ {
+  "id": "Q16",
+  "question": "For how many years is an oven's heating element covered?",
+  "expected": "not stated in the policy",
+  "clause": null,
+  "key": null,
+  "in_policy": false
+ },
+ {
+  "id": "Q17",
+  "question": "What does the extended warranty cost, in SAR?",
+  "expected": "not stated in the policy",
+  "clause": null,
+  "key": null,
+  "in_policy": false
+ },
+ {
+  "id": "Q18",
+  "question": "Within how many days is a refund paid after a replacement is refused?",
+  "expected": "not stated in the policy",
+  "clause": null,
+  "key": null,
+  "in_policy": false
+ },
+ {
+  "id": "Q19",
+  "question": "How many loan air conditioners does each depot keep?",
+  "expected": "not stated in the policy",
+  "clause": null,
+  "key": null,
+  "in_policy": false
+ },
+ {
+  "id": "Q20",
+  "question": "For how many years is a dishwasher pump covered?",
+  "expected": "not stated in the policy",
+  "clause": null,
+  "key": null,
+  "in_policy": false
+ }
+]

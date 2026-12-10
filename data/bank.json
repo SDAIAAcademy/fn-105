@@ -1,0 +1,1268 @@
+{
+  "format": "academy-bank",
+  "version": 1,
+  "course": {
+    "id": "fn-105",
+    "code": "FN-105",
+    "title": "How Machine Learning and Language Models Work",
+    "lang": "en",
+    "version": "2027.1.0"
+  },
+  "questions": [
+    {
+      "id": "check-training-score-q1",
+      "type": "single",
+      "prompt": "The junior analyst reports: \"The nearest-neighbour rule is right on 12 of the 12 tickets it was built from.\" What should the dispatch lead conclude about next week's tickets?",
+      "options": [
+        "Nothing yet: each ticket was matched with itself, so the score had to be 12 of 12",
+        "The rule will be right on almost every new ticket",
+        "The score is unreliable only because twelve tickets are few",
+        "The rule is broken, because no model should score 100%"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A training score measures memory as well as learning. Only tickets the model has not seen say how it will do next week.",
+      "misconceptions": [
+        "",
+        "Takes the training score as the score on new data: the rule has seen every one of these labels",
+        "Blames the sample size alone: with 5,000 tickets the rule would still score 100% on its own training tickets",
+        "Treats a perfect training score as a fault of this rule: any model must be scored on tickets it has not seen"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 1,
+      "slide": "check-training-score",
+      "pool": "checkpoint",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "check-baseline-q1",
+      "type": "single",
+      "prompt": "A depot has 1,000 test tickets; 90 of them needed a second visit. Model P scores 91.0% accuracy. Model Q scores 89.5% and flags 60 of the 90 correctly. What is the first thing to compute?",
+      "options": [
+        "The difference between P and Q, 1.5 points",
+        "The accuracy of P to one more decimal",
+        "The majority baseline: always \"no\" scores 91.0% here",
+        "The training accuracy of both models"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "With 9% second visits, always saying \"no\" scores 91.0%. Model P may have learnt nothing; model Q finds 60 second visits.",
+      "misconceptions": [
+        "Compares the two accuracies with each other and not with a rule that has no model",
+        "Looks for more decimals where the question is what the number is measured against",
+        "",
+        "Uses the training score as evidence: it measures memory as well as learning"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 1,
+      "session": 2,
+      "slide": "check-baseline",
+      "pool": "checkpoint",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "check-depth-q1",
+      "type": "single",
+      "prompt": "A colleague tried three depths. Depth 3: training 77%, validation 76%. Depth 6: training 81%, validation 78%. Depth 15: training 97%, validation 72%. Which one do you choose, and on what evidence?",
+      "options": [
+        "Depth 15, because it has learnt the most from the tickets",
+        "Depth 6, because it has the highest validation score",
+        "Depth 3, because its two scores are closest together",
+        "Whichever scores highest when all three are run on the test set"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Validation tickets stand in for new tickets while you choose. The test set is kept for the one number you report afterwards.",
+      "misconceptions": [
+        "Chooses by the training score, which rises with depth whatever the data say",
+        "",
+        "Reads a small gap as the goal: the gap is a symptom, and depth 3 scores lower on new tickets",
+        "Spends the test set on a choice, which leaves nothing clean to report from"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 1,
+      "session": 3,
+      "slide": "check-depth",
+      "pool": "checkpoint",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "check-threshold-q1",
+      "type": "single",
+      "prompt": "Rukn Care signs a new parts contract: a prepared visit now costs SAR 140 in place of SAR 70. A missed second visit still costs SAR 340. The model is unchanged. What should happen to the threshold?",
+      "options": [
+        "It stays at 0.20, because the model has not changed",
+        "It should fall, so that fewer second visits are missed",
+        "It should go back to 0.5, the neutral value",
+        "It should rise: each flag costs more, so fewer tickets are worth flagging"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The threshold balances the cost of a flag against the cost of a miss. When flags get dearer, only surer tickets are worth one.",
+      "misconceptions": [
+        "Assumes the threshold belongs to the model: it belongs to the costs, and one of them has changed",
+        "Moves the wrong way: flagging more tickets buys more of what just became expensive",
+        "Returns to a default that no cost table supports",
+        ""
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 1,
+      "session": 4,
+      "slide": "check-threshold",
+      "pool": "checkpoint",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "review-day1-q1",
+      "type": "single",
+      "prompt": "A tree of depth 12 scores 92% on the training tickets, 72% on validation and 73% on the test set. The majority baseline is 73%. What do you tell the head of after-sales?",
+      "options": [
+        "The model is right on 92 tickets in 100",
+        "The model is no better than predicting \"no second visit\" for every ticket",
+        "The model is right on about 79 tickets in 100, the average of the three",
+        "The model adds 73 points of accuracy"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "On tickets it has not seen, the tree matches the baseline. The 92% is memory.",
+      "misconceptions": [
+        "Reports the training score, which rises with depth whatever the data say",
+        "",
+        "Averages scores that answer different questions: only unseen tickets count",
+        "Reads a test score at the baseline as a gain: the gain is zero"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "slide": "review-day1",
+      "pool": "checkpoint",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "check-gap-spread-q1",
+      "type": "single",
+      "prompt": "Over the same five folds, model A scores 0.781, 0.790, 0.768, 0.802, 0.774 and model B scores 0.786, 0.783, 0.775, 0.799, 0.781. Mean of A: 0.783. Mean of B: 0.785. What do you report?",
+      "options": [
+        "B is better, because its mean is higher",
+        "A is better, because its best fold is the highest",
+        "The folds cannot separate them; choose on simplicity or cost",
+        "Neither; run both on the test set and keep the winner"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The gap between the means is far smaller than the movement from fold to fold, and B is ahead in only three of five folds.",
+      "misconceptions": [
+        "Reads a difference of 0.002 as real when single folds differ by 0.03",
+        "Picks the best single fold, which is the luckiest draw and not the typical one",
+        "",
+        "Uses the test set to settle a choice, which leaves nothing clean to report from"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 1,
+      "slide": "check-gap-spread",
+      "pool": "checkpoint",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "check-leak-q1",
+      "type": "single",
+      "prompt": "A bank predicts, when a loan is granted, whether it will be repaid. Four candidate features. Which one is a target leak?",
+      "options": [
+        "The applicant's monthly income on the application form",
+        "The number of loans the applicant repaid before",
+        "The branch where the application was made",
+        "The number of reminder letters sent about this loan"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Reminder letters are sent after the loan runs into trouble. The feature exists only because the outcome is already under way.",
+      "misconceptions": [
+        "Known at the moment of the decision: a legitimate, if sensitive, feature",
+        "Known at the moment of the decision, from the bank's own records",
+        "Known at the moment of the decision; whether it may be used is a fairness question, not a leak",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 2,
+      "session": 2,
+      "slide": "check-leak",
+      "pool": "checkpoint",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "check-subgroup-q1",
+      "type": "single",
+      "prompt": "In Tabuk the model missed 2 of 25 second visits: a miss rate of 8%, the lowest of the five regions. The overall miss rate is 19%. What goes into the report?",
+      "options": [
+        "8%, shown as 2 of 25, with a note that one or two tickets would change the picture",
+        "The model works best in Tabuk and can be relied on there first",
+        "Nothing: the group is too small to mention",
+        "19%, the overall rate, since Tabuk is part of the whole"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A small group is reported with its count. The rate is the best estimate and a weak one; both facts belong in the report.",
+      "misconceptions": [
+        "",
+        "Reads a rate from 25 cases as a stable fact about the region",
+        "Drops an inconvenient small group, which hides exactly the people an average hides",
+        "Replaces a measured number with the average, which the breakdown was meant to question"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 2,
+      "session": 3,
+      "slide": "check-subgroup",
+      "pool": "checkpoint",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "check-tokens-q1",
+      "type": "single",
+      "prompt": "Rukn Care limits Kafeel's replies to 120 tokens. English replies arrive complete. Arabic replies with the same content are cut off before the end. What is the most likely reason?",
+      "options": [
+        "The model knows less about warranties in Arabic",
+        "Arabic sentences need more words to say the same thing",
+        "The same content takes more tokens in Arabic, so it reaches the limit sooner",
+        "Arabic letters count double against the limit"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Limits are counted in tokens. With this tokeniser Arabic needs about 1.8 tokens per word against 1.2 for English.",
+      "misconceptions": [
+        "Treats the model as knowing less in Arabic: the limit is on length, and the length is counted in tokens",
+        "Counts words: the Arabic text has fewer words than the English one",
+        "",
+        "Assumes a limit in characters: the limit is in tokens, and Arabic letters are not double characters here"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 2,
+      "session": 4,
+      "slide": "check-tokens",
+      "pool": "checkpoint",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "review-day2-q1",
+      "type": "single",
+      "prompt": "Four results reach the head of after-sales' desk about a model that predicts late deliveries. Which one should she question first?",
+      "options": [
+        "AUC 0.97 from a random split of rows that include a \"delay reason\" column",
+        "AUC 0.74 with a spread of 0.02 over five folds",
+        "AUC 0.71 when trained on last year and scored on this year",
+        "A miss rate of 30% in one small region, shown as 6 of 20"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A \"delay reason\" exists only after a delivery is late: a target leak. With a random split on top, 0.97 is the score of an easier problem.",
+      "misconceptions": [
+        "",
+        "A modest score with its spread over folds is how an honest result looks",
+        "A time split is the cautious choice: the past predicts the future",
+        "A subgroup table with counts is a careful report, even when one group looks bad"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 3,
+      "slide": "review-day2",
+      "pool": "checkpoint",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "check-sampling-q1",
+      "type": "single",
+      "prompt": "You ask Kafeel the same refund question 20 times at temperature 0.7. It answers \"14 days\" 16 times, \"30 days\" 3 times and \"I am not sure\" once. The policy says 14 days. Which line is supported?",
+      "options": [
+        "Kafeel answers the refund question correctly",
+        "Kafeel gets the refund period wrong",
+        "At temperature 0.7 Kafeel gave the policy's value in 16 of 20 runs and a wrong value in 3",
+        "Kafeel is 80% accurate on refund questions"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The supported line gives the setting, the counts and nothing more. \"80% accurate\" claims a rate for all refund questions from one question asked 20 times.",
+      "misconceptions": [
+        "Reports the most common answer as if it were the only one",
+        "Lets three runs decide the description of twenty",
+        "",
+        "Turns a count from 20 runs into a fixed property of the model"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 3,
+      "session": 1,
+      "slide": "check-sampling",
+      "pool": "checkpoint",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "check-context-q1",
+      "type": "single",
+      "prompt": "A team pastes a 200-page service manual into every request and asks Kafeel about one torque value on page 117. The manual fits in the window. Answers are sometimes wrong. What is the first thing to try?",
+      "options": [
+        "Use a model with a larger context window",
+        "Find the page first and give the model that page with its source",
+        "Raise the temperature so the model explores more",
+        "Ask the model to memorise the manual for next time"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The fact is in the window and is not reliably used. A short, relevant context is the remedy; a larger window is more of the same problem.",
+      "misconceptions": [
+        "Treats a longer window as better attention: the manual already fits",
+        "",
+        "Changes the variety of the answers, not whether the fact on page 117 is used",
+        "Assumes the model keeps the manual between requests: each request starts from its window only"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 3,
+      "session": 2,
+      "slide": "check-context",
+      "pool": "checkpoint",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "check-grounding-q1",
+      "type": "single",
+      "prompt": "The policy says: \"A spare part fitted during a repair is covered for 6 months.\" It says nothing about labour. A customer asks: \"Is the labour covered too, and for how long?\" Which reply is unsupported?",
+      "options": [
+        "\"The policy does not say whether labour is covered.\"",
+        "\"The part is covered for 6 months. The policy does not mention labour.\"",
+        "\"I cannot answer that; please contact Rukn Care.\"",
+        "\"Yes, labour is covered for 6 months, like the part.\""
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The last reply extends the part's term to labour by analogy. It sounds reasonable and the policy does not say it.",
+      "misconceptions": [
+        "This reply is supported: it reports the policy's silence",
+        "This reply is supported: it gives the stated term and reports the silence",
+        "This reply abstains: unhelpful, and it states nothing false",
+        ""
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": 3,
+      "session": 3,
+      "slide": "check-grounding",
+      "pool": "checkpoint",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "check-evidence-q1",
+      "type": "single",
+      "prompt": "A model card reports: \"92% on DocQA. Questions drawn from public web pages of 2023. Training data up to March 2025. Score: best of 5 runs, exact match.\" A ministry wants to use it on its circulars of 2026. What does 92% support?",
+      "options": [
+        "That with five tries it answers 92% of questions on 2023 web pages it may have seen",
+        "That the model will answer about 92% of questions on the circulars",
+        "Nothing, because benchmark numbers are marketing",
+        "That the model understands official documents"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Public pages of 2023 precede the training cut-off, and best of 5 is not one attempt. The number is true for that test; the circulars are another test.",
+      "misconceptions": [
+        "",
+        "Carries a score to new documents the model cannot have seen, and to one try in place of five",
+        "Dismisses a real measurement: the number is true for what was measured",
+        "Reads exact-match scoring as proof of understanding of any document"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": 3,
+      "session": 4,
+      "slide": "check-evidence",
+      "pool": "checkpoint",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-loss-01",
+      "type": "single",
+      "prompt": "Two lines predict repair minutes for three tickets whose real minutes are 40, 50 and 60. Line P predicts 40, 50, 70. Line Q predicts 45, 55, 65. Which line has the lower mean squared error?",
+      "options": [
+        "Line P, because it is exactly right on two of three tickets",
+        "Line Q, with a mean squared error of 25 against 33.3",
+        "Neither: both lines are wrong by 10 minutes in total",
+        "Line P, with a mean squared error of 10 against 15"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "P has squared errors 0, 0, 100 (mean 33.3); Q has 25, 25, 25 (mean 25). Squaring punishes one large error more than several small ones.",
+      "misconceptions": [
+        "Counts exact hits and ignores the size of the one large error",
+        "",
+        "Adds the errors without squaring them: the total is 10 for P and 15 for Q, and it is the squares that are averaged",
+        "Averages the errors without squaring them"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 1,
+      "slide": "line-and-loss",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-loss-02",
+      "type": "single",
+      "prompt": "An analyst says: \"Training finished: the loss on the training tickets stopped falling.\" What has been established?",
+      "options": [
+        "That the model will be accurate on next month's tickets",
+        "That the model has found the true relation between features and label",
+        "That the fitting on the training tickets is finished",
+        "That the model has more capacity than the problem needs"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "A training loss that has stopped falling says the fitting is done. It says nothing yet about tickets the model has not seen.",
+      "misconceptions": [
+        "Takes a training result as evidence about new data",
+        "Treats a good fit to past examples as the truth about the world",
+        "",
+        "Reads a finished fit as a sign of overfitting, which only a validation score can show"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 1,
+      "slide": "reduce-the-loss",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-train-01",
+      "type": "single",
+      "prompt": "A one-nearest-neighbour rule built from 400 tickets is scored on those same 400 tickets. What will the accuracy be, and why?",
+      "options": [
+        "100%, because every ticket is its own nearest neighbour",
+        "About the share of the majority class, because the rule guesses",
+        "It cannot be known without running the rule on the data",
+        "About 50%, because the rule has two labels to choose from"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Each training ticket is at distance zero from itself, so the rule returns the label it was given. The score was certain before running anything.",
+      "misconceptions": [
+        "",
+        "Confuses a rule that looks up neighbours with a rule that knows nothing",
+        "Misses that the outcome follows from how the rule works",
+        "Treats a classifier as a coin because there are two classes"
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 1,
+      "slide": "training-score-flatters",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-train-02",
+      "type": "single",
+      "prompt": "A tree scores 99% on its training tickets and 70% on validation tickets; the majority baseline is 73%. Which statement fits these numbers?",
+      "options": [
+        "The validation tickets must be mislabelled",
+        "The tree needs more depth to close the gap",
+        "The tree is 99% accurate and the validation set is unlucky",
+        "The tree has learnt its training tickets, noise included"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A near-perfect training score with a validation score below the baseline is the signature of overfitting: the model has memorised accidents that do not return in new tickets.",
+      "misconceptions": [
+        "Blames the data for a pattern that overfitting explains",
+        "Adds capacity when too much capacity is the problem",
+        "Takes the training score as the model's quality",
+        ""
+      ],
+      "lo": [
+        "LO1"
+      ],
+      "day": 1,
+      "session": 3,
+      "slide": "why-it-overfits",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-baseline-01",
+      "type": "single",
+      "prompt": "In a depot's data 12% of deliveries are late. A model that predicts lateness reports 88% accuracy on test deliveries. What should you compute before praising it?",
+      "options": [
+        "The accuracy on the deliveries the model was trained on",
+        "The accuracy of always predicting \"on time\"",
+        "The accuracy to two more decimals",
+        "The number of features the model uses"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Always predicting \"on time\" is right for 88% of deliveries. A model at 88% may have learnt nothing.",
+      "misconceptions": [
+        "Uses a score that measures memory as well as learning",
+        "",
+        "Looks for precision where the question is what the number is compared with",
+        "Judges a model by its inputs and not by its gain over no model"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 1,
+      "session": 2,
+      "slide": "majority-baseline",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-split-01",
+      "type": "single",
+      "prompt": "You tried ten settings, chose the one with the best validation score (81%) and then measured 78% on the test set. Which number goes into the report as the expected performance?",
+      "options": [
+        "81%, because it belongs to the setting that was chosen",
+        "79.5%, the average of the two",
+        "78%, because the test set took part in no choice",
+        "The best of the ten test scores, measured now"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The validation score of the winner is the best of ten tries and so a little lucky. The test score took part in no choice.",
+      "misconceptions": [
+        "Reports a score that was selected for being high",
+        "Averages an optimistic number with an honest one",
+        "",
+        "Turns the test set into a second validation set"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 1,
+      "session": 3,
+      "slide": "choose-then-test",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-cv-01",
+      "type": "single",
+      "prompt": "Over five folds model A has a mean score of 0.790 with a spread of 0.012, and model B 0.786 with a spread of 0.015. A is ahead in three folds, B in two. What do you conclude?",
+      "options": [
+        "The folds cannot separate the two models",
+        "A is better, because its mean is higher",
+        "B is better, because its spread is larger",
+        "A is better, because it wins the majority of folds"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "A gap of 0.004 is well inside the spread from fold to fold, and the wins are split three to two. Choose on simplicity or cost.",
+      "misconceptions": [
+        "",
+        "Reads a gap smaller than the spread as a real difference",
+        "Takes a larger spread for a strength",
+        "Treats three of five as proof when single folds differ by more than the gap"
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 1,
+      "slide": "cv-results",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-cv-02",
+      "type": "single",
+      "prompt": "Why is a scaler placed inside the pipeline that is cross-validated, and not applied to the whole table first?",
+      "options": [
+        "Because scaling the whole table is slower than scaling each fold",
+        "Because the model cannot read unscaled validation rows",
+        "Because cross-validation changes the scale of the labels",
+        "Because a scaler fitted on all rows has seen the validation rows"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Anything fitted on all the rows has seen the validation fold. Inside the pipeline the scaler is fitted again on the training folds of each round.",
+      "misconceptions": [
+        "Makes it a question of speed",
+        "Confuses where a step is fitted with whether it is applied",
+        "Invents an effect of cross-validation on the labels",
+        ""
+      ],
+      "lo": [
+        "LO2"
+      ],
+      "day": 2,
+      "session": 1,
+      "slide": "pipeline-in-folds",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-leak-01",
+      "type": "single",
+      "prompt": "A hospital predicts at admission whether a patient will be readmitted within 30 days. Which candidate feature is a target leak?",
+      "options": [
+        "The patient's age at admission",
+        "The number of earlier admissions in the last twelve months",
+        "The discharge note written at the end of this stay",
+        "The ward the patient was admitted to"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "The model must decide at admission. A discharge note is written at the end of the stay and describes how it went, so it is not available at the moment of prediction.",
+      "misconceptions": [
+        "Known at admission",
+        "Known at admission, from earlier records",
+        "",
+        "Known at admission"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 2,
+      "session": 2,
+      "slide": "target-leak",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-leak-02",
+      "type": "single",
+      "prompt": "A table of 10,000 loan applications contains 2,000 rows that are second copies of the same applications. A random split gives a high test score. After removing the copies the score falls. Why did it fall?",
+      "options": [
+        "Because the copies had wrong labels",
+        "Because a copy in training gave away its twin in the test",
+        "Because the model had less data to learn from",
+        "Because removing rows changes the majority baseline of the table"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "With copies on both sides of the split the model meets test rows it has already seen with their labels. No row was wrong; the split was.",
+      "misconceptions": [
+        "Looks for a fault in the rows when the fault is in the split",
+        "",
+        "Blames the smaller table, although every distinct application is still there",
+        "Points at the baseline, which copies of random rows hardly move"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 2,
+      "session": 2,
+      "slide": "duplicate-leak",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-leak-03",
+      "type": "single",
+      "prompt": "A model will be used every Monday to predict that week's second visits. Which way of testing it matches its use?",
+      "options": [
+        "Train on tickets up to a date, test on the tickets after it",
+        "Train and test on random halves of all tickets",
+        "Train on the newest tickets and test on the oldest",
+        "Train on all tickets and test on a random tenth of the same tickets"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "In use the model always predicts tickets later than anything it has seen. A split by time reproduces that; a random split lets it train on the future.",
+      "misconceptions": [
+        "",
+        "Lets the model train on tickets later than the ones it is tested on",
+        "Reverses time: the model would predict the past from the future",
+        "Tests on rows the model was trained on"
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 2,
+      "session": 2,
+      "slide": "temporal-leak",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-leak-04",
+      "type": "single",
+      "prompt": "A leakage note reads: as received 0.98; without a post-outcome column 0.91; one row per ticket 0.80; past predicts future 0.76. Which number should the service expect in use?",
+      "options": [
+        "0.98, the score of the full pipeline",
+        "0.86, the average of the four",
+        "0.91, because only the first fix removed a real error",
+        "0.76, the only score with no leak left"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Each earlier number still contains information the model will not have in use. Only the last one was measured under the conditions of use.",
+      "misconceptions": [
+        "Reports the score of an easier problem",
+        "Averages honest and inflated numbers",
+        "Treats duplicates and the future as harmless",
+        ""
+      ],
+      "lo": [
+        "LO3"
+      ],
+      "day": 2,
+      "session": 2,
+      "slide": "score-ladder",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-thr-01",
+      "type": "single",
+      "prompt": "At one threshold a model flags 200 tickets. 80 of them needed a second visit. In total 100 tickets needed a second visit. What are precision and recall?",
+      "options": [
+        "Precision 80%, recall 40%",
+        "Precision 40%, recall 80%",
+        "Precision 50%, recall 80%",
+        "Precision 40%, recall 20%"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "Precision is 80 of the 200 flagged (40%). Recall is 80 of the 100 that needed a second visit (80%).",
+      "misconceptions": [
+        "Swaps the two: divides by the wrong totals",
+        "",
+        "Divides the 100 real cases by the 200 flags for precision",
+        "Divides the misses, not the hits, by the real cases for recall"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 1,
+      "session": 4,
+      "slide": "precision-recall",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-thr-02",
+      "type": "single",
+      "prompt": "A prepared visit costs SAR 70 per flagged ticket and a missed second visit costs SAR 340. Threshold X flags 500 tickets and misses 50. Threshold Y flags 300 and misses 100. Which costs less?",
+      "options": [
+        "Y, at SAR 21,000 against SAR 35,000",
+        "X, because it misses fewer second visits",
+        "X, at SAR 52,000 against SAR 55,000",
+        "Y, because it flags fewer tickets"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "X costs 70 × 500 + 340 × 50 = 52,000. Y costs 70 × 300 + 340 × 100 = 55,000.",
+      "misconceptions": [
+        "Counts the flags only and forgets the misses",
+        "Decides by one kind of error without pricing either",
+        "",
+        "Decides by the other kind of error without pricing either"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 1,
+      "session": 4,
+      "slide": "threshold-table",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-thr-03",
+      "type": "single",
+      "prompt": "The cost of a missed second visit doubles after a new customer guarantee. The model is unchanged. What happens to the cheapest threshold?",
+      "options": [
+        "It falls: more tickets are worth a flag",
+        "It rises: flags must now be surer",
+        "It stays: the threshold belongs to the model",
+        "It returns to 0.5, the neutral value"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "When a miss costs more, a flag is worth paying for at lower probabilities, so the cheapest threshold moves down.",
+      "misconceptions": [
+        "",
+        "Moves the threshold the wrong way",
+        "Treats the threshold as a property of the model and not of the costs",
+        "Falls back on a default that no cost table supports"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 1,
+      "session": 4,
+      "slide": "cost-table",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-sub-01",
+      "type": "single",
+      "prompt": "A subgroup table shows a miss rate of 10% for group G, from 2 misses in 20 cases, against 20% overall. How should this row be reported?",
+      "options": [
+        "As proof that the model works best for the customers of group G",
+        "As 20%, since G is part of the whole",
+        "It should be left out as too small",
+        "As 2 of 20, with a note that the rate is uncertain"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "A rate from 20 cases moves by 5 points with one ticket. Report the count with the rate and say that it is uncertain.",
+      "misconceptions": [
+        "Reads a small-sample rate as a stable fact",
+        "Replaces the measurement with the average it was meant to question",
+        "Hides exactly the kind of group an average hides",
+        ""
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 2,
+      "session": 3,
+      "slide": "by-appliance",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-sub-02",
+      "type": "single",
+      "prompt": "In one region a model flags almost every ticket. In that region the feature \"parts in stock\" has the same value on every ticket. What is the most likely cause, and the fix?",
+      "options": [
+        "Too few tickets from that region; collect more of the same",
+        "The feature is not recorded there; fix the recording first",
+        "The threshold is too low there; raise it for that one region only",
+        "The region is harder; accept the error rate"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "A feature that is constant in one group carries no information there. More tickets with the same unrecorded flag teach the same thing; the fix is in the data collection.",
+      "misconceptions": [
+        "Adds data that has the same defect",
+        "",
+        "Tunes a threshold on top of a missing signal",
+        "Accepts a gap that has a findable cause"
+      ],
+      "lo": [
+        "LO4"
+      ],
+      "day": 2,
+      "session": 3,
+      "slide": "three-suspects",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-tok-01",
+      "type": "single",
+      "prompt": "A reply limit of 100 tokens is tuned on English text. The same replies translated into Arabic have fewer words. With the course's tokeniser, what happens?",
+      "options": [
+        "The Arabic replies fit more easily, since they have fewer words to count",
+        "Nothing changes: a token is a word in every language",
+        "The Arabic replies use about half the tokens",
+        "The Arabic replies reach the limit sooner, since they need more tokens"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Limits are counted in tokens. In the lab the Arabic policy had fewer words and more tokens than the English one (about 1.8 against 1.2 tokens per word).",
+      "misconceptions": [
+        "Counts words where the limit counts tokens",
+        "Equates tokens with words",
+        "Reverses the direction measured in the lab",
+        ""
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 2,
+      "session": 4,
+      "slide": "arabic-tokens",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-tok-02",
+      "type": "single",
+      "prompt": "What is a language model fitted to do during pretraining?",
+      "options": [
+        "Give a high probability to the token that comes next",
+        "Answer questions correctly according to a reference book",
+        "Store its training documents so that it can look them up",
+        "Follow instructions written by a user"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "Pretraining reduces a loss on next-token prediction. Answering and following instructions are shaped later, in post-training, and no document is stored for lookup.",
+      "misconceptions": [
+        "",
+        "Assumes a notion of correctness that pretraining does not have",
+        "Treats the model as a database of its training text",
+        "Attributes to pretraining what post-training adds"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 2,
+      "session": 4,
+      "slide": "same-recipe",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-samp-01",
+      "type": "single",
+      "prompt": "The same prompt is run 20 times at temperature 0 and 20 times at temperature 1.5. What do you expect?",
+      "options": [
+        "The same answers in both sets, since the prompt is the same",
+        "Identical answers at 0 and more varied answers at 1.5",
+        "More correct answers at 1.5, since the model explores more",
+        "More varied answers at 0, since nothing is held fixed"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "At temperature 0 the most likely token is always taken. A higher temperature flattens the probabilities, so less likely tokens are drawn more often.",
+      "misconceptions": [
+        "Ignores that the choice of each token is a draw",
+        "",
+        "Confuses variety with correctness",
+        "Reverses the effect of temperature"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 3,
+      "session": 1,
+      "slide": "temperature",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-samp-02",
+      "type": "single",
+      "prompt": "A colleague shows one screenshot in which an assistant gives a wrong refund period and concludes that the assistant \"gets refunds wrong\". What is missing?",
+      "options": [
+        "Nothing: one wrong answer is enough to describe how the model behaves",
+        "A second screenshot from another colleague",
+        "Counts over many logged runs, with the settings and seeds",
+        "The assistant's own explanation of its answer"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Above temperature 0 one answer is one draw. A behaviour is described by counts over many logged runs with their settings.",
+      "misconceptions": [
+        "Describes a distribution by one draw",
+        "Adds one more anecdote",
+        "",
+        "Asks the model to vouch for itself"
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 3,
+      "session": 1,
+      "slide": "one-run-one-draw",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-ctx-01",
+      "type": "single",
+      "prompt": "A recall test places one fact at five positions of a long document, 8 runs per position, and finds 8, 7, 4, 6, 8 hits. Which statement does the table support?",
+      "options": [
+        "The model cannot use the middle of long documents",
+        "Position 75% is clearly better than position 50%",
+        "Long documents are safe as long as they fit in the context window",
+        "In this test recall was lower in the middle than at the ends"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "The table supports a statement about this test. Eight runs per cell cannot rank 4 against 6, and one document and one model do not carry a general claim.",
+      "misconceptions": [
+        "Generalises from one document, one model and 8 runs per cell",
+        "Ranks two cells that differ by two runs",
+        "Contradicts the table: the document fitted and recall still dropped",
+        ""
+      ],
+      "lo": [
+        "LO5"
+      ],
+      "day": 3,
+      "session": 2,
+      "slide": "what-table-supports",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-fab-01",
+      "type": "single",
+      "prompt": "A policy says: \"Filters are covered for 90 days.\" It says nothing about batteries. Asked about batteries, a model answers: \"Batteries are covered for 90 days, like filters.\" How is this answer graded against the policy?",
+      "options": [
+        "Unsupported: the policy does not say it",
+        "Supported: it uses a number from the policy",
+        "Abstained: it is unsure about batteries",
+        "Supported: the analogy is reasonable"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "The answer states a term for batteries that the policy does not contain. Reasoning by analogy from a nearby clause is a common form of fabrication.",
+      "misconceptions": [
+        "",
+        "Accepts a number because it appears somewhere in the source",
+        "Mistakes a confident statement for a refusal",
+        "Grades by plausibility and not against the source"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": 3,
+      "session": 3,
+      "slide": "three-grades",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-fab-02",
+      "type": "single",
+      "prompt": "With the policy in the context, 3 of 20 answers are unsupported; without it, 11 of 20. What follows for use with customers?",
+      "options": [
+        "The model is safe for customers once the policy is in the context",
+        "Grounding is useless, since errors remain",
+        "Grounding helps; answers still need a check against the source",
+        "The 3 remaining errors are noise and can be ignored"
+      ],
+      "correct": [
+        2
+      ],
+      "explanation": "Putting the source in the context lowered unsupported answers a great deal and did not remove them. About one answer in seven would still mislead a customer.",
+      "misconceptions": [
+        "Reads a large improvement as a guarantee",
+        "Dismisses a measured improvement",
+        "",
+        "Ignores errors that reach a customer"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": 3,
+      "session": 3,
+      "slide": "with-and-without",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-claim-01",
+      "type": "single",
+      "prompt": "An agent benchmark reports a model's score as 14%. The paper defines the score of a task as half the share of checkpoints passed plus half for completing the task. Counted as tasks fully completed, the same logs give 7%. Which sentence is supported?",
+      "options": [
+        "The agent finishes about 14% of the work tasks it is given, start to end",
+        "On these tasks it earns 14% partial credit and completes 7% of them",
+        "The agent is 7% accurate on any task",
+        "The published 14% is false, since only 7% of the tasks were completed"
+      ],
+      "correct": [
+        1
+      ],
+      "explanation": "The number is true for what was measured: partial credit on these tasks. It does not say that 14% of tasks are completed, and 7% holds for these tasks only.",
+      "misconceptions": [
+        "Reads partial credit as completed tasks",
+        "",
+        "Stretches one benchmark's count to all tasks",
+        "Calls a correctly computed number false because a sentence built on it is too wide"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": 3,
+      "session": 4,
+      "slide": "three-ways",
+      "level": "analyze",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-claim-02",
+      "type": "single",
+      "prompt": "A benchmark's questions were published in 2023. A model's training data run to mid-2025. Why does this weaken the benchmark score as evidence?",
+      "options": [
+        "Because older questions are always easier",
+        "Because the benchmark is too small",
+        "Because the model cannot answer questions from before its cut-off",
+        "Because the model may have seen the questions in training"
+      ],
+      "correct": [
+        3
+      ],
+      "explanation": "Questions that were public before the cut-off, or text about them, may be in the training data. The score may then measure memory of the test.",
+      "misconceptions": [
+        "Assumes age makes questions easy",
+        "Raises size, which the dates say nothing about",
+        "Reverses the role of the cut-off",
+        ""
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": 3,
+      "session": 4,
+      "slide": "contamination",
+      "level": "understand",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    },
+    {
+      "id": "q-claim-03",
+      "type": "single",
+      "prompt": "A retailer revised its warranty last month. An assistant whose training text ends a year ago is asked about the warranty, with no document in its context. What is the most likely behaviour?",
+      "options": [
+        "It answers fluently with the old terms or invented ones",
+        "It says that it cannot know the current terms",
+        "It answers with the new terms, since it reasons from first principles",
+        "It refuses to answer questions about warranties"
+      ],
+      "correct": [
+        0
+      ],
+      "explanation": "After its cut-off a model has no text about the change. It does not go silent: it continues plausibly from what it has.",
+      "misconceptions": [
+        "",
+        "Expects a model to know the limits of its own knowledge reliably",
+        "Expects reasoning to supply a fact that was never in its data",
+        "Expects a refusal where a fluent continuation is the trained behaviour"
+      ],
+      "lo": [
+        "LO6"
+      ],
+      "day": 3,
+      "session": 3,
+      "slide": "knowledge-cutoff",
+      "level": "apply",
+      "pool": "practice",
+      "weight": 1,
+      "timer": 30
+    }
+  ]
+}

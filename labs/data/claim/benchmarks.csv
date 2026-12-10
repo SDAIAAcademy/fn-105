@@ -1,0 +1,5 @@
+benchmark,where_reported,first_public,source
+MMLU,model card,2020-09,https://arxiv.org/abs/2009.03300
+API-Bank,model card,2023-04,https://arxiv.org/abs/2304.08244
+Gorilla Benchmark API Bench,model card,2023-05,https://arxiv.org/abs/2305.15334
+TheAgentCompany,agent result,2024-12,https://arxiv.org/abs/2412.14161

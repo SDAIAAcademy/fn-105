@@ -1,0 +1,27 @@
+{
+ "__frame__": {
+  "columns": [
+   "percent",
+   "tasks_counted"
+  ],
+  "index": [
+   "completed tasks",
+   "partial completion score",
+   "share of points"
+  ],
+  "data": [
+   [
+    7.4285714286,
+    13.0
+   ],
+   [
+    14.1078231293,
+    null
+   ],
+   [
+    20.7870748299,
+    null
+   ]
+  ]
+ }
+}

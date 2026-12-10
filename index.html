@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-ax="page" data-track="foundations">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Machine Learning and Language Models Work · SDAIA Academy</title>
+<meta name="generator" content="SDAIA Academy engine 1.0.0">
+<meta name="description" content="Train, validate and question a model on 5,000 repair tickets, then measure a language model before trusting it">
+<link rel="icon" href="_engine/icon.svg">
+<link rel="alternate" type="text/markdown" href="index.md">
+<link rel="describedby" href="llms.txt">
+<link rel="stylesheet" href="_engine/academy.css">
+</head>
+<body>
+<header>
+<div class="wrap">
+<div class="top"><div class="logo" id="logo"></div><nav><a href="slides/day1.html">Slides</a><a href="practice.html">Practice</a><a href="index.md" type="text/markdown">Markdown</a></nav></div>
+<div class="kicker">Data &amp; AI Foundations Track · SDAIA Academy · FN-105</div>
+<h1>How Machine Learning and Language Models Work<span class="sub ar" lang="ar" dir="rtl">كيف يعمل تعلم الآلة والنماذج اللغوية</span></h1>
+<p>Train, validate and question a model on 5,000 repair tickets, then measure a language model before trusting it</p>
+<div class="meta"><span class="track">Data &amp; AI Foundations Track</span><span>3 teaching days + capstone day</span><span>21 hours</span><span>Level 100</span><span>Foundations badge</span></div>
+</div>
+</header>
+<main class="wrap">
+<h2>About the course</h2>
+<p>Participants find out how models are made and where they fail by doing the work in small steps. The case is the after-sales service of a fictional home-appliance retailer. They fit a nearest-neighbour rule and a line by hand, then train and validate a classifier that predicts which repair tickets need a second visit, overfit it on purpose and find planted leakage. They then count tokens in Arabic and English, sample from a small open-weight model, test recall across a long warranty document, and check a published model claim against its evidence.</p>
+<p><b>Who it is for:</b> Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.</p>
+<p><b>Format:</b> Intensive: 3 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task</p>
+<h2>The case study</h2>
+<div class="note info"><b>Rukn Home Appliances.</b> Rukn Home Appliances is a fictional retailer; Rukn Care is its after-sales service. Participants work on 5,000 synthetic repair tickets, a model called Awwal that predicts which tickets need a second visit, the bilingual warranty policy that a small open-weight language model is measured on, and, in the last session, a real published launch claim read against its model card and an independent agent result recomputed from its public per-task logs. All case data are synthetic and generated with a fixed seed.</div>
+<h2>The course</h2>
+<div class="day">
+<div class="day-head c-teal"><div><div class="t">Day 1 · 4 sessions · 4 labs</div><h3>Models from examples</h3></div><a class="btn" href="slides/day1.html">Open the slides</a></div>
+<div class="scroll"><table>
+<tr><th>Session</th><th>Topic</th><th>Lab</th></tr>
+<tr><td>1</td><td><b>Learning by hand</b><br>Features, labels and loss, with a nearest-neighbour rule and a line fitted by pencil.<ul><li>Name the features, the label and the loss of a small prediction task</li><li>Classify a new ticket with a nearest-neighbour rule and compare two lines by their loss</li><li>Explain why a score on the training tickets overstates the score on new tickets</li></ul></td><td><a href="labs/D1_1_by_hand.ipynb">Lab 1.1 · Twelve tickets by hand</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D1_1_by_hand.ipynb">Open in Colab</a></td></tr>
+<tr><td>2</td><td><b>Training and testing</b><br>A split, a majority baseline and two classifiers on 5,000 tickets.<ul><li>Split tickets into training, validation and test parts and say what each is for</li><li>Compute a majority baseline and read every score against it</li><li>Train a logistic regression and a small tree and compare training and test scores</li></ul></td><td><a href="labs/D1_2_train_and_test.ipynb">Lab 1.2 · Train, test and a baseline</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D1_2_train_and_test.ipynb">Open in Colab</a></td></tr>
+<tr><td>3</td><td><b>Overfitting on purpose</b><br>Tree depth as a dial: training and validation curves, and a test set opened once.<ul><li>Produce training and validation curves over a model's capacity</li><li>Recognise underfitting and overfitting from the two curves</li><li>Choose a setting on validation data and report the test score once</li></ul></td><td><a href="labs/D1_3_overfit.ipynb">Lab 1.3 · Overfit on purpose</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D1_3_overfit.ipynb">Open in Colab</a></td></tr>
+<tr><td>4</td><td><b>Thresholds and the cost of errors</b><br>From a probability to a decision: confusion matrix, precision, recall and a cost table.<ul><li>Count true and false positives and negatives at a threshold</li><li>Compute precision and recall and say what each costs the service</li><li>Choose the threshold that minimises a stated cost</li></ul></td><td><a href="labs/D1_4_threshold.ipynb">Lab 1.4 · A threshold from the cost table</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D1_4_threshold.ipynb">Open in Colab</a></td></tr>
+</table></div>
+</div>
+<div class="day">
+<div class="day-head c-cyan"><div><div class="t">Day 2 · 4 sessions · 4 labs</div><h3>Evaluation and leakage</h3></div><a class="btn" href="slides/day2.html">Open the slides</a></div>
+<div class="scroll"><table>
+<tr><th>Session</th><th>Topic</th><th>Lab</th></tr>
+<tr><td>1</td><td><b>Cross-validation</b><br>One split is one draw: five folds, the spread, and models compared inside it.<ul><li>Explain why one split gives one draw of a score</li><li>Run five-fold cross-validation and report the mean and the spread</li><li>Compare a baseline and three models and decide whether a gap is larger than the spread</li></ul></td><td><a href="labs/D2_1_cross_validation.ipynb">Lab 2.1 · Three models over five folds</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_1_cross_validation.ipynb">Open in Colab</a></td></tr>
+<tr><td>2</td><td><b>Finding leakage</b><br>Three ways the answer reaches the model: a post-outcome column, duplicates and the future.<ul><li>Distinguish target, duplicate and temporal leakage</li><li>Find each leak in a pipeline and measure the score before and after its fix</li><li>Fit every preparation step on training data only</li></ul></td><td><a href="labs/D2_2_leakage.ipynb">Lab 2.2 · Three planted leaks</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_2_leakage.ipynb">Open in Colab</a></td></tr>
+<tr><td>3</td><td><b>Error by subgroup</b><br>An average hides groups: error rates by appliance type and region, and who pays for them.<ul><li>Compute miss and false-alarm rates for each subgroup with its count</li><li>Propose a cause for a subgroup gap and check it in the data</li><li>State who a wrong prediction affects</li></ul></td><td><a href="labs/D2_3_subgroups.ipynb">Lab 2.3 · Error by appliance and region</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_3_subgroups.ipynb">Open in Colab</a></td></tr>
+<tr><td>4</td><td><b>Tokens and next-token prediction</b><br>What a language model reads and what it produces: tokens in, a probability for every next token out.<ul><li>Split Arabic and English text into tokens and compare the counts</li><li>Read the most likely next tokens and their probabilities from a logged run</li><li>Describe pretraining and post-training as two stages of fitting to a loss</li></ul></td><td><a href="labs/D2_4_tokens.ipynb">Lab 2.4 · Tokens and next-token probabilities</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_4_tokens.ipynb">Open in Colab</a></td></tr>
+</table></div>
+</div>
+<div class="day">
+<div class="day-head c-coral"><div><div class="t">Day 3 · 4 sessions · 4 labs</div><h3>Language models and their limits</h3></div><a class="btn" href="slides/day3.html">Open the slides</a></div>
+<div class="scroll"><table>
+<tr><th>Session</th><th>Topic</th><th>Lab</th></tr>
+<tr><td>1</td><td><b>Sampling and variability</b><br>One prompt, many answers: temperature, seeds and how often the answers agree.<ul><li>Explain how temperature changes the choice of the next token</li><li>Measure agreement across repeated runs of one prompt</li><li>Report a model behaviour from several logged runs, never from one</li></ul></td><td><a href="labs/D3_1_sampling.ipynb">Lab 3.1 · Twenty samples at three temperatures</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D3_1_sampling.ipynb">Open in Colab</a></td></tr>
+<tr><td>2</td><td><b>Context and recall</b><br>The context window is all the model sees: what fits, and what is found in a long document.<ul><li>Describe the context window and count what a document takes of it</li><li>Test recall of one fact at several positions of a long document</li><li>Say when a tool or a search step is the better way to bring a fact in</li></ul></td><td><a href="labs/D3_2_recall.ipynb">Lab 3.2 · One fact at five positions</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D3_2_recall.ipynb">Open in Colab</a></td></tr>
+<tr><td>3</td><td><b>Fabrication and grounding</b><br>A fluent answer without a source: counting unsupported answers with and without the policy.<ul><li>Distinguish a supported answer, an abstention and an unsupported answer</li><li>Count unsupported answers with and without the source in the context</li><li>Recognise sycophancy and a knowledge cut-off in a model's answers</li></ul></td><td><a href="labs/D3_3_grounding.ipynb">Lab 3.3 · Twenty questions, with and without the policy</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D3_3_grounding.ipynb">Open in Colab</a></td></tr>
+<tr><td>4</td><td><b>Reading AI evidence</b><br>A launch claim, a model card and the logs behind one number.<ul><li>Read a model card for what was measured, how and on what</li><li>Recompute a headline result as partial credit and as completed tasks</li><li>Write what a number supports and what it does not</li></ul></td><td><a href="labs/D3_4_evidence.ipynb">Lab 3.4 · Recompute the claim</a> <span class="muted">(25 min)</span><br><a href="https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D3_4_evidence.ipynb">Open in Colab</a></td></tr>
+</table></div>
+</div>
+<div class="day">
+<div class="day-head c-amber"><div><div class="t">Capstone</div><h3>Capstone: the modelling report and its defence</h3></div><a class="btn" href="slides/capstone.html">Open the slides</a></div>
+<div class="scroll"><table><tr><td>Each participant defends a modelling report and a behaviour sheet in ten minutes: six to present, four to rerun one experiment and explain a number the assessor selects</td></tr></table></div>
+</div>
+<h2>Capstone</h2>
+<div class="two">
+<div><p>A modelling report on a new synthetic dataset (baseline, two models, threshold, leakage check) and a behaviour sheet for one language model on the same case, submitted as a public repository whose README reports measured results, then a ten-minute defence</p><p><b>What you submit:</b> A link to a public GitHub repository: the modelling report notebook on the installation appointments (baseline, two models, threshold, leakage check), the behaviour sheet for one language model, the run logs with seeds, and a README that reports the measured results</p><p><b>Format:</b> 6 min talk and demo · 4 min Q&amp;A</p></div>
+<div><h3>Rubric</h3><div class="bar c-teal"><span>Modelling and validation<i style="--w:100%"></i></span><b>30%</b></div><div class="bar c-cyan"><span>Leakage and threshold<i style="--w:83%"></i></span><b>25%</b></div><div class="bar c-coral"><span>Language model behaviour sheet<i style="--w:83%"></i></span><b>25%</b></div><div class="bar c-purple"><span>Honesty of claims<i style="--w:67%"></i></span><b>20%</b></div></div>
+</div>
+<h2>Outcomes</h2>
+<p>By the end of the course, participants can:</p>
+<div class="day"><div class="scroll"><table>
+<tr><th></th><th>Outcomes</th><th>Level</th><th>Evidence</th></tr>
+<tr><td><b>LO1</b></td><td>Explain how a supervised model fits labelled examples by reducing a loss, and why its score on training data overstates its score on new data, given a nearest-neighbour rule and a line fitted by hand to twelve tickets</td><td>Awareness</td><td>a worked sheet and a two-sentence explanation checked against a rubric</td></tr>
+<tr><td><b>LO2</b></td><td>Use a train, validation and test split and cross-validation to compare a baseline with two models, given 5,000 synthetic repair tickets</td><td>Applied</td><td>a results table with the baseline, the spread over folds and the chosen model</td></tr>
+<tr><td><b>LO3</b></td><td>Analyse a pipeline for target, duplicate and temporal leakage and measure the score before and after each fix, given a working pipeline with three planted leaks</td><td>Applied</td><td>a leakage note naming each leak and its effect on the score</td></tr>
+<tr><td><b>LO4</b></td><td>Compute precision, recall and the cost of errors at several thresholds and choose one for a stated cost, given validation predictions and the service's cost of a missed second visit</td><td>Applied</td><td>a threshold table and the chosen threshold with its expected cost</td></tr>
+<tr><td><b>LO5</b></td><td>Describe how a language model splits text into tokens, predicts and samples the next token, and uses its context window, given logged runs of a small open-weight model on Arabic and English text</td><td>Awareness</td><td>a behaviour sheet in which every claim cites a logged run</td></tr>
+<tr><td><b>LO6</b></td><td>Identify the limits of a model claim, including fabrication, knowledge cut-off, benchmark contamination and partial versus complete credit, given a published model card and a launch claim</td><td>Awareness</td><td>a one-page evidence brief stating what the number supports and what it does not</td></tr>
+</table></div></div>
+<h2>Tools</h2>
+<div class="grid">
+<div class="card c-teal"><h3>Machine learning library</h3><p>scikit-learn · tidymodels in R</p></div>
+<div class="card c-cyan"><h3>Dataframes and plotting</h3><p>pandas with Matplotlib · Polars with seaborn</p></div>
+<div class="card c-coral"><h3>Free hosted endpoint for a small open-weight model</h3><p>a free hosted endpoint with a chat-completions style API that returns token probabilities (the labs default to LFM3-1.7B on OpenRouter's free tier) · a free hosted notebook with the model already loaded</p></div>
+<div class="card c-purple"><h3>Tokeniser library</h3><p>Hugging Face tokenizers · tiktoken</p></div>
+<div class="card c-green"><h3>Notebook environment</h3><p>JupyterLab · a free hosted notebook service such as Google Colab</p></div>
+</div>
+<h2>Before you start</h2>
+<h3>Prerequisites</h3>
+<ul><li>FN-101 Python for Data and AI Work</li><li>FN-103 Mathematics for Machine Learning: Vectors, Gradients and Probability</li><li>Loads a table into a dataframe and computes a proportion</li><li>Pre-work: a guided dataframe notebook that ends in an entry quiz (labs/00_prework_dataframes.ipynb)</li><li>Setup: a laptop processor with uv, or Google Colab. The language model labs read supplied logged runs and add a few live calls to a free hosted model with a free key. Nothing downloads a model. See labs/README.md.</li></ul>
+<div class="note tip">The labs are notebooks. Open each one in Google Colab from the table above, or clone the repository and run them locally.</div>
+<h2>Sources</h2>
+<h3>National references</h3>
+<ul><li><a href="https://sdaia.gov.sa/en/SDAIA/about/Documents/ai-principles.pdf">AI Ethics Principles (SDAIA)</a></li><li><a href="https://sdaia.gov.sa/en/SDAIA/about/Files/GenAIGuidelinesForGovernmentENCompressed.pdf">Generative AI Guidelines for Government (SDAIA)</a></li><li><a href="https://sdaia.gov.sa/en/SDAIA/about/Files/GenerativeAIPublicEN.pdf">Generative AI Guidelines for the Public (SDAIA)</a></li><li><a href="https://sdaia.gov.sa/en/SDAIA/about/Documents/DataClassificationPolicy.pdf">Data Classification Policy (National Data Management Office, SDAIA)</a></li></ul>
+<h3>Machine learning practice</h3>
+<ul><li><a href="https://scikit-learn.org/stable/common_pitfalls.html">scikit-learn user guide: Common pitfalls and recommended practices (data leakage, pipelines)</a></li><li><a href="https://scikit-learn.org/stable/modules/cross_validation.html">scikit-learn user guide: Cross-validation</a></li><li><a href="https://scikit-learn.org/stable/modules/model_evaluation.html">scikit-learn user guide: Metrics and scoring</a></li><li><a href="https://arxiv.org/abs/2207.07048">Kapoor and Narayanan (2022). Leakage and the Reproducibility Crisis in ML-based Science</a></li></ul>
+<h3>Language models and evidence</h3>
+<ul><li><a href="https://arxiv.org/abs/2307.03172">Liu and others (2023). Lost in the Middle: How Language Models Use Long Contexts</a></li><li><a href="https://arxiv.org/abs/2310.13548">Sharma and others (2023). Towards Understanding Sycophancy in Language Models</a></li><li><a href="https://arxiv.org/abs/1810.03993">Mitchell and others (2018). Model Cards for Model Reporting</a></li><li><a href="https://arxiv.org/abs/2311.04850">Yang and others (2023). Rethinking Benchmark and Contamination for Language Models with Rephrased Samples</a></li><li><a href="https://arxiv.org/abs/2407.01502">Kapoor and others (2024). AI Agents That Matter</a></li><li><a href="https://ai.meta.com/blog/meta-llama-3-1/">Meta (2024). Introducing Llama 3.1: Our most capable models to date (the launch claim of Lab 3.4)</a></li><li><a href="https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/MODEL_CARD.md">Meta. Llama 3.1 model card</a></li><li><a href="https://arxiv.org/abs/2412.14161">Xu and others (2024). TheAgentCompany: Benchmarking LLM Agents on Consequential Real World Tasks</a></li><li><a href="https://github.com/TheAgentCompany/experiments">TheAgentCompany experiment logs: per-task evaluator records of every run</a></li><li><a href="https://arxiv.org/abs/2009.03300">Hendrycks and others (2020). Measuring Massive Multitask Language Understanding (MMLU)</a></li><li><a href="https://arxiv.org/abs/2304.08244">Li and others (2023). API-Bank: A Comprehensive Benchmark for Tool-Augmented LLMs</a></li><li><a href="https://arxiv.org/abs/2305.15334">Patil and others (2023). Gorilla: Large Language Model Connected with Massive APIs</a></li></ul>
+<h3>Tools used in the labs</h3>
+<ul><li><a href="https://openrouter.ai/docs/api-reference/parameters">OpenRouter: API parameters (temperature, seed, logprobs, top_logprobs)</a></li><li><a href="https://openrouter.ai/docs/api-reference/limits">OpenRouter: API rate limits</a></li><li><a href="https://openrouter.ai/liquid/lfm-3-1.7b:free">OpenRouter: LFM3-1.7B (free), the default hosted model of the labs</a></li><li><a href="https://huggingface.co/docs/tokenizers/index">Hugging Face Tokenizers documentation</a></li><li><a href="https://github.com/openai/tiktoken">tiktoken</a></li></ul>
+<h2>Files and links</h2>
+<div class="files">
+<a href="practice.html"><b>practice.html</b><span>Practice questions with feedback</span></a>
+<a href="index.md"><b>index.md</b><span>This page as Markdown, for an AI assistant</span></a>
+<a href="llms.txt"><b>llms.txt</b><span>The course for AI assistants (llms.txt)</span></a>
+<a href="https://github.com/SDAIAAcademy/fn-105"><b>SDAIAAcademy/fn-105</b><span>The course repository</span></a>
+</div>
+</main>
+<footer><div class="wrap">SDAIA Academy · Data &amp; AI Foundations Track · How Machine Learning and Language Models Work<br><span class="muted">Course version 2027.1.0 · engine 1.0.0 · built 2026-12-09 · commit 5b3edf6</span></div></footer>
+<script type="application/json" id="academy-data">{"v":1,"engine":"1.0.0","build":{"at":"2026-12-09T17:57:46Z","version":"2027.1.0","commit":"5b3edf6"},"course":{"id":"fn-105","code":"FN-105","title":"How Machine Learning and Language Models Work","track":"foundations","lang":"en","dir":"ltr","url":"https://sdaiaacademy.github.io/fn-105/","repo":"SDAIAAcademy/fn-105","home":"index.html"},"ai":{"context":{"course":"context/course.md","courseJs":"context/course.js","day":null,"llms":"llms.txt"},"tasks":[],"tools":[]},"features":{},"strings":{}}</script>
+<script src="_engine/academy.js"></script>
+</body>
+</html>

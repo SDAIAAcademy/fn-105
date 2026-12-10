@@ -1,0 +1,10 @@
+{
+ "currency": "SAR",
+ "prepared_visit": 70,
+ "missed_second_visit": 340,
+ "notes": {
+  "prepared_visit": "Every ticket the model flags is prepared: a senior technician and the likely parts are sent. SAR 70 per flagged ticket, needed or not. A prepared visit is assumed to fix the fault.",
+  "missed_second_visit": "A ticket that needed a second visit and was not flagged: the return trip, the customer's lost day and the call-centre follow-up. SAR 340 per missed ticket."
+ },
+ "owner": "dispatch lead (synthetic)"
+}

@@ -1,0 +1,10 @@
+{
+ "claim": "Llama 3.1 405B 'rivals the top AI models' in tool use (Meta's launch announcement, July 2024).",
+ "supports": "The card reports 88.5 on BFCL and 92.0 on API-Bank, benchmarks of tool calls. On TheAgentCompany's 175 work tasks the per-task logs reproduce the published score of 14.1% (partial completion).",
+ "does_not_support": [
+  "'Rivals the top models' as an agent: it completed 7.4% of the tasks (13 of 175), against 24.0% for the top model on the same harness.",
+  "The partial score: 14.1% counts half-done tasks; counted as finished work it is 7.4%.",
+  "Rukn Care's desk: the card's dated tool-use benchmarks (API-Bank, Gorilla) were public before the December 2023 cut-off and may have been seen; Arabic is not a supported language; the agent result used one harness, OpenHands 0.14.2."
+ ],
+ "ask_for": "A run on Rukn Care's own desk tasks in Arabic and English, on the harness that would be deployed, scored as completed tasks, with the per-task logs."
+}

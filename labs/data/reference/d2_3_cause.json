@@ -1,0 +1,5 @@
+{
+ "group": "Abha",
+ "suspect": "feature means something else",
+ "evidence": "parts_in_stock is 1 on every Abha ticket, so the stock flag is not recorded there and the model has lost its strongest feature for that region."
+}

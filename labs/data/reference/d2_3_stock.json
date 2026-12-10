@@ -1,0 +1,19 @@
+{
+ "__series__": {
+  "name": "parts_in_stock",
+  "index": [
+   "Abha",
+   "Dammam",
+   "Jeddah",
+   "Riyadh",
+   "Tabuk"
+  ],
+  "data": [
+   1.0,
+   0.70409234,
+   0.7153231663,
+   0.7156695157,
+   0.5974025974
+  ]
+ }
+}
