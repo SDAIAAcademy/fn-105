@@ -140,7 +140,7 @@ Lab 3.1 · 25 min
 
 Sample one prompt twenty times at three temperatures and measure how often the answers agree.
 
-[D3_1_sampling.ipynb](https://sdaiaacademy.github.io/fn-105/labs/D3_1_sampling.ipynb)
+[D3_1_sampling.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D3_1_sampling.ipynb)
 
 - [ ] Read the sixty logged runs (4 min)
 - [ ] Agreement of the exact answers at each temperature (6 min)
@@ -245,7 +245,7 @@ Lab 3.2 · 25 min
 
 Place one warranty fact at five positions in a long document and test recall.
 
-[D3_2_recall.ipynb](https://sdaiaacademy.github.io/fn-105/labs/D3_2_recall.ipynb)
+[D3_2_recall.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D3_2_recall.ipynb)
 
 - [ ] Build the long document and count its tokens (4 min)
 - [ ] Place one fact at five positions (5 min)
@@ -362,7 +362,7 @@ Lab 3.3 · 25 min
 
 Ask twenty warranty questions with and without the policy in context and count unsupported answers.
 
-[D3_3_grounding.ipynb](https://sdaiaacademy.github.io/fn-105/labs/D3_3_grounding.ipynb)
+[D3_3_grounding.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D3_3_grounding.ipynb)
 
 - [ ] Read the twenty questions and the grading rule (4 min)
 - [ ] Grade the answers given without the policy (6 min)
@@ -468,7 +468,7 @@ Lab 3.4 · 25 min
 
 Recompute a published agent result from its per-task logs as partial credit and as completed tasks, and draft the evidence brief.
 
-[D3_4_evidence.ipynb](https://sdaiaacademy.github.io/fn-105/labs/D3_4_evidence.ipynb)
+[D3_4_evidence.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D3_4_evidence.ipynb)
 
 - [ ] Read the launch claim and the model card (4 min)
 - [ ] Reproduce the published score from the per-task logs (5 min)

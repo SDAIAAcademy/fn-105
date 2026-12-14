@@ -143,7 +143,7 @@ Lab 2.1 · 25 min
 
 Compare three models over five folds and report the spread beside the baseline.
 
-[D2_1_cross_validation.ipynb](https://sdaiaacademy.github.io/fn-105/labs/D2_1_cross_validation.ipynb)
+[D2_1_cross_validation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_1_cross_validation.ipynb)
 
 - [ ] One model, five different splits: how much the score moves (5 min)
 - [ ] Five folds by hand for one model (6 min)
@@ -248,7 +248,7 @@ Lab 2.2 · 25 min
 
 With AI off, find three planted leaks and record the score before and after each fix.
 
-[D2_2_leakage.ipynb](https://sdaiaacademy.github.io/fn-105/labs/D2_2_leakage.ipynb)
+[D2_2_leakage.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_2_leakage.ipynb)
 
 - [ ] Run the pipeline as received and write down its score (3 min)
 - [ ] Leak 1: a column recorded after the outcome (6 min)
@@ -356,7 +356,7 @@ Lab 2.3 · 25 min
 
 Compare error rates by appliance type and region and note one possible cause.
 
-[D2_3_subgroups.ipynb](https://sdaiaacademy.github.io/fn-105/labs/D2_3_subgroups.ipynb)
+[D2_3_subgroups.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_3_subgroups.ipynb)
 
 - [ ] Overall miss and false-alarm rates at the chosen threshold (4 min)
 - [ ] Error rates by appliance type, with counts (6 min)
@@ -486,7 +486,7 @@ Lab 2.4 · 25 min
 
 Count tokens on parallel Arabic and English texts and read next-token probabilities from a small open-weight model.
 
-[D2_4_tokens.ipynb](https://sdaiaacademy.github.io/fn-105/labs/D2_4_tokens.ipynb)
+[D2_4_tokens.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_4_tokens.ipynb)
 
 - [ ] Tokenise one English and one Arabic sentence (5 min)
 - [ ] Token counts for sixteen parallel clauses (6 min)

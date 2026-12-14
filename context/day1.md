@@ -152,7 +152,7 @@ Lab 1.1 · 25 min
 
 Classify twelve tickets with a nearest-neighbour rule and fit a line on paper, then reproduce both in code and score them on six new tickets.
 
-[D1_1_by_hand.ipynb](https://sdaiaacademy.github.io/fn-105/labs/D1_1_by_hand.ipynb)
+[D1_1_by_hand.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D1_1_by_hand.ipynb)
 
 - [ ] On paper: the nearest neighbour of three new tickets (6 min)
 - [ ] On paper: the loss of two lines on six tickets (6 min)
@@ -263,7 +263,7 @@ Lab 1.2 · 25 min
 
 Train a classifier on the tickets and compare its training and test scores with a majority baseline.
 
-[D1_2_train_and_test.ipynb](https://sdaiaacademy.github.io/fn-105/labs/D1_2_train_and_test.ipynb)
+[D1_2_train_and_test.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D1_2_train_and_test.ipynb)
 
 - [ ] Load the tickets and the split; the share of second visits (4 min)
 - [ ] The majority baseline (4 min)
@@ -352,7 +352,7 @@ Lab 1.3 · 25 min
 
 Raise tree depth step by step and plot training and validation curves, then choose a depth and open the test set once.
 
-[D1_3_overfit.ipynb](https://sdaiaacademy.github.io/fn-105/labs/D1_3_overfit.ipynb)
+[D1_3_overfit.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D1_3_overfit.ipynb)
 
 - [ ] Two trees: one question deep, and as deep as it wants (5 min)
 - [ ] Training and validation accuracy for depths 1 to 20 (7 min)
@@ -467,7 +467,7 @@ Lab 1.4 · 25 min
 
 Choose a threshold for second-visit predictions from the service's cost table.
 
-[D1_4_threshold.ipynb](https://sdaiaacademy.github.io/fn-105/labs/D1_4_threshold.ipynb)
+[D1_4_threshold.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D1_4_threshold.ipynb)
 
 - [ ] The confusion matrix at threshold 0.5 (5 min)
 - [ ] Precision and recall at 0.5 (5 min)

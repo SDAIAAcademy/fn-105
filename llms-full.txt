@@ -168,7 +168,7 @@ Lab 1.1 · 25 min
 
 Classify twelve tickets with a nearest-neighbour rule and fit a line on paper, then reproduce both in code and score them on six new tickets.
 
-[D1_1_by_hand.ipynb](https://sdaiaacademy.github.io/fn-105/labs/D1_1_by_hand.ipynb)
+[D1_1_by_hand.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D1_1_by_hand.ipynb)
 
 - [ ] On paper: the nearest neighbour of three new tickets (6 min)
 - [ ] On paper: the loss of two lines on six tickets (6 min)
@@ -279,7 +279,7 @@ Lab 1.2 · 25 min
 
 Train a classifier on the tickets and compare its training and test scores with a majority baseline.
 
-[D1_2_train_and_test.ipynb](https://sdaiaacademy.github.io/fn-105/labs/D1_2_train_and_test.ipynb)
+[D1_2_train_and_test.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D1_2_train_and_test.ipynb)
 
 - [ ] Load the tickets and the split; the share of second visits (4 min)
 - [ ] The majority baseline (4 min)
@@ -368,7 +368,7 @@ Lab 1.3 · 25 min
 
 Raise tree depth step by step and plot training and validation curves, then choose a depth and open the test set once.
 
-[D1_3_overfit.ipynb](https://sdaiaacademy.github.io/fn-105/labs/D1_3_overfit.ipynb)
+[D1_3_overfit.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D1_3_overfit.ipynb)
 
 - [ ] Two trees: one question deep, and as deep as it wants (5 min)
 - [ ] Training and validation accuracy for depths 1 to 20 (7 min)
@@ -483,7 +483,7 @@ Lab 1.4 · 25 min
 
 Choose a threshold for second-visit predictions from the service's cost table.
 
-[D1_4_threshold.ipynb](https://sdaiaacademy.github.io/fn-105/labs/D1_4_threshold.ipynb)
+[D1_4_threshold.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D1_4_threshold.ipynb)
 
 - [ ] The confusion matrix at threshold 0.5 (5 min)
 - [ ] Precision and recall at 0.5 (5 min)
@@ -638,7 +638,7 @@ Lab 2.1 · 25 min
 
 Compare three models over five folds and report the spread beside the baseline.
 
-[D2_1_cross_validation.ipynb](https://sdaiaacademy.github.io/fn-105/labs/D2_1_cross_validation.ipynb)
+[D2_1_cross_validation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_1_cross_validation.ipynb)
 
 - [ ] One model, five different splits: how much the score moves (5 min)
 - [ ] Five folds by hand for one model (6 min)
@@ -743,7 +743,7 @@ Lab 2.2 · 25 min
 
 With AI off, find three planted leaks and record the score before and after each fix.
 
-[D2_2_leakage.ipynb](https://sdaiaacademy.github.io/fn-105/labs/D2_2_leakage.ipynb)
+[D2_2_leakage.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_2_leakage.ipynb)
 
 - [ ] Run the pipeline as received and write down its score (3 min)
 - [ ] Leak 1: a column recorded after the outcome (6 min)
@@ -851,7 +851,7 @@ Lab 2.3 · 25 min
 
 Compare error rates by appliance type and region and note one possible cause.
 
-[D2_3_subgroups.ipynb](https://sdaiaacademy.github.io/fn-105/labs/D2_3_subgroups.ipynb)
+[D2_3_subgroups.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_3_subgroups.ipynb)
 
 - [ ] Overall miss and false-alarm rates at the chosen threshold (4 min)
 - [ ] Error rates by appliance type, with counts (6 min)
@@ -981,7 +981,7 @@ Lab 2.4 · 25 min
 
 Count tokens on parallel Arabic and English texts and read next-token probabilities from a small open-weight model.
 
-[D2_4_tokens.ipynb](https://sdaiaacademy.github.io/fn-105/labs/D2_4_tokens.ipynb)
+[D2_4_tokens.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_4_tokens.ipynb)
 
 - [ ] Tokenise one English and one Arabic sentence (5 min)
 - [ ] Token counts for sixteen parallel clauses (6 min)
@@ -1133,7 +1133,7 @@ Lab 3.1 · 25 min
 
 Sample one prompt twenty times at three temperatures and measure how often the answers agree.
 
-[D3_1_sampling.ipynb](https://sdaiaacademy.github.io/fn-105/labs/D3_1_sampling.ipynb)
+[D3_1_sampling.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D3_1_sampling.ipynb)
 
 - [ ] Read the sixty logged runs (4 min)
 - [ ] Agreement of the exact answers at each temperature (6 min)
@@ -1238,7 +1238,7 @@ Lab 3.2 · 25 min
 
 Place one warranty fact at five positions in a long document and test recall.
 
-[D3_2_recall.ipynb](https://sdaiaacademy.github.io/fn-105/labs/D3_2_recall.ipynb)
+[D3_2_recall.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D3_2_recall.ipynb)
 
 - [ ] Build the long document and count its tokens (4 min)
 - [ ] Place one fact at five positions (5 min)
@@ -1355,7 +1355,7 @@ Lab 3.3 · 25 min
 
 Ask twenty warranty questions with and without the policy in context and count unsupported answers.
 
-[D3_3_grounding.ipynb](https://sdaiaacademy.github.io/fn-105/labs/D3_3_grounding.ipynb)
+[D3_3_grounding.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D3_3_grounding.ipynb)
 
 - [ ] Read the twenty questions and the grading rule (4 min)
 - [ ] Grade the answers given without the policy (6 min)
@@ -1461,7 +1461,7 @@ Lab 3.4 · 25 min
 
 Recompute a published agent result from its per-task logs as partial credit and as completed tasks, and draft the evidence brief.
 
-[D3_4_evidence.ipynb](https://sdaiaacademy.github.io/fn-105/labs/D3_4_evidence.ipynb)
+[D3_4_evidence.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D3_4_evidence.ipynb)
 
 - [ ] Read the launch claim and the model card (4 min)
 - [ ] Reproduce the published score from the per-task logs (5 min)
