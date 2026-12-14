@@ -1220,7 +1220,7 @@
     {
       "id": "q-fab-03",
       "type": "single",
-      "prompt": "The warranty policy says washer motors are covered for 7 years and door seals for 1 year. It says nothing about drums. The assistant gives five answers. The motor answer says 7 years. The seal answer says it cannot say. One drum answer says 7 years, like the motor. Another drum answer says the policy does not say. A second motor answer says 10 years. How should the five answers be graded?",
+      "prompt": "The warranty policy says washer motors are covered for 7 years and door seals for 1 year. It says nothing about drums. The assistant gives five answers. The motor answer says 7 years. The seal answer says it cannot say. One drum answer says 7 years, like the motor. Another drum answer says the policy does not say. A second motor answer says 10 years. The team grades as the course does: saying \"not stated\" where the policy is silent counts as supported. How should the five answers be graded?",
       "options": [
         "Supported 3, abstained 1, unsupported 1: the drum answer by analogy is reasonable",
         "Supported 2, abstained 1, unsupported 2: the 10-year motor and the 7-year drum",
