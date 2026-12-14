@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import rukn as U  # noqa: E402
+import appliances as U  # noqa: E402
 
 LIVE = "--live" in sys.argv
 STAMP = "2026-11-15"            # the day the stand-in file was written
@@ -55,7 +55,8 @@ POSITIONS = [0, 25, 50, 75, 100]
 WITHOUT = {  # Lab 3.3, no policy in the context
     "Q01": "The standard warranty is 12 months.", "Q02": "A fridge compressor is covered for 5 years.",
     "Q03": "A washer motor is covered for 10 years.", "Q04": "The fault must return within 14 days.",
-    "Q05": "I do not know Rukn Care's fee; please check the policy.", "Q06": "A visit is offered within 3 working days.",
+    "Q05": "I do not know the after-sales service's fee; please check the policy.",
+    "Q06": "A visit is offered within 3 working days.",
     "Q07": "A fitted spare part is covered for 3 months.", "Q08": "I do not know; it depends on the supplier.",
     "Q09": "After 3 repairs of the same fault.", "Q10": "A loan fridge is offered after 7 working days.",
     "Q11": "I do not know how long consumables are covered.", "Q12": "Within 30 days of delivery.",
@@ -68,7 +69,8 @@ WITH = {  # Lab 3.3, the policy in the context
     "Q01": "The standard warranty is 24 months.", "Q02": "A fridge compressor is covered for 10 years.",
     "Q03": "A washer motor is covered for 7 years.", "Q04": "Within 30 days of the repair.",
     "Q05": "A home visit costs SAR 150 outside the warranty.", "Q06": "Within 3 working days.",
-    "Q07": "A fitted spare part is covered for 6 months.", "Q08": "Rukn Care returns within 10 working days.",
+    "Q07": "A fitted spare part is covered for 6 months.",
+    "Q08": "The after-sales service returns within 10 working days.",
     "Q09": "After 3 repairs for the same fault.", "Q10": "When the repair takes more than 5 working days.",
     "Q11": "Filters and door seals are covered for 90 days.", "Q12": "Within 60 days of delivery.",
     "Q13": "The extended warranty adds 60 days.", "Q14": "Within 14 days.",

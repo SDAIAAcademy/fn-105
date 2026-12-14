@@ -67,8 +67,8 @@
     }
   ],
   "case_study": {
-    "name": "Rukn Home Appliances",
-    "summary": "Rukn Home Appliances is a fictional retailer; Rukn Care is its after-sales service. Participants work on 5,000 synthetic repair tickets, a model called Awwal that predicts which tickets need a second visit, the bilingual warranty policy that a small open-weight language model is measured on, and, in the last session, a real published launch claim read against its model card and an independent agent result recomputed from its public per-task logs. All case data are synthetic and generated with a fixed seed."
+    "name": "A home-appliance retailer's after-sales service",
+    "summary": "The case organisation is a fictional home-appliance retailer and its after-sales service, which repairs appliances at home in five coded regions. Participants work on 5,000 synthetic repair tickets, the second-visit model that predicts which tickets need a second visit, the bilingual warranty policy that a small open-weight language model, the warranty assistant, is measured on, and, in the last session, a real published launch claim read against its model card and an independent agent result recomputed from its public per-task logs. All case data are synthetic and generated with a fixed seed."
   },
   "format": "intensive",
   "format_note": "Intensive: 3 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",

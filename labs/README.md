@@ -1,6 +1,6 @@
 # How Machine Learning and Language Models Work: labs
 
-Hands-on notebooks for the SDAIA Academy course **FN-105 How Machine Learning and Language Models Work (كيف يعمل تعلّم الآلة والنماذج اللغوية)**. Every lab works on **Rukn Home Appliances**, a fictional retailer, and its after-sales service **Rukn Care**: 5,000 synthetic repair tickets, a model called **Awwal** that predicts which tickets need a second visit, and **Kafeel**, a small open-weight language model measured on the bilingual warranty policy. Each lab starts from a supplied reference state, so none depends on an earlier one.
+Hands-on notebooks for the SDAIA Academy course **FN-105 How Machine Learning and Language Models Work (كيف يعمل تعلّم الآلة والنماذج اللغوية)**. Every lab works on the after-sales service of a fictional home-appliance retailer (the case organisation): 5,000 synthetic repair tickets, **the second-visit model** that predicts which tickets need a second visit, and **the warranty assistant**, a small open-weight language model measured on the bilingual warranty policy. Each lab starts from a supplied reference state, so none depends on an earlier one.
 
 A laptop processor or a Colab CPU runtime is enough. Nothing downloads a model.
 
@@ -62,15 +62,15 @@ Delete `artifacts/` and `runs/` before running the course's `academy check`, whi
 
 The notebooks are generated from the percent-format sources in `_src/` by `_tools/py2nb.py` (`uv run python _tools/py2nb.py` from `labs/`). Edit the sources, not the notebooks.
 
-## The case study: Rukn Home Appliances
+## The case study: a home-appliance retailer's after-sales service
 
-Synthetic and deterministic (`prepare_data.py`, seed 105); no real organisation, customer or technician.
+Synthetic and deterministic (`prepare_data.py`, seed 105); no real organisation, customer, technician or place.
 
 | Data | File | Contents |
 |---|---|---|
 | Twelve tickets | `data/twelve_tickets.csv`, `data/six_new_tickets.csv` | small enough for paper (Lab 1.1); the printed sheet is `sheets/D1_1_worked_sheet.md` |
-| Repair tickets | `data/tickets.csv`, `data/splits.csv` | 5,000 tickets from January 2025 to June 2026 in five regions, and the fixed split (3,000 training, 1,000 validation, 1,000 test) |
-| Reference predictions | `data/val_predictions.csv`, `data/test_predictions.csv` | Awwal's probabilities for the validation tickets (Lab 1.4) and for the tickets opened from 1 March 2026 (Lab 2.3) |
+| Repair tickets | `data/tickets.csv`, `data/splits.csv` | 5,000 tickets from January 2025 to June 2026 in five regions (coded R1 to R5), and the fixed split (3,000 training, 1,000 validation, 1,000 test) |
+| Reference predictions | `data/val_predictions.csv`, `data/test_predictions.csv` | the second-visit model's probabilities for the validation tickets (Lab 1.4) and for the tickets opened from 1 March 2026 (Lab 2.3) |
 | Cost table | `data/cost_table.json` | SAR 70 for a prepared visit, SAR 340 for a missed second visit |
 | The leaky export | `data/tickets_export.csv` | 6,489 rows with three leaks, shown and fixed in Lab 2.2 |
 | Warranty policy | `data/warranty/` | sixteen clauses in English and Arabic, twenty questions (five without an answer in the policy), a product appendix of 420 lines and four facts to hide in it |
@@ -81,7 +81,7 @@ Synthetic and deterministic (`prepare_data.py`, seed 105); no real organisation,
 
 The people, by role: the head of after-sales service (decides), the dispatch lead (owns the cost table), the warranty policy officer, the field service supervisor and the junior analyst (your role).
 
-## Helpers: `rukn.py`
+## Helpers: `appliances.py`
 
 | Helper | What it does |
 |---|---|

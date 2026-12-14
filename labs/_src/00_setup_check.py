@@ -21,7 +21,7 @@ if IN_COLAB:
     os.chdir("/content/fn-105/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rukn.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("appliances.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 import importlib
@@ -37,7 +37,7 @@ for name in ("numpy", "pandas", "sklearn", "matplotlib", "tabulate", "tokenizers
 print("Python", platform.python_version(), "| missing:", missing or "nothing")
 
 # %%
-import rukn as U
+import appliances as U
 
 tickets = U.tickets()
 print(f"{len(tickets):,} tickets, {tickets.second_visit.mean():.1%} with a second visit")

@@ -7,12 +7,13 @@
 #
 # Day 3 · Session 4 (Reading AI evidence) · 25 min.
 #
-# An integrator offers Rukn Care an agent built on Llama 3.1 405B and quotes its launch announcement: the model
-# "rivals the top AI models" in tool use. Three published documents stand behind that sentence: the
-# announcement, the model card, and an independent agent result, TheAgentCompany, whose per-task logs are public.
-# You reproduce the published agent result from those logs, count it again in two other ways, date the
-# benchmarks against the model's training cut-off, and write a one-page evidence brief: what the numbers support
-# and what they do not. The documents are real; the integrator and Rukn Care are the course's fiction.
+# An integrator offers the after-sales service of a home-appliance retailer (the case organisation) an agent built
+# on Llama 3.1 405B and quotes its launch announcement: the model "rivals the top AI models" in tool use. Three
+# published documents stand behind that sentence: the announcement, the model card, and an independent agent result,
+# TheAgentCompany, whose per-task logs are public. You reproduce the published agent result from those logs, count
+# it again in two other ways, date the benchmarks against the model's training cut-off, and write a one-page
+# evidence brief: what the numbers support and what they do not. The documents are real; the integrator and the
+# after-sales service are the course's fiction.
 #
 # **AI policy: AI-tutor.** An assistant may help with a `groupby`; the brief is yours.
 #
@@ -39,12 +40,12 @@ if IN_COLAB:
     os.chdir("/content/fn-105/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rukn.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("appliances.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 import numpy as np
 import pandas as pd
-import rukn as U
+import appliances as U
 
 claim = U.text("claim/launch_claim.md")
 card = U.text("claim/model_card.md")
@@ -185,7 +186,7 @@ U.check(bool(dates.loc[dates.where_reported == "model card", "before_cutoff"].al
 # ## 5 · The evidence brief (6')
 #
 # ✏️ **Exercise** · Fill `brief()`: the claim, what the numbers support, three things they do not support (each
-# with the number that shows it), and what Rukn Care should ask for before a pilot.
+# with the number that shows it), and what the after-sales service should ask for before a pilot.
 
 # %%
 def brief() -> dict:
@@ -201,11 +202,12 @@ def brief() -> dict:
             "model on the same harness.",
             f"The partial score: {score:.1f}% counts half-done tasks; counted as finished work it is "
             f"{completed:.1f}%.",
-            "Rukn Care's desk: the card's dated tool-use benchmarks (API-Bank, Gorilla) were public before the "
-            "December 2023 cut-off and may have been seen; Arabic is not a supported language; the agent result used one harness, OpenHands 0.14.2.",
+            "The after-sales service's desk: the card's dated tool-use benchmarks (API-Bank, Gorilla) were public "
+            "before the December 2023 cut-off and may have been seen; Arabic is not a supported language; the agent "
+            "result used one harness, OpenHands 0.14.2.",
         ],
-        "ask_for": "A run on Rukn Care's own desk tasks in Arabic and English, on the harness that would be "
-                   "deployed, scored as completed tasks, with the per-task logs.",
+        "ask_for": "A run on the after-sales service's own desk tasks in Arabic and English, on the harness that "
+                   "would be deployed, scored as completed tasks, with the per-task logs.",
     }
     # END SOLUTION
 

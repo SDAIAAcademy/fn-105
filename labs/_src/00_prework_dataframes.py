@@ -8,8 +8,9 @@
 # Before Day 1 · about 2 hours with the reading · guided self-study.
 #
 # The course assumes that you can load a table into a dataframe and compute a proportion. This notebook walks
-# through exactly that on the data of the course, the repair tickets of Rukn Care, and ends in an entry quiz of
-# six questions that you answer in code. It also checks that your setup works.
+# through exactly that on the data of the course, the repair tickets of the after-sales service of a home-appliance
+# retailer (the case organisation), and ends in an entry quiz of six questions that you answer in code. It also
+# checks that your setup works.
 #
 # **AI policy: AI-tutor.** Ask an assistant to explain; write every line yourself.
 #
@@ -32,7 +33,7 @@ if IN_COLAB:
     os.chdir("/content/fn-105/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rukn.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("appliances.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 import importlib
@@ -52,7 +53,7 @@ print("Python", platform.python_version(), "| missing:", missing or "nothing")
 
 # %%
 import pandas as pd
-import rukn as U
+import appliances as U
 
 tickets = pd.read_csv(U.DATA / "tickets.csv")
 print(tickets.shape)
@@ -93,10 +94,10 @@ def q1_rows() -> int:
     # END SOLUTION
 
 
-def q2_riyadh() -> int:
-    """How many tickets are from Riyadh?"""
+def q2_region_r4() -> int:
+    """How many tickets are from Region R4?"""
     # BEGIN SOLUTION
-    return int((tickets.region == "Riyadh").sum())
+    return int((tickets.region == "R4").sum())
     # END SOLUTION
 
 
@@ -131,7 +132,7 @@ def q6_median_age_of_fridges() -> float:
 # %%
 key = U.reference("prework_quiz") if not U.WRITE_REF else None
 answers, score = {}, 0
-for f in (q1_rows, q2_riyadh, q3_share_out_of_stock, q4_second_visit_without_stock, q5_region_with_highest_rate,
+for f in (q1_rows, q2_region_r4, q3_share_out_of_stock, q4_second_visit_without_stock, q5_region_with_highest_rate,
           q6_median_age_of_fridges):
     try:
         answers[f.__name__] = f()

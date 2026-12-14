@@ -7,9 +7,10 @@
 #
 # Day 3 · Session 1 (Sampling and variability) · 25 min.
 #
-# One question was put to Kafeel sixty times: twenty times at each of three temperatures. A customer's washer
-# was repaired 26 days ago and the fault is back; what does the second visit cost? You measure how often the
-# answers agree, word for word and in what they tell the customer, and you add five fresh runs of your own.
+# One question was put sixty times to the warranty assistant of the after-sales service of a home-appliance retailer
+# (the case organisation): twenty times at each of three temperatures. A customer's washer was repaired 26 days ago
+# and the fault is back; what does the second visit cost? You measure how often the answers agree, word for word and
+# in what they tell the customer, and you add five fresh runs of your own.
 #
 # **AI policy: AI-tutor.** The language model is what you measure. Do not ask an assistant what the model "would"
 # answer: read the runs.
@@ -36,12 +37,12 @@ if IN_COLAB:
     os.chdir("/content/fn-105/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rukn.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("appliances.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 import numpy as np
 import pandas as pd
-import rukn as U
+import appliances as U
 
 messages = U.repeat_fault_messages()
 print(messages[-1]["content"])

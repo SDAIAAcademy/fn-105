@@ -7,10 +7,10 @@
 #
 # Day 1 · Session 1 (Learning by hand) · 25 min.
 #
-# The junior analyst of Rukn Care has twelve closed repair tickets on one sheet of paper. You make
-# two models from them with a pencil: a nearest-neighbour rule that says whether a ticket will need a second
-# visit, and a line that predicts repair minutes. Then you reproduce both in code and see why a perfect score on
-# the twelve tickets says little about the next six.
+# The junior analyst of the after-sales service of a home-appliance retailer (the case organisation) has twelve
+# closed repair tickets on one sheet of paper. You make two models from them with a pencil: a nearest-neighbour rule
+# that says whether a ticket will need a second visit, and a line that predicts repair minutes. Then you reproduce
+# both in code and see why a perfect score on the twelve tickets says little about the next six.
 #
 # **AI policy: AI-off.** No assistant in this lab. The point is to do every step yourself once.
 #
@@ -37,12 +37,12 @@ if IN_COLAB:
     os.chdir("/content/fn-105/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rukn.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("appliances.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 import numpy as np
 import pandas as pd
-import rukn as U
+import appliances as U
 
 twelve = U.csv("twelve_tickets")
 new = U.csv("six_new_tickets")

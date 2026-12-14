@@ -7,14 +7,15 @@
 #
 # Day 2 · Session 3 (Error by subgroup) · 25 min.
 #
-# Awwal was trained on tickets opened before 1 March 2026 and has now scored the 1,091 tickets opened after it.
-# The overall error rates look acceptable. You break them down by appliance type and by region, find the groups
-# that carry more than their share of errors, check one possible cause in the data, and say who is affected.
+# The second-visit model of the after-sales service of a home-appliance retailer (the case organisation) was trained
+# on tickets opened before 1 March 2026 and has now scored the 1,091 tickets opened after it. The overall error
+# rates look acceptable. You break them down by appliance type and by region, find the groups that carry more than
+# their share of errors, check one possible cause in the data, and say who is affected.
 #
 # **AI policy: AI-tutor.** An assistant may explain a `groupby`; the reading of the tables is yours.
 #
-# **Reference state.** `data/test_predictions.csv` (the later tickets with Awwal's probabilities) and
-# `data/tickets.csv`. The threshold is 0.20, the one the cost table implied in Lab 1.4. Nothing else is needed.
+# **Reference state.** `data/test_predictions.csv` (the later tickets with the second-visit model's probabilities)
+# and `data/tickets.csv`. The threshold is 0.20, the one the cost table implied in Lab 1.4. Nothing else is needed.
 #
 # **Tasks**
 # - [ ] 1 · Overall miss and false-alarm rates at the chosen threshold (4')
@@ -36,12 +37,12 @@ if IN_COLAB:
     os.chdir("/content/fn-105/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rukn.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("appliances.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 import numpy as np
 import pandas as pd
-import rukn as U
+import appliances as U
 
 THRESHOLD = 0.20
 later = U.csv("test_predictions")
@@ -148,9 +149,9 @@ print(counts)
 U.check(stock[worst_region] == 1.0, f"in {worst_region} every ticket says the part is in stock")
 
 # %% [markdown]
-# In Abha the flag is 1 on every ticket. No depot has every part: the flag is not being recorded there. The
-# model's strongest signal is missing for that region, so it cannot tell Abha's tickets apart and flags most of
-# them. For dishwashers the first suspect fits: they are about one ticket in twenty.
+# In Region R1 the flag is 1 on every ticket. No depot has every part: the flag is not being recorded there. The
+# model's strongest signal is missing for that region, so it cannot tell Region R1's tickets apart and flags most
+# of them. For dishwashers the first suspect fits: they are about one ticket in twenty.
 #
 # ✏️ **Exercise** · Write `cause()`: a dict with the `group`, the `suspect` (one of `"few examples"`,
 # `"feature means something else"`, `"change over time"`) and the `evidence` in one sentence.
@@ -159,8 +160,8 @@ U.check(stock[worst_region] == 1.0, f"in {worst_region} every ticket says the pa
 def cause() -> dict:
     # BEGIN SOLUTION
     return {"group": worst_region, "suspect": "feature means something else",
-            "evidence": f"parts_in_stock is 1 on every {worst_region} ticket, so the stock flag is not recorded "
-                        "there and the model has lost its strongest feature for that region."}
+            "evidence": f"parts_in_stock is 1 on every Region {worst_region} ticket, so the stock flag is not "
+                        "recorded there and the model has lost its strongest feature for that region."}
     # END SOLUTION
 
 
@@ -171,8 +172,8 @@ except NotImplementedError:
     finding = U.reference("d2_3_cause")
 U.keep("d2_3_cause", finding)
 print(finding)
-U.check(finding["group"] == "Abha" and finding["suspect"] == "feature means something else",
-        "Abha: the stock flag means something else there")
+U.check(finding["group"] == "R1" and finding["suspect"] == "feature means something else",
+        "Region R1: the stock flag means something else there")
 
 # %% [markdown]
 # ## 5 · Who is affected (4')
@@ -184,11 +185,11 @@ U.check(finding["group"] == "Abha" and finding["suspect"] == "feature means some
 def two_lines() -> str:
     # BEGIN SOLUTION
     fa = by_region.loc[worst_region, "false_alarm_rate"]
-    return (f"In {worst_region} the model flags {fa:.0%} of the tickets that need no second visit, against "
-            f"{overall['false_alarm_rate']:.0%} overall: senior technicians and parts kits are sent where they are "
-            "not needed, and are missing for other customers of a region that is already far from the depots. "
-            f"Before relying on the model there, record the stock flag in {worst_region} and measure again; "
-            "until then dispatch in that region should not follow the flag.")
+    return (f"In Region {worst_region} the model flags {fa:.0%} of the tickets that need no second visit, "
+            f"against {overall['false_alarm_rate']:.0%} overall: senior technicians and parts kits are sent where "
+            "they are not needed, and are missing for other customers of a region that is already far from the "
+            f"depots. Before relying on the model there, record the stock flag in Region {worst_region} and measure "
+            "again; until then dispatch in that region should not follow the flag.")
     # END SOLUTION
 
 
@@ -199,7 +200,7 @@ except NotImplementedError:
     lines = U.reference("d2_3_lines")
 U.keep("d2_3_lines", lines)
 print(lines)
-U.check("Abha" in lines, "the two lines name the group")
+U.check("R1" in lines, "the two lines name the group")
 U.save("D2_3_subgroups.md", "# Error by subgroup, Lab 2.3 (threshold 0.20)\n\n" + by_appliance.round(3).to_markdown()
        + "\n\n" + by_region.round(3).to_markdown() + "\n\n" + finding["evidence"] + "\n\n" + lines + "\n")
 
@@ -219,8 +220,8 @@ U.save("D2_3_subgroups.md", "# Error by subgroup, Lab 2.3 (threshold 0.20)\n\n" 
 # 2. A group has a miss rate of 6% from 18 second visits. What do you say about it? <details><summary>Answer
 #    </summary>That it is one miss in 18, so the rate is very uncertain; report the count with the rate.
 #    </details>
-# 3. Would more training data fix Abha? <details><summary>Answer</summary>Not while the flag is unrecorded: more
-#    tickets with the same missing signal teach the same thing. The fix is in the data collection.</details>
+# 3. Would more training data fix Region R1? <details><summary>Answer</summary>Not while the flag is unrecorded:
+#    more tickets with the same missing signal teach the same thing. The fix is in the data collection.</details>
 #
 # **Carry forward.** `artifacts/D2_3_subgroups.md`. The capstone's modelling report needs the same table for its
 # own data.

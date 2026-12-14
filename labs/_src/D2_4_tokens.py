@@ -7,9 +7,10 @@
 #
 # Day 2 · Session 4 (Tokens and next-token prediction) · 25 min.
 #
-# Kafeel is the small open-weight language model that Rukn Care is considering for warranty questions. Before
-# anyone asks it a question, you look at what it reads and what it produces: you split the warranty policy into
-# tokens in English and in Arabic, count them, and read the probabilities the model gives to the next token.
+# The after-sales service of a home-appliance retailer (the case organisation) is considering a small open-weight
+# language model as its warranty assistant. Before anyone asks it a question, you look at what it reads and what it
+# produces: you split the warranty policy into tokens in English and in Arabic, count them, and read the
+# probabilities the model gives to the next token.
 #
 # **AI policy: AI-tutor.** Here the language model is the object you measure, not a source of answers.
 #
@@ -37,13 +38,13 @@ if IN_COLAB:
     os.chdir("/content/fn-105/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rukn.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("appliances.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 import re
 import numpy as np
 import pandas as pd
-import rukn as U
+import appliances as U
 
 clauses = pd.DataFrame(U.js("warranty/parallel"))
 print(clauses.head(3).to_string())
@@ -231,7 +232,7 @@ U.save("D2_4_behaviour_sheet.md", sheet)
 #    language and the tokeniser: with this tokeniser, fewer Arabic words than English words.</details>
 # 2. The model gives " months" a probability of 0.91. Does it "know" the warranty is 24 months?
 #    <details><summary>Answer</summary>It predicts that " months" is the likely next token after that text. That
-#    is a statement about text, not about Rukn's policy; Day 3 measures the difference.</details>
+#    is a statement about text, not about the retailer's policy; Day 3 measures the difference.</details>
 # 3. Why log the run and not just read the screen? <details><summary>Answer</summary>A claim about a model's
 #    behaviour must point to a run someone else can read: prompt, seed, settings, output.</details>
 #

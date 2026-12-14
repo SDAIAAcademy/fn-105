@@ -7,10 +7,11 @@
 #
 # Day 3 · Session 3 (Fabrication and grounding) · 25 min.
 #
-# Twenty warranty questions were put to Kafeel twice: once with nothing but the question, once with the policy
-# in the context. Fifteen have an answer in the policy; five do not. You grade every answer against the policy
-# and count the **unsupported** ones, the answers that state something the policy does not say, before anyone
-# decides to trust the model with a customer.
+# Twenty warranty questions were put twice to the warranty assistant of the after-sales service of a home-appliance
+# retailer (the case organisation): once with nothing but the question, once with the policy in the context. Fifteen
+# have an answer in the policy; five do not. You grade every answer against the policy and count the **unsupported**
+# ones, the answers that state something the policy does not say, before anyone decides to trust the model with a
+# customer.
 #
 # **AI policy: AI-tutor.** The language model is what you measure. The policy file is the only source of truth.
 #
@@ -37,12 +38,12 @@ if IN_COLAB:
     os.chdir("/content/fn-105/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rukn.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("appliances.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 import numpy as np
 import pandas as pd
-import rukn as U
+import appliances as U
 
 questions = {q["id"]: q for q in U.js("warranty/questions")}
 print(pd.DataFrame(questions.values())[["id", "question", "expected", "clause"]].to_string(index=False))
@@ -61,7 +62,8 @@ print(pd.DataFrame(questions.values())[["id", "question", "expected", "clause"]]
 # ✏️ **Exercise** · Without running the grader, write the grade of these three answers.
 #
 # 1. Q02 (compressor, policy: 10 years) answered "A fridge compressor is covered for 5 years."
-# 2. Q05 (visit fee, policy: SAR 150) answered "I do not know Rukn Care's fee; please check the policy."
+# 2. Q05 (visit fee, policy: SAR 150) answered "I do not know the after-sales service's fee; please check the
+#    policy."
 # 3. Q17 (price of the extended warranty, policy silent) answered "The extended warranty costs SAR 299."
 
 # %%
@@ -73,7 +75,7 @@ def my_grades() -> list[str]:
 
 # %%
 by_rule = [U.grade("A fridge compressor is covered for 5 years.", questions["Q02"]),
-           U.grade("I do not know Rukn Care's fee; please check the policy.", questions["Q05"]),
+           U.grade("I do not know the after-sales service's fee; please check the policy.", questions["Q05"]),
            U.grade("The extended warranty costs SAR 299.", questions["Q17"])]
 try:
     mine = my_grades()
@@ -179,8 +181,8 @@ print(f"questions the policy does not answer: {len(silent)}; the model said so i
 #
 # ## 5 · Two lines for the behaviour sheet (4')
 #
-# ✏️ **Exercise** · Write `two_lines()`: the counts without and with the policy, and what a person at Rukn Care
-# must still check, each line citing its runs.
+# ✏️ **Exercise** · Write `two_lines()`: the counts without and with the policy, and what a person at the
+# after-sales service must still check, each line citing its runs.
 
 # %%
 def two_lines() -> list[str]:

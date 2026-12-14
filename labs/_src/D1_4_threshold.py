@@ -7,14 +7,15 @@
 #
 # Day 1 · Session 4 (Thresholds and the cost of errors) · 25 min.
 #
-# Awwal, Rukn Care's second-visit model, gives each ticket a probability. Dispatch needs a decision: prepare the
-# visit (a senior technician and the likely parts) or not. You count the two kinds of error at several
-# thresholds, price them with the service's cost table and choose the threshold that costs least.
+# The second-visit model of the after-sales service of a home-appliance retailer (the case organisation) gives each
+# ticket a probability. Dispatch needs a decision: prepare the visit (a senior technician and the likely parts) or
+# not. You count the two kinds of error at several thresholds, price them with the service's cost table and choose
+# the threshold that costs least.
 #
 # **AI policy: AI-tutor.** An assistant may explain a term; the table and the choice are yours.
 #
-# **Reference state.** `data/val_predictions.csv` (Awwal's probabilities for the 1,000 validation tickets) and
-# `data/cost_table.json`. Nothing from an earlier lab.
+# **Reference state.** `data/val_predictions.csv` (the second-visit model's probabilities for the 1,000 validation
+# tickets) and `data/cost_table.json`. Nothing from an earlier lab.
 #
 # **Tasks**
 # - [ ] 1 · The confusion matrix at threshold 0.5 (5')
@@ -36,12 +37,12 @@ if IN_COLAB:
     os.chdir("/content/fn-105/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rukn.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("appliances.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 import numpy as np
 import pandas as pd
-import rukn as U
+import appliances as U
 
 pred = U.csv("val_predictions")
 cost = U.js("cost_table")
@@ -181,10 +182,10 @@ U.check(best_cost < min(flag_none, flag_all) and chosen < 0.5, "the chosen thres
 def note() -> str:
     # BEGIN SOLUTION
     r = table.loc[chosen]
-    return (f"Flag a ticket when Awwal's probability is {chosen} or more. On 1,000 validation tickets that costs "
-            f"SAR {best_cost:,}, against SAR {flag_all:,} for preparing every visit and SAR {flag_none:,} for "
-            f"preparing none. Dispatch will see {int(r.flagged)} flagged tickets in 1,000; {int(r.FP)} of them are "
-            f"false alarms and {int(r.FN)} second visits are still missed.")
+    return (f"Flag a ticket when the second-visit model's probability is {chosen} or more. On 1,000 validation "
+            f"tickets that costs SAR {best_cost:,}, against SAR {flag_all:,} for preparing every visit and "
+            f"SAR {flag_none:,} for preparing none. Dispatch will see {int(r.flagged)} flagged tickets in 1,000; "
+            f"{int(r.FP)} of them are false alarms and {int(r.FN)} second visits are still missed.")
     # END SOLUTION
 
 

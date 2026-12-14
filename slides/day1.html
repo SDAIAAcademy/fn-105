@@ -6,19 +6,19 @@
   <aside class="notes"><p>Day 1 builds one model from start to finish: by hand, then trained, then overfitted on purpose, then turned into a decision with a price. Day 2 attacks the scores of Day 1. Day 3 measures a language model the same way.</p></aside>
 </section>
 
-<section class="slide" id="case-rukn" data-lo="LO1">
+<section class="slide" id="case-after-sales" data-lo="LO1">
   <div class="kicker">The case</div>
-  <h2>One question from the after-sales service of Rukn Home Appliances</h2>
+  <h2>One question from the after-sales service of a home-appliance retailer</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li><b>Rukn Care</b> repairs washers, fridges, air conditioners, ovens and dishwashers at home, in five regions</li>
+      <li><b>The after-sales service</b> repairs washers, fridges, air conditioners, ovens and dishwashers at home, in five regions</li>
       <li>About <b>one repair in four</b> needs a second visit: the part was missing, or the fault came back</li>
       <li>A second visit costs the service a trip and costs the customer a day</li>
       <li>The question: <b>at dispatch, which tickets will need a second visit?</b></li>
     </ul>
     <div class="stack">
       <div class="card c-teal"><h4>Who asks</h4><p class="small mb0">The head of after-sales decides. The dispatch lead owns the costs. You are the junior analyst.</p></div>
-      <div class="card c-coral"><h4>The data</h4><p class="small mb0">5,000 closed tickets over 18 months. Rukn is fictional and every ticket is synthetic.</p></div>
+      <div class="card c-coral"><h4>The data</h4><p class="small mb0">5,000 closed tickets over 18 months. The retailer (the case organisation) is fictional and every ticket is synthetic.</p></div>
     </div>
   </div>
   <aside class="notes"><p>Introduce the people once; they return in every lab. Stress "at dispatch": the model may only use what is known before the technician leaves. That phrase becomes the leakage test of Day 2. The share of second visits is 26.6% in the 5,000 tickets (Lab 1.2).</p></aside>
@@ -326,7 +326,7 @@ model.score(X_test, y_test)        # the test tickets are scaled with the traini
       <li>The pattern returns in new tickets; the accidents do not</li>
       <li>So the training score rises with capacity, always, and proves nothing</li>
     </ul>
-    <div class="card c-teal"><h4>At Rukn Care</h4><p class="small mb0">At depth 20 the tree has leaves that hold one ticket each. "A 37-month-old oven, 41 km away, in March" is not knowledge about ovens.</p></div>
+    <div class="card c-teal"><h4>At the after-sales service</h4><p class="small mb0">At depth 20 the tree has leaves that hold one ticket each. "A 37-month-old oven, 41 km away, in March" is not knowledge about ovens.</p></div>
   </div>
   <aside class="notes"><p>Tie back to Session 1: the nearest-neighbour rule scored 100% on its own tickets for the same reason. Reducing a training loss is necessary and never sufficient.</p></aside>
 </section>
@@ -392,7 +392,7 @@ model.score(X_test, y_test)        # the test tickets are scaled with the traini
   <h2>The model gives a probability; dispatch needs a yes or a no</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Awwal, the second-visit model, scores each ticket between 0 and 1</li>
+      <li>The second-visit model scores each ticket between 0 and 1</li>
       <li>A <b>threshold</b> turns the score into a flag: prepare this visit, or not</li>
       <li>0.5 is a habit, not a law</li>
       <li>The right threshold depends on what each kind of error <b>costs</b></li>
@@ -487,7 +487,7 @@ model.score(X_test, y_test)        # the test tickets are scaled with the traini
   <div class="kicker">Checkpoint</div>
   <h2>What happens to the threshold?</h2>
   <div class="quiz" data-type="single" data-lo="LO4">
-    <p class="lead">Rukn Care signs a new parts contract: a prepared visit now costs SAR 140 in place of SAR 70. A missed second visit still costs SAR 340. The model is unchanged. What should happen to the threshold?</p>
+    <p class="lead">The after-sales service signs a new parts contract: a prepared visit now costs SAR 140 in place of SAR 70. A missed second visit still costs SAR 340. The model is unchanged. What should happen to the threshold?</p>
     <div class="opts">
       <div class="opt" data-why="Assumes the threshold belongs to the model: it belongs to the costs, and one of them has changed">It stays at 0.20, because the model has not changed</div>
       <div class="opt" data-why="Moves the wrong way: flagging more tickets buys more of what just became expensive">It should fall, so that fewer second visits are missed</div>

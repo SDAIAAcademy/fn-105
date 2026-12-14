@@ -579,7 +579,7 @@
     {
       "id": "q-thr-05",
       "type": "multi",
-      "prompt": "Awwal scores 1,000 new tickets at one threshold and flags 300 of them for a prepared visit. Of the flagged tickets, 90 needed a second visit, and another 30 tickets needed a second visit but were not flagged. The dispatch lead asks what these counts show about the model. Which TWO statements are correct? (Choose TWO.)",
+      "prompt": "The second-visit model scores 1,000 new tickets at one threshold and flags 300 of them for a prepared visit. Of the flagged tickets, 90 needed a second visit, and another 30 tickets needed a second visit but were not flagged. The dispatch lead asks what these counts show about the model. Which TWO statements are correct? (Choose TWO.)",
       "options": [
         "Precision is 30%: 90 of the 300 flagged tickets needed a second visit",
         "Precision is 75%: 90 of the 120 second visits were flagged by the model",
@@ -642,7 +642,7 @@
     {
       "id": "q-leak-05",
       "type": "multi",
-      "prompt": "Awwal predicts second visits at dispatch, before the first visit starts. The data dictionary lists four candidate columns.\nappliance_age: years since purchase, from the product registration.\nfirst_visit_minutes: time on site, logged when the first visit ends.\nvisits_last_year: this customer's visits in the 12 months before booking.\nsurvey_score: the customer's rating, collected 3 days after the ticket closes.\nWhich TWO columns may Awwal use? (Choose TWO.)",
+      "prompt": "The second-visit model predicts second visits at dispatch, before the first visit starts. The data dictionary lists four candidate columns.\nappliance_age: years since purchase, from the product registration.\nfirst_visit_minutes: time on site, logged when the first visit ends.\nvisits_last_year: this customer's visits in the 12 months before booking.\nsurvey_score: the customer's rating, collected 3 days after the ticket closes.\nWhich TWO columns may the second-visit model use? (Choose TWO.)",
       "options": [
         "first_visit_minutes, because it shows how hard the first repair was",
         "appliance_age, because the registration exists before the visit is booked",
@@ -765,9 +765,9 @@
     {
       "id": "q-sub-03",
       "type": "single",
-      "prompt": "After launch, the head of service receives Awwal's missed second visits by appliance type for one quarter, at the threshold chosen from the cost table.\nWasher: 90 second visits; 18 missed.\nAir conditioner: 120 second visits; 12 missed.\nDishwasher: 15 second visits; 6 missed.\nAll appliances: 225 second visits; 36 missed.\nDishwashers were 4% of the training tickets.\nWhat should the report say about dishwashers?",
+      "prompt": "After launch, the head of service receives the second-visit model's missed second visits by appliance type for one quarter, at the threshold chosen from the cost table.\nWasher: 90 second visits; 18 missed.\nAir conditioner: 120 second visits; 12 missed.\nDishwasher: 15 second visits; 6 missed.\nAll appliances: 225 second visits; 36 missed.\nDishwashers were 4% of the training tickets.\nWhat should the report say about dishwashers?",
       "options": [
-        "Dishwashers fail at 40%, two and a half times the overall rate, so stop using Awwal for them",
+        "Dishwashers fail at 40%, two and a half times the overall rate, so stop using the second-visit model for them",
         "Nothing about dishwashers, because the overall miss rate of 16% is within the target",
         "Leave the 15 dishwasher visits out of the report, because so few cases are only noise",
         "Dishwashers miss 6 of 15, a gap worth checking, and few training tickets is a likely cause"

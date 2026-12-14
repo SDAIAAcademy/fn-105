@@ -7,10 +7,11 @@
 #
 # Day 2 · Session 2 (How leakage inflates a score) · 25 min.
 #
-# A contractor hands Rukn Care a pipeline that predicts second visits with an AUC of 0.98. Yesterday's honest
-# models reached about 0.78. The export and the pipeline carry three kinds of leakage. This lab **shows** each
-# kind once: the fix is already written, you name the kind and run it. Then you do the part that prevents
-# leakage in the first place: you mark which columns exist at the moment the model must decide.
+# A contractor hands the after-sales service of a home-appliance retailer (the case organisation) a pipeline that
+# predicts second visits with an AUC of 0.98. Yesterday's honest models reached about 0.78. The export and the
+# pipeline carry three kinds of leakage. This lab **shows** each kind once: the fix is already written, you name the
+# kind and run it. Then you do the part that prevents leakage in the first place: you mark which columns exist at
+# the moment the model must decide.
 #
 # **AI policy: AI-off.** No assistant in this lab. Marking a column is asking "when was this known?", and that
 # habit is what the lab trains.
@@ -37,12 +38,12 @@ if IN_COLAB:
     os.chdir("/content/fn-105/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rukn.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("appliances.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 import numpy as np
 import pandas as pd
-import rukn as U
+import appliances as U
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import train_test_split
@@ -165,8 +166,9 @@ U.check(log["time split, rate from earlier tickets only"] < log["without duplica
 # ## 3 · Known at dispatch? (8')
 #
 # Leakage is cheapest to stop before any model is fitted, with one question per column: **does it exist at the
-# moment the model must decide?** For Rukn Care that moment is dispatch. The installation service proposes ten
-# columns for its next model. Only their meaning is given; when each is recorded is for you to work out.
+# moment the model must decide?** For the after-sales service that moment is dispatch. The installation service
+# proposes ten columns for its next model. Only their meaning is given; when each is recorded is for you to work
+# out.
 #
 # ✏️ **Exercise** · Write `known_at_dispatch()`: return `True` or `False` for each of the ten columns.
 
@@ -220,7 +222,7 @@ for c in key:
 # The ladder below is the leakage note: one row per kind, with the score before and after its fix.
 #
 # ✏️ **Exercise** · Write `two_sentences()`: two sentences for the head of service. Say what the contractor's
-# 0.98 measured, and which score Rukn Care can expect in use. Quote the numbers.
+# 0.98 measured, and which score the after-sales service can expect in use. Quote the numbers.
 
 # %%
 note = pd.DataFrame([
@@ -240,7 +242,7 @@ def two_sentences() -> str:
     return (f"The contractor's {log['as received']} measured an easier problem: the model read a column written after "
             f"the visit, saw copies of its test tickets and used the future. With columns known at dispatch, one row "
             f"per ticket and later tickets held out, the score is {log['time split, rate from earlier tickets only']}, "
-            f"and that is what Rukn Care can expect in use.")
+            f"and that is what the after-sales service can expect in use.")
     # END SOLUTION
 
 

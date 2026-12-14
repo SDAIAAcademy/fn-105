@@ -1,9 +1,9 @@
 {
- "en_words": 258,
- "ar_words": 198,
- "en_tokens": 314,
- "ar_tokens": 354,
- "en_tokens_per_word": 1.22,
- "ar_tokens_per_word": 1.79,
- "ar_over_en_tokens": 1.13
+ "en_words": 260,
+ "ar_words": 202,
+ "en_tokens": 313,
+ "ar_tokens": 350,
+ "en_tokens_per_word": 1.2,
+ "ar_tokens_per_word": 1.73,
+ "ar_over_en_tokens": 1.12
 }

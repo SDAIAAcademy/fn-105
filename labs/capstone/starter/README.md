@@ -1,7 +1,7 @@
-# Rescheduled installations at Rukn Home Appliances: a modelling report and a behaviour sheet
+# Rescheduled installations at a home-appliance retailer: a modelling report and a behaviour sheet
 
-Capstone of the SDAIA Academy course How Machine Learning and Language Models Work (FN-105). Rukn Home Appliances
-is fictional and all data are synthetic.
+Capstone of the SDAIA Academy course How Machine Learning and Language Models Work (FN-105). The retailer (the case
+organisation) is fictional and all data are synthetic.
 
 ## Measured results
 

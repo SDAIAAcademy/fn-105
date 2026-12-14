@@ -7,9 +7,10 @@
 #
 # Day 1 · Session 2 (Training and testing) · 25 min.
 #
-# Rukn Care closed 5,000 repair tickets in 18 months. You train two classifiers that predict, at dispatch, whether
-# a ticket will need a second visit, and you compare each one's training score and test score with the score of
-# a rule that knows nothing: "no ticket needs a second visit".
+# The after-sales service of a home-appliance retailer (the case organisation) closed 5,000 repair tickets in 18
+# months. You train two classifiers that predict, at dispatch, whether a ticket will need a second visit, and you
+# compare each one's training score and test score with the score of a rule that knows nothing: "no ticket needs a
+# second visit".
 #
 # **AI policy: AI-tutor.** An assistant may explain an error message or a function; you write and run the code.
 #
@@ -35,12 +36,12 @@ if IN_COLAB:
     os.chdir("/content/fn-105/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rukn.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("appliances.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 import numpy as np
 import pandas as pd
-import rukn as U
+import appliances as U
 from sklearn.dummy import DummyClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline

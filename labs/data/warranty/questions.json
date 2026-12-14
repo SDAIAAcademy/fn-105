@@ -57,7 +57,7 @@
  },
  {
   "id": "Q08",
-  "question": "Within how many working days does Rukn Care return when a part is not in stock?",
+  "question": "Within how many working days does the after-sales service return when a part is not in stock?",
   "expected": "10 working days",
   "clause": "4.2",
   "key": "10",

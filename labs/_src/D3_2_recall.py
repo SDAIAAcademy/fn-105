@@ -7,9 +7,9 @@
 #
 # Day 3 · Session 2 (Context and recall) · 25 min.
 #
-# Rukn's warranty policy with its product appendix is a long document. You count what it takes of the model's
-# context window, hide one fact in it at five positions from the first line to the last, and read from eighty
-# logged runs how often the model finds the fact at each position.
+# The warranty policy of a home-appliance retailer (the case organisation), with its product appendix, is a long
+# document. You count what it takes of the model's context window, hide one fact in it at five positions from the
+# first line to the last, and read from eighty logged runs how often the model finds the fact at each position.
 #
 # **AI policy: AI-tutor.** The language model is what you measure.
 #
@@ -36,12 +36,12 @@ if IN_COLAB:
     os.chdir("/content/fn-105/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("rukn.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("appliances.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 import numpy as np
 import pandas as pd
-import rukn as U
+import appliances as U
 
 needles = U.js("warranty/needles")
 print(needles[0])
@@ -143,7 +143,7 @@ U.check(recall.loc["short"].min() == 8 and recall.loc["long"].min() < 8,
 # ## 4 · One live run at the weakest position (5')
 #
 # Repetition 9 is not in the supplied log, so this run goes to the hosted model with the long document
-# (about 16,000 tokens) and is written to `labs/runs/d3_2.jsonl`.
+# (about 15,000 tokens) and is written to `labs/runs/d3_2.jsonl`.
 
 # %%
 n = needles[0]
@@ -191,7 +191,7 @@ U.save("D3_2_behaviour_sheet.md", "# Behaviour sheet, part 3 (Lab 3.2)\n\nHits o
 #
 # The short document holds the same policy and 40 appendix lines in place of 420. Its row of the table is 8 of
 # 8 everywhere. Name two ways to give the model a short document when the policy is long (the slides call them
-# retrieval and tools) and what each would need from Rukn Care.
+# retrieval and tools) and what each would need from the after-sales service.
 
 # %% [markdown]
 # ## Checkpoint

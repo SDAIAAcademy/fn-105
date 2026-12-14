@@ -1,26 +1,26 @@
 [
  {
   "id": "N1",
-  "fact": "Clause 9.{k}: The callback window for the Rukn Frost FR-900 fridge is 45 days.",
-  "question": "What is the callback window for the Rukn Frost FR-900 fridge, in days?",
+  "fact": "Clause 9.{k}: The callback window for the FR-900 fridge is 45 days.",
+  "question": "What is the callback window for the FR-900 fridge, in days?",
   "key": "45"
  },
  {
   "id": "N2",
-  "fact": "Clause 9.{k}: The gas refill for the Rukn Breeze BR-550 air conditioner is free for 18 months.",
-  "question": "For how many months is the gas refill free for the Rukn Breeze BR-550 air conditioner?",
+  "fact": "Clause 9.{k}: The gas refill for the BR-550 air conditioner is free for 18 months.",
+  "question": "For how many months is the gas refill free for the BR-550 air conditioner?",
   "key": "18"
  },
  {
   "id": "N3",
-  "fact": "Clause 9.{k}: The drum of the Rukn Spin SP-310 washer is covered for 12 years.",
-  "question": "For how many years is the drum of the Rukn Spin SP-310 washer covered?",
+  "fact": "Clause 9.{k}: The drum of the SP-310 washer is covered for 12 years.",
+  "question": "For how many years is the drum of the SP-310 washer covered?",
   "key": "12"
  },
  {
   "id": "N4",
-  "fact": "Clause 9.{k}: The glass door of the Rukn Bake BK-120 oven is covered for 36 months.",
-  "question": "For how many months is the glass door of the Rukn Bake BK-120 oven covered?",
+  "fact": "Clause 9.{k}: The glass door of the BK-120 oven is covered for 36 months.",
+  "question": "For how many months is the glass door of the BK-120 oven covered?",
   "key": "36"
  }
 ]
