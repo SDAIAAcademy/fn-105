@@ -49,18 +49,18 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | Twelve tickets by hand | [`D1_1_by_hand.ipynb`](labs/D1_1_by_hand.ipynb) |
-| 1.2 | Day 1 · Session 2 | Train, test and a baseline | [`D1_2_train_and_test.ipynb`](labs/D1_2_train_and_test.ipynb) |
-| 1.3 | Day 1 · Session 3 | Overfit on purpose | [`D1_3_overfit.ipynb`](labs/D1_3_overfit.ipynb) |
-| 1.4 | Day 1 · Session 4 | A threshold from the cost table | [`D1_4_threshold.ipynb`](labs/D1_4_threshold.ipynb) |
-| 2.1 | Day 2 · Session 1 | Three models over five folds | [`D2_1_cross_validation.ipynb`](labs/D2_1_cross_validation.ipynb) |
-| 2.2 | Day 2 · Session 2 | Three planted leaks | [`D2_2_leakage.ipynb`](labs/D2_2_leakage.ipynb) |
-| 2.3 | Day 2 · Session 3 | Error by appliance and region | [`D2_3_subgroups.ipynb`](labs/D2_3_subgroups.ipynb) |
-| 2.4 | Day 2 · Session 4 | Tokens and next-token probabilities | [`D2_4_tokens.ipynb`](labs/D2_4_tokens.ipynb) |
-| 3.1 | Day 3 · Session 1 | Twenty samples at three temperatures | [`D3_1_sampling.ipynb`](labs/D3_1_sampling.ipynb) |
-| 3.2 | Day 3 · Session 2 | One fact at five positions | [`D3_2_recall.ipynb`](labs/D3_2_recall.ipynb) |
-| 3.3 | Day 3 · Session 3 | Twenty questions, with and without the policy | [`D3_3_grounding.ipynb`](labs/D3_3_grounding.ipynb) |
-| 3.4 | Day 3 · Session 4 | Recompute the claim | [`D3_4_evidence.ipynb`](labs/D3_4_evidence.ipynb) |
+| 1.1 | Day 1 · Session 1 | Twelve tickets by hand | [`D1_1_by_hand.ipynb`](labs/D1_1_by_hand.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D1_1_by_hand.ipynb) |
+| 1.2 | Day 1 · Session 2 | Train, test and a baseline | [`D1_2_train_and_test.ipynb`](labs/D1_2_train_and_test.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D1_2_train_and_test.ipynb) |
+| 1.3 | Day 1 · Session 3 | Overfit on purpose | [`D1_3_overfit.ipynb`](labs/D1_3_overfit.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D1_3_overfit.ipynb) |
+| 1.4 | Day 1 · Session 4 | A threshold from the cost table | [`D1_4_threshold.ipynb`](labs/D1_4_threshold.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D1_4_threshold.ipynb) |
+| 2.1 | Day 2 · Session 1 | Three models over five folds | [`D2_1_cross_validation.ipynb`](labs/D2_1_cross_validation.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_1_cross_validation.ipynb) |
+| 2.2 | Day 2 · Session 2 | Three planted leaks | [`D2_2_leakage.ipynb`](labs/D2_2_leakage.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_2_leakage.ipynb) |
+| 2.3 | Day 2 · Session 3 | Error by appliance and region | [`D2_3_subgroups.ipynb`](labs/D2_3_subgroups.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_3_subgroups.ipynb) |
+| 2.4 | Day 2 · Session 4 | Tokens and next-token probabilities | [`D2_4_tokens.ipynb`](labs/D2_4_tokens.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_4_tokens.ipynb) |
+| 3.1 | Day 3 · Session 1 | Twenty samples at three temperatures | [`D3_1_sampling.ipynb`](labs/D3_1_sampling.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D3_1_sampling.ipynb) |
+| 3.2 | Day 3 · Session 2 | One fact at five positions | [`D3_2_recall.ipynb`](labs/D3_2_recall.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D3_2_recall.ipynb) |
+| 3.3 | Day 3 · Session 3 | Twenty questions, with and without the policy | [`D3_3_grounding.ipynb`](labs/D3_3_grounding.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D3_3_grounding.ipynb) |
+| 3.4 | Day 3 · Session 4 | Recompute the claim | [`D3_4_evidence.ipynb`](labs/D3_4_evidence.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D3_4_evidence.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
