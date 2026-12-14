@@ -3,26 +3,26 @@
 # dependencies = ["numpy>=2.0", "pandas>=2.2", "scikit-learn>=1.6", "matplotlib>=3.9", "tabulate>=0.9", "tokenizers>=0.21", "tiktoken>=0.9", "httpx>=0.28"]
 # ///
 # %% [markdown]
-# # Lab 2.2 · Three planted leaks
+# # Lab 2.2 · Leakage, shown once
 #
-# Day 2 · Session 2 (Finding leakage) · 25 min.
+# Day 2 · Session 2 (How leakage inflates a score) · 25 min.
 #
 # A contractor hands Rukn Care a pipeline that predicts second visits with an AUC of 0.98. Yesterday's honest
-# models reached about 0.78. Three leaks are planted in the export and in the pipeline: a target leak, a
-# duplicate leak and a temporal leak. You find each one, fix it, and write down the score before and after.
+# models reached about 0.78. The export and the pipeline carry three kinds of leakage. This lab **shows** each
+# kind once: the fix is already written, you name the kind and run it. Then you do the part that prevents
+# leakage in the first place: you mark which columns exist at the moment the model must decide.
 #
-# **AI policy: AI-off.** No assistant in this lab. Finding a leak is reading columns and asking "when was this
-# known?", and that habit is what the lab trains.
+# **AI policy: AI-off.** No assistant in this lab. Marking a column is asking "when was this known?", and that
+# habit is what the lab trains.
 #
 # **Reference state.** `data/tickets_export.csv`, the export the contractor used, and the pipeline in the first
 # code cell. Nothing from an earlier lab.
 #
 # **Tasks**
-# - [ ] 1 · Run the pipeline as received and write down its score (3')
-# - [ ] 2 · Leak 1: a column recorded after the outcome (6')
-# - [ ] 3 · Leak 2: the same ticket on both sides of the split (6')
-# - [ ] 4 · Leak 3: the future in a feature and in the split (7')
-# - [ ] 5 · The leakage note: each leak and its effect (3')
+# - [ ] 1 · Run the contractor's pipeline and write down its score (3')
+# - [ ] 2 · Three fixes, one kind of leak each: name the kind, then run (8')
+# - [ ] 3 · Known at dispatch? Mark ten columns of a data dictionary (8')
+# - [ ] 4 · The score ladder and two sentences for the head of service (6')
 # - [ ] ✱ Stretch · Rank the features of the leaky model by importance
 
 # %%
@@ -91,156 +91,175 @@ U.check(log["as received"] > 0.95, "the pipeline as received scores above 0.95")
 # %% [markdown]
 # An AUC of 0.98 on a problem where a careful model reaches 0.78 is not good news. It is a reason to look.
 #
-# ## 2 · Leak 1: a column recorded after the outcome (6')
+# ## 2 · Three fixes, one kind of leak each (8')
 #
-# The model must decide **at dispatch**. Read the data dictionary: which feature of the pipeline is recorded
-# later than that, and is almost the label itself? Check your suspicion with a `groupby`.
+# The three fixes below are already written. Read each description, **write down how far you expect the score
+# to fall**, then run the cell. There are three kinds of leakage:
 #
-# ✏️ **Exercise** · Write `target_leak()`: return the name of the column, and the share of second visits when
-# that column is 1 and when it is 0.
+# - **target**: a feature that exists only because the outcome already happened;
+# - **duplicate**: the same example on both sides of the split;
+# - **temporal**: information from after the moment of prediction, in a feature or in the split.
+#
+# ✏️ **Exercise** · Write `name_the_kinds()`: return, for fix `A`, `B` and `C`, the kind of leak it removes.
+#
+# - **Fix A.** Drop `parts_ordered_after_visit`. The share of second visits is 88% when it is 1 and 3% when it is 0.
+# - **Fix B.** Keep one row per `ticket_id`: the export ran twice and 1,489 tickets appear two times.
+# - **Fix C.** Replace `tech_repeat_rate` by the technician's rate on earlier tickets only, and train on tickets
+#   before 1 March 2026 to score the tickets after it.
 
 # %%
-def target_leak() -> dict:
+def name_the_kinds() -> dict:
     # BEGIN SOLUTION
-    column = "parts_ordered_after_visit"
-    share = export.groupby(column).second_visit.mean()
-    return {"column": column, "share_if_1": float(share[1]), "share_if_0": float(share[0])}
+    return {"A": "target", "B": "duplicate", "C": "temporal"}
     # END SOLUTION
 
 
 # %%
 try:
-    leak1 = target_leak()
+    kinds = name_the_kinds()
 except NotImplementedError:
-    leak1 = U.reference("d2_2_leak1")
-U.keep("d2_2_leak1", leak1)
-print(leak1)
-U.check(leak1["column"] == "parts_ordered_after_visit" and leak1["share_if_1"] > 0.8,
-        "a part ordered on leaving almost always means a second visit: the column is recorded after the outcome is known")
-features = [c for c in AS_RECEIVED if c != leak1["column"]]
+    kinds = U.reference("d2_2_kinds")
+U.keep("d2_2_kinds", kinds)
+U.check(kinds == {"A": "target", "B": "duplicate", "C": "temporal"}, "each fix is matched to the kind of leak it removes")
+
+# %% [markdown]
+# **Fix A** (a column recorded when the first visit ends).
+
+# %%
+print(export.groupby("parts_ordered_after_visit").second_visit.mean().round(2))
+features = [c for c in AS_RECEIVED if c != "parts_ordered_after_visit"]
 log["without the post-outcome column"] = score(export, features)
 print("AUC without it:", log["without the post-outcome column"])
 
 # %% [markdown]
-# That was a **target leak**: a feature that exists only because the outcome already happened. The model will
-# never have it at dispatch.
-#
-# ## 3 · Leak 2: the same ticket on both sides of the split (6')
-#
-# The export ran twice (`export_batch`). Look for tickets that appear more than once. With a random split, a
-# copy in the training part gives away the label of its twin in the held-out part.
-#
-# ✏️ **Exercise** · Write `repeated(df)`: the number of `ticket_id` values that appear more than once. Then write
-# `dedupe(df)`: one row per `ticket_id`.
+# **Fix B** (one row per ticket).
 
 # %%
-def repeated(df: pd.DataFrame) -> int:
-    # BEGIN SOLUTION
-    return int((df.ticket_id.value_counts() > 1).sum())
-    # END SOLUTION
-
-
-def dedupe(df: pd.DataFrame) -> pd.DataFrame:
-    # BEGIN SOLUTION
-    return df.drop_duplicates(subset="ticket_id").reset_index(drop=True)
-    # END SOLUTION
-
-
-# %%
-try:
-    n_repeated = repeated(export)
-    clean = dedupe(export)
-except NotImplementedError:
-    n_repeated = U.reference("d2_2_repeated")
-    clean = export.drop_duplicates(subset="ticket_id").reset_index(drop=True)
-U.keep("d2_2_repeated", n_repeated)
-print(f"{n_repeated:,} tickets appear twice; {len(clean):,} rows after removing the copies")
-U.check(len(clean) == 5000 and n_repeated == len(export) - 5000, "5,000 tickets remain, one row each")
+print(f"{int((export.ticket_id.value_counts() > 1).sum()):,} tickets appear twice")
+clean = export.drop_duplicates(subset="ticket_id").reset_index(drop=True)
+U.check(len(clean) == 5000, "5,000 tickets remain, one row each")
 log["without duplicates"] = score(clean, features)
 print("AUC without duplicates:", log["without duplicates"])
 
 # %% [markdown]
-# That was a **duplicate leak**. Nothing was wrong with any single row; the split was wrong, because two rows
-# of one ticket are not two independent examples.
-#
-# ## 4 · Leak 3: the future (7')
-#
-# Two things still use the future.
-#
-# - `tech_repeat_rate` counts the technician's second visits in the 45 days **after** the ticket as well as
-#   before it, and it counts the ticket's own label.
-# - The split is random, so the model trains on tickets from June 2026 and is tested on tickets from 2025. In
-#   use it will always predict tickets that are later than anything it has seen.
-#
-# `U.prior_rate(df)` computes the technician's rate from **earlier** tickets only.
-#
-# ✏️ **Exercise** · Write `honest(df)`: a copy of `df` with a new column `tech_prior_rate` from `U.prior_rate`.
-# Then score it with the feature list `["tech_prior_rate"]` and `split="time"`.
+# **Fix C** (the past predicts the future). `U.prior_rate(df)` computes the technician's rate from **earlier**
+# tickets only. The first line shows the time split alone; the second adds the honest rate.
 
 # %%
-def honest(df: pd.DataFrame) -> pd.DataFrame:
-    # BEGIN SOLUTION
-    out = df.copy()
-    out["tech_prior_rate"] = U.prior_rate(out)
-    return out
-    # END SOLUTION
-
-
-# %%
-try:
-    fixed = honest(clean)
-except NotImplementedError:
-    fixed = clean.copy()
-    fixed["tech_prior_rate"] = U.prior_rate(fixed)
+fixed = clean.copy()
+fixed["tech_prior_rate"] = U.prior_rate(fixed)
 log["time split, leaky rate kept"] = score(clean, features, split="time")
 log["time split, rate from earlier tickets only"] = score(fixed, ["tech_prior_rate"], split="time")
 print("AUC with a time split, the leaky rate kept: ", log["time split, leaky rate kept"])
 print("AUC with a time split and an honest rate:   ", log["time split, rate from earlier tickets only"])
+U.keep("d2_2_log", log)
 U.check(log["time split, rate from earlier tickets only"] < log["without duplicates"],
         "the honest score is below every leaky one")
 
 # %% [markdown]
-# That was a **temporal leak**: information from after the moment of prediction, in a feature and in the way the
-# data were split. The last number is the first one in this lab that Rukn Care can expect to see in use.
+# **Look at.** Compare each number with the guess you wrote down. Nothing in Fix B removed a wrong row: every
+# duplicate is a true ticket. The split was wrong, because two rows of one ticket are not two independent
+# examples. A later course, AE-201, hunts leaks like these in a pipeline you did not write; here you have seen
+# what each kind does to a score.
 #
-# ## 5 · The leakage note (3')
+# ## 3 · Known at dispatch? (8')
 #
-# ✏️ **Exercise** · Write `leakage_note()`: a DataFrame with one row per leak and the columns `kind`, `where`,
-# `auc_before`, `auc_after`.
+# Leakage is cheapest to stop before any model is fitted, with one question per column: **does it exist at the
+# moment the model must decide?** For Rukn Care that moment is dispatch. The installation service proposes ten
+# columns for its next model. Only their meaning is given; when each is recorded is for you to work out.
+#
+# ✏️ **Exercise** · Write `known_at_dispatch()`: return `True` or `False` for each of the ten columns.
 
 # %%
-def leakage_note() -> pd.DataFrame:
+CANDIDATES = {
+    "appliance": "the type of appliance on the ticket",
+    "prior_visits": "visits to this customer in the 12 months before the ticket",
+    "parts_in_stock": "1 if the likely part is in the van's stock when the technician is sent",
+    "warranty_end": "the date the customer's warranty ends",
+    "tech_prior_rate": "the technician's second-visit rate on tickets closed before this one",
+    "repair_minutes": "the length of the first visit",
+    "customer_rating": "the customer's rating of the first visit, sent by text message the next day",
+    "invoice_total": "the amount billed when the ticket closes",
+    "parts_ordered_after_visit": "1 if the technician ordered a part on leaving",
+    "tech_repeat_rate": "the technician's second-visit rate in the 45 days before and after the ticket",
+}
+print(pd.DataFrame([{"column": k, "meaning": v} for k, v in CANDIDATES.items()]).to_string(index=False))
+
+
+def known_at_dispatch() -> dict:
     # BEGIN SOLUTION
-    rows = [
-        ("target", "parts_ordered_after_visit is recorded after the first visit", log["as received"],
-         log["without the post-outcome column"]),
-        ("duplicate", "tickets exported twice sit on both sides of a random split",
-         log["without the post-outcome column"], log["without duplicates"]),
-        ("temporal", "tech_repeat_rate uses later tickets and the label; the split is random in time",
-         log["without duplicates"], log["time split, rate from earlier tickets only"]),
-    ]
-    return pd.DataFrame(rows, columns=["kind", "where", "auc_before", "auc_after"])
+    return {"appliance": True, "prior_visits": True, "parts_in_stock": True, "warranty_end": True,
+            "tech_prior_rate": True, "repair_minutes": False, "customer_rating": False, "invoice_total": False,
+            "parts_ordered_after_visit": False, "tech_repeat_rate": False}
     # END SOLUTION
 
 
 # %%
 try:
-    note = leakage_note()
+    marks = known_at_dispatch()
 except NotImplementedError:
-    note = U.reference("d2_2_note")
+    marks = U.reference("d2_2_known")
+U.keep("d2_2_known", marks)
+key = {"appliance": True, "prior_visits": True, "parts_in_stock": True, "warranty_end": True, "tech_prior_rate": True,
+       "repair_minutes": False, "customer_rating": False, "invoice_total": False, "parts_ordered_after_visit": False,
+       "tech_repeat_rate": False}
+right = sum(marks.get(c) == v for c, v in key.items())
+print(f"{right} of 10 match the key")
+U.check(right >= 9, "at least nine of ten columns marked correctly")
+for c in key:
+    if marks.get(c) != key[c]:
+        print(f"  look again at {c}: {CANDIDATES[c]}")
+
+# %% [markdown]
+# **Look at.** Two pairs look alike and differ only in time: `tech_prior_rate` uses earlier tickets and is known;
+# `tech_repeat_rate` reaches 45 days into the future and is not. A rating sent the next day, a bill written at
+# closing and the length of a visit all exist only after the visit, and long visits go with second visits.
+#
+# ## 4 · The score ladder and two sentences (6')
+#
+# The ladder below is the leakage note: one row per kind, with the score before and after its fix.
+#
+# ✏️ **Exercise** · Write `two_sentences()`: two sentences for the head of service. Say what the contractor's
+# 0.98 measured, and which score Rukn Care can expect in use. Quote the numbers.
+
+# %%
+note = pd.DataFrame([
+    ("target", "parts_ordered_after_visit is recorded after the first visit", log["as received"],
+     log["without the post-outcome column"]),
+    ("duplicate", "tickets exported twice sit on both sides of a random split",
+     log["without the post-outcome column"], log["without duplicates"]),
+    ("temporal", "tech_repeat_rate uses later tickets and the label; the split is random in time",
+     log["without duplicates"], log["time split, rate from earlier tickets only"]),
+], columns=["kind", "where", "auc_before", "auc_after"])
 U.keep("d2_2_note", note)
-U.keep("d2_2_log", log)
 print(note.to_string(index=False))
-U.check(list(note.kind) == ["target", "duplicate", "temporal"] and (note.auc_after < note.auc_before).all(),
-        "three leaks, each fix lowers the score")
-U.save("D2_2_leakage_note.md", "# Leakage note, Lab 2.2\n\n" + note.to_markdown(index=False) + "\n\nEvery step: "
-       + "; ".join(f"{k} {v}" for k, v in log.items()) + ".\n")
+
+
+def two_sentences() -> str:
+    # BEGIN SOLUTION
+    return (f"The contractor's {log['as received']} measured an easier problem: the model read a column written after "
+            f"the visit, saw copies of its test tickets and used the future. With columns known at dispatch, one row "
+            f"per ticket and later tickets held out, the score is {log['time split, rate from earlier tickets only']}, "
+            f"and that is what Rukn Care can expect in use.")
+    # END SOLUTION
+
+
+# %%
+try:
+    sentences = two_sentences()
+except NotImplementedError:
+    sentences = "(not written yet)"
+print(sentences)
+U.check(str(log["time split, rate from earlier tickets only"]) in sentences, "the sentences quote the honest score")
+_ = U.save("D2_2_leakage_note.md", "# Leakage note, Lab 2.2\n\n" + note.to_markdown(index=False) + "\n\nEvery step: "
+       + "; ".join(f"{k} {v}" for k, v in log.items()) + ".\n\nColumns known at dispatch: "
+       + ", ".join(c for c, v in marks.items() if v) + ".\n\n" + sentences + "\n")
 
 # %% [markdown]
 # ## ✱ Stretch · Would the importances have told you?
 #
 # Fit the forest as received and print `pd.Series(model.feature_importances_, X.columns).sort_values().tail(5)`.
-# One feature dominating all others is a common sign of a target leak. Which of the three leaks would this plot
+# One feature dominating all others is a common sign of a target leak. Which of the three kinds would this plot
 # **not** have shown?
 
 # %% [markdown]

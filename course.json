@@ -3,14 +3,14 @@
   "engine": "1",
   "id": "fn-105",
   "code": "FN-105",
-  "version": "2027.1.0",
+  "version": "2027.2.0",
   "lang": "en",
   "title": {
     "en": "How Machine Learning and Language Models Work",
     "ar": "كيف يعمل تعلم الآلة والنماذج اللغوية"
   },
   "tagline": "Train, validate and question a model on 5,000 repair tickets, then measure a language model before trusting it",
-  "description": "Participants find out how models are made and where they fail by doing the work in small steps. The case is the after-sales service of a fictional home-appliance retailer. They fit a nearest-neighbour rule and a line by hand, then train and validate a classifier that predicts which repair tickets need a second visit, overfit it on purpose and find planted leakage. They then count tokens in Arabic and English, sample from a small open-weight model, test recall across a long warranty document, and check a published model claim against its evidence.",
+  "description": "Participants find out how models are made and where they fail by doing the work in small steps. The case is the after-sales service of a fictional home-appliance retailer. They fit a nearest-neighbour rule and a line by hand, then train and validate a classifier that predicts which repair tickets need a second visit, overfit it on purpose, see how leakage inflates a score and tell predictive tasks from generative ones. They then count tokens in Arabic and English, sample from a small open-weight model, test recall across a long warranty document, and check a published model claim against its evidence.",
   "track": "foundations",
   "level": 100,
   "badge": {
@@ -43,9 +43,9 @@
     },
     {
       "id": "LO3",
-      "text": "Analyse a pipeline for target, duplicate and temporal leakage and measure the score before and after each fix, given a working pipeline with three planted leaks",
-      "level": "Applied",
-      "evidence": "a leakage note naming each leak and its effect on the score"
+      "text": "Recognise target, duplicate and temporal leakage and explain how each inflates a score, and mark which columns exist at the moment of prediction, given a demonstration on the repair tickets and a data dictionary",
+      "level": "Awareness",
+      "evidence": "a leakage note with the score before and after each fix, and a column sheet marking what is known at dispatch"
     },
     {
       "id": "LO4",
@@ -55,7 +55,7 @@
     },
     {
       "id": "LO5",
-      "text": "Describe how a language model splits text into tokens, predicts and samples the next token, and uses its context window, given logged runs of a small open-weight model on Arabic and English text",
+      "text": "Describe how a language model splits text into tokens, predicts and samples the next token, and uses its context window, and tell a generative task from a predictive one, given logged runs of a small open-weight model on Arabic and English text",
       "level": "Awareness",
       "evidence": "a behaviour sheet in which every claim cites a logged run"
     },
@@ -309,42 +309,38 @@
           }
         },
         {
-          "title": "Finding leakage",
-          "summary": "Three ways the answer reaches the model: a post-outcome column, duplicates and the future.",
+          "title": "How leakage inflates a score",
+          "summary": "Three ways the answer reaches the model, each shown once on the tickets, and the one question that stops them: was this known at the moment of prediction?",
           "outcomes": [
-            "Distinguish target, duplicate and temporal leakage",
-            "Find each leak in a pipeline and measure the score before and after its fix",
-            "Fit every preparation step on training data only"
+            "Recognise target, duplicate and temporal leakage from a description of a column or a split",
+            "Explain how each kind of leak inflates a score, from a demonstration on the repair tickets",
+            "Decide whether a column exists at the moment the model must decide"
           ],
           "lo": [
             "LO3"
           ],
           "lab": {
             "id": "2.2",
-            "title": "Three planted leaks",
-            "summary": "With AI off, find three planted leaks and record the score before and after each fix.",
+            "title": "Leakage, shown once",
+            "summary": "With AI off, name the kind of leak each of three written fixes removes and watch the score fall, then mark which of ten proposed columns exist at dispatch.",
             "minutes": 25,
             "href": "D2_2_leakage.ipynb",
             "steps": [
               {
-                "text": "Run the pipeline as received and write down its score",
+                "text": "Run the contractor's pipeline and write down its score",
                 "minutes": 3
               },
               {
-                "text": "Leak 1: a column recorded after the outcome",
+                "text": "Three fixes, one kind of leak each: name the kind, then run",
+                "minutes": 8
+              },
+              {
+                "text": "Known at dispatch? Mark ten columns of a data dictionary",
+                "minutes": 8
+              },
+              {
+                "text": "The score ladder and two sentences for the head of service",
                 "minutes": 6
-              },
-              {
-                "text": "Leak 2: the same ticket on both sides of the split",
-                "minutes": 6
-              },
-              {
-                "text": "Leak 3: the future in a feature and in the split",
-                "minutes": 7
-              },
-              {
-                "text": "The leakage note: each leak and its effect",
-                "minutes": 3
               }
             ],
             "stretch": "Rank the features of the leaky model by importance"
@@ -394,11 +390,11 @@
         },
         {
           "title": "Tokens and next-token prediction",
-          "summary": "What a language model reads and what it produces: tokens in, a probability for every next token out.",
+          "summary": "What a language model reads and what it produces: tokens in, a probability for every next token out, and new text where a predictive model returns a label.",
           "outcomes": [
             "Split Arabic and English text into tokens and compare the counts",
             "Read the most likely next tokens and their probabilities from a logged run",
-            "Describe pretraining and post-training as two stages of fitting to a loss"
+            "Tell a generative task from a predictive one, and describe pretraining and post-training as fitting to a loss"
           ],
           "lo": [
             "LO5"

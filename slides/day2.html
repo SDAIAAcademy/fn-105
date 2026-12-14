@@ -57,8 +57,7 @@
   </div>
   <ul class="bullets mt">
     <li>Take one ticket that needed a second visit and one that did not</li>
-    <li>AUC needs <b>no threshold</b>, so it compares models before anyone has chosen one</li>
-    <li>The threshold and its cost come afterwards, as on Day 1</li>
+    <li>AUC needs <b>no threshold</b>: the threshold and its cost come afterwards, as on Day 1</li>
   </ul>
   <aside class="notes"><p>AUC is the area under the ROC curve; do not draw the curve. The pair reading is exact and enough for this level. A majority baseline has AUC 0.5 because it gives every ticket the same probability.</p><p>Sources: scikit-learn user guide, Metrics and scoring.</p></aside>
 </section>
@@ -99,7 +98,7 @@
   </table>
   <div class="cols cols-2 mt">
     <div class="callout tip"><b>A real gap.</b> The single tree is 0.05 behind, several times the spread.</div>
-    <div class="callout warn"><b>Not a gap.</b> Forest against logistic regression: 0.005, less than the spread; the forest is ahead in 2 of 5 folds.</div>
+    <div class="callout warn"><b>Not a gap.</b> Forest against logistic regression: 0.005, less than the spread.</div>
   </div>
   <aside class="notes"><p>This table is the evidence of outcome 2: a baseline, the spread over folds, a chosen model. The honest sentence: the data cannot separate the forest and the logistic regression. Choose on other grounds: the logistic regression is simpler to explain; the forest finds the summer air-conditioner pattern by itself.</p></aside>
 </section>
@@ -108,8 +107,8 @@
   <div class="kicker">Two more model families, in brief</div>
   <h2>A forest averages many trees; a neural network stacks weighted sums</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Random forest</h4><p class="small">Two hundred trees, each trained on a random part of the tickets and features, voting together.</p><p class="small mb0">One deep tree overfits. The average of many different ones overfits far less.</p></div>
-    <div class="card c-purple"><h4>Small neural network</h4><p class="small">Layers of weighted sums with a bend between them, fitted by the same loss reduction as the line of Lab 1.1.</p><p class="small mb0">On 4,000 rows of table data it rarely beats a forest. On text and images, with far more data, nothing else comes close.</p></div>
+    <div class="card c-teal"><h4>Random forest</h4><p class="small">Two hundred trees, each trained on a random part of the tickets and features, voting together.</p><p class="small mb0">The average of many different trees overfits far less than one deep tree.</p></div>
+    <div class="card c-purple"><h4>Small neural network</h4><p class="small">Layers of weighted sums with a bend between them, fitted by the same loss reduction as the line of Lab 1.1.</p><p class="small mb0">On table data it rarely beats a forest; on text and images it leads.</p></div>
   </div>
   <aside class="notes"><p>The stretch of Lab 2.1 adds an MLPClassifier with one hidden layer of 16 units to the comparison. Keep this slide short: the families are named so that Day 2 session 4 can say "a language model is a very large neural network". Depth is in the track courses.</p></aside>
 </section>
@@ -159,12 +158,11 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
     </div>
     <ul class="bullets">
       <li>Same tickets, same kind of model</li>
-      <li>Nobody found a brilliant feature between yesterday and today</li>
-      <li><b>Leakage</b>: information reaches the model in training that it will not have when it is used</li>
+      <li><b>Leakage</b>: in training, the model reads information it will not have in use</li>
       <li>The score is real. It is the score of a different, easier problem</li>
     </ul>
   </div>
-  <aside class="notes"><p>Lab 2.2 starts here. Kapoor and Narayanan collected leakage errors across many fields of science that use machine learning; the pattern is common among experts, not a beginner's mistake. Do not quote counts from the paper unless you have it open.</p><p>Sources: Kapoor and Narayanan (2022), Leakage and the Reproducibility Crisis in ML-based Science.</p></aside>
+  <aside class="notes"><p>Lab 2.2 starts here. Kapoor and Narayanan collected leakage errors across many fields of science that use machine learning; the pattern is common among experts, not a beginner's mistake. Do not quote counts from the paper unless you have it open. This session shows each kind of leak once; AE-201 hunts them in a pipeline the learner did not write.</p><p>Sources: Kapoor and Narayanan (2022), Leakage and the Reproducibility Crisis in ML-based Science.</p></aside>
 </section>
 
 <section class="slide" id="three-leaks" data-lo="LO3">
@@ -180,7 +178,7 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
 </section>
 
 <section class="slide" id="target-leak" data-lo="LO3">
-  <div class="kicker">Leak 1</div>
+  <div class="kicker">Fix A · a target leak</div>
   <h2>A column recorded after the visit is almost the label itself</h2>
   <div class="cols cols-2">
     <table class="t">
@@ -189,39 +187,37 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
       <tr><td>0</td><td class="num">3%</td></tr>
     </table>
     <ul class="bullets">
-      <li>The data dictionary says: recorded <b>when the first visit ends</b></li>
+      <li>Recorded <b>when the first visit ends</b></li>
       <li>At dispatch the column does not exist yet</li>
       <li>Dropping it: AUC <b>0.979 → 0.911</b></li>
-      <li>Read the dictionary before the data: "recorded when?" is the whole test</li>
     </ul>
   </div>
-  <aside class="notes"><p>Lab 2.2, task 2. repair_minutes is in the export too and is also recorded after the visit; the contractor did not use it, and the lab's checkpoint asks whether it may be added. It may not.</p></aside>
+  <aside class="notes"><p>Lab 2.2, fix A. Read the data dictionary before the data: "recorded when?" is the whole test. repair_minutes is in the export too and is also recorded after the visit; the contractor did not use it, and the lab's checkpoint asks whether it may be added. It may not.</p></aside>
 </section>
 
 <section class="slide" id="duplicate-leak" data-lo="LO3">
-  <div class="kicker">Leak 2</div>
+  <div class="kicker">Fix B · a duplicate leak</div>
   <h2>A ticket exported twice sits on both sides of the split</h2>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>The export ran twice: <b>1,489</b> tickets appear two times in 6,489 rows</li>
-      <li>A random split sends one copy to training and its twin to the held-out part</li>
       <li>A forest memorises its training rows, so it "predicts" the twin from memory</li>
       <li>One row per ticket: AUC <b>0.911 → 0.805</b></li>
     </ul>
-    <div class="callout warn"><b>No row was wrong.</b> Every duplicate is a true ticket. The split was wrong: two rows of one ticket are not two independent examples. The same holds for several tickets of one customer, or several scans of one patient.</div>
+    <div class="callout warn"><b>No row was wrong.</b> The split was wrong: two rows of one ticket are not two independent examples.</div>
   </div>
-  <aside class="notes"><p>Lab 2.2, task 3. Generalise: whenever rows come in groups (one customer, one device, one document), the group must be on one side of the split. AE-309 meets the same leak with near-duplicate images.</p></aside>
+  <aside class="notes"><p>Lab 2.2, fix B. A random split sends one copy to training and its twin to the held-out part. Generalise: whenever rows come in groups (one customer, one device, one document), the group must be on one side of the split. AE-201 and AE-202 meet the same leak with repeated patients and near-duplicate images.</p></aside>
 </section>
 
 <section class="slide" id="temporal-leak" data-lo="LO3">
-  <div class="kicker">Leak 3</div>
+  <div class="kicker">Fix C · a temporal leak</div>
   <h2>A feature and a split that both use the future</h2>
   <div class="cols cols-2">
-    <div class="card c-purple"><h4>In a feature</h4><p class="small"><code>tech_repeat_rate</code>: the technician's second-visit rate in the 45 days <b>before and after</b> the ticket, the ticket itself included.</p><p class="small mb0">Fix: the rate from earlier tickets only.</p></div>
-    <div class="card c-cyan"><h4>In the split</h4><p class="small">A random split trains on June 2026 and tests on 2025. In use, every ticket is later than the training data.</p><p class="small mb0">Fix: train before 1 March 2026, score the tickets after it.</p></div>
+    <div class="card c-purple"><h4>In a feature</h4><p class="small mb0"><code>tech_repeat_rate</code>: the technician's second-visit rate in the 45 days <b>before and after</b> the ticket. Fix: earlier tickets only.</p></div>
+    <div class="card c-cyan"><h4>In the split</h4><p class="small mb0">A random split trains on June 2026 and tests on 2025. Fix: train before 1 March 2026, score the tickets after it.</p></div>
   </div>
-  <div class="callout tip mt"><b>Both fixes together.</b> AUC 0.805 → 0.757. With the time split alone and the leaky rate kept, it is still 0.788.</div>
-  <aside class="notes"><p>Lab 2.2, task 4. The rate is a small pipeline of its own: it must be computed from training-period data only, which is the rule of Session 1's last slide. U.prior_rate does it for the participants; reading its ten lines is a good exercise for the fast ones.</p></aside>
+  <div class="callout tip mt"><b>Both fixes:</b> AUC 0.805 → 0.757. The time split alone gives 0.788.</div>
+  <aside class="notes"><p>Lab 2.2, fix C. The leaky rate also counts the ticket's own label. The honest rate is a small pipeline of its own: it must be computed from training-period data only, which is the rule of Session 1's last slide. U.prior_rate does it; reading its ten lines is a good exercise for the fast ones.</p></aside>
 </section>
 
 <section class="slide" id="score-ladder" data-lo="LO3">
@@ -235,6 +231,20 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
   </div>
   <div class="callout note mt"><b>The last number is the first true one.</b> It is also lower than Session 1's 0.789: yesterday's random split was a little optimistic too.</div>
   <aside class="notes"><p>The note of outcome 3 has one row per leak: kind, where, score before, score after. Let the last line sink in: the course's own Day 1 split ignored time. That is deliberate, and it is the bridge to Session 3.</p></aside>
+</section>
+
+<section class="slide" id="known-at-dispatch" data-lo="LO3">
+  <div class="kicker">Stop it before the model</div>
+  <h2>Ask one question of every column: does it exist at dispatch?</h2>
+  <table class="t">
+    <tr><th>Proposed column</th><th>Exists at dispatch?</th></tr>
+    <tr><td>Technician's rate on tickets closed before this one</td><td>Yes</td></tr>
+    <tr><td>Technician's rate in the 45 days before and after</td><td>No: it reads the future</td></tr>
+    <tr><td>Customer's rating of the visit, sent the next day</td><td>No: written after the outcome</td></tr>
+    <tr><td>Warranty end date</td><td>Yes</td></tr>
+  </table>
+  <p class="small mt">Two columns can mean almost the same and differ only in time. Mark them before any model is fitted.</p>
+  <aside class="notes"><p>Lab 2.2, step 3: participants mark ten columns from their meaning alone; the dictionary does not say when each is recorded. Expected: five known, five not. The pair that trips most people is the two technician rates.</p></aside>
 </section>
 
 <section class="slide" id="check-leak" data-lo="LO3">
@@ -254,7 +264,7 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
 </section>
 
 <section class="slide lab" id="lab-2-2" data-auto="lab" data-lab="2.2">
-  <aside class="notes"><p>AI-off: no assistants; this is one of the three AI-off activities of the course. Expected log: 0.979, 0.911, 0.805, 0.788, 0.757. The forest is fitted five times: about two minutes in full mode. Do not give the leaks away; the data dictionary in the notebook is the only hint needed. Typical problems: dropping export_batch and thinking the duplicates are gone, and scoring the honest rate with the random split. The saved note is the evidence of outcome 3.</p></aside>
+  <aside class="notes"><p>AI-off: no assistants; this is one of the three AI-off activities of the course. The fixes are written: participants name the kind of each, write a guess of the new score, then run it. Expected log: 0.979, 0.911, 0.805, 0.788, 0.757; ten columns marked, nine needed to pass. The forest is fitted five times: about two minutes in full mode. Typical problems: marking both technician rates as known, and a "two sentences" answer that quotes 0.979 as the expected score. The saved note is the evidence of outcome 3.</p></aside>
 </section>
 
 <!-- Session 3 -->
@@ -316,7 +326,7 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
     <div class="card c-coral"><h4>A feature means something else there</h4><p class="small mb0">Recorded differently, or not at all. Abha: <code>parts_in_stock</code> is 1 on every ticket.</p></div>
     <div class="card c-purple"><h4>A change over time</h4><p class="small mb0">The group behaves differently now than in the training period: <b>distribution shift</b>.</p></div>
   </div>
-  <div class="callout tip mt"><b>A cause is a claim.</b> Write it with the check that supports it: "the stock flag averages 1.000 in Abha and 0.60 to 0.72 elsewhere".</div>
+  <div class="callout tip mt"><b>A cause is a claim.</b> Write it with the check that supports it: the stock flag is 1.000 in Abha.</div>
   <aside class="notes"><p>Lab 2.3, task 4: the mean of parts_in_stock by region is 1.000 in Abha, 0.704 in Dammam, 0.715 in Jeddah, 0.716 in Riyadh and 0.597 in Tabuk. The Abha depot is not connected to the stock system in the case. The model's strongest feature is constant there, so it falls back on flagging most tickets.</p></aside>
 </section>
 
@@ -325,8 +335,7 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
   <h2>A model is fitted to the past and used on the future</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>New appliance models, a new parts hub, a firmware fault, a hot summer</li>
-      <li>The relation between features and outcome <b>shifts</b></li>
+      <li>A new parts hub, a firmware fault, a hot summer: the relation between features and outcome <b>shifts</b></li>
       <li>A random split hides the shift; a time split shows it</li>
       <li>After launch: keep measuring on recent tickets, by group</li>
     </ul>
@@ -344,8 +353,7 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
   </div>
   <ul class="bullets mt">
     <li>Report error rates <b>by group, with counts</b>, beside the overall number</li>
-    <li>Name the fix and its owner: record the stock flag in Abha, then measure again</li>
-    <li>Until then, say where the model should not be followed</li>
+    <li>Name the fix and its owner, and say where the model should not be followed until then</li>
   </ul>
   <aside class="notes"><p>This is the course's responsible-use practice for predictive models: measure error by group and state who is affected. The SDAIA AI Ethics Principles are the national reference; name them and do not paraphrase their text.</p><p>Sources: SDAIA, AI Ethics Principles (listed in the course sources).</p></aside>
 </section>
@@ -388,10 +396,22 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
   </div>
   <ul class="bullets mt">
     <li>The label is free: every text supplies its own next token</li>
-    <li>Everything a language model does is this prediction, repeated</li>
-    <li>So the same questions apply: on what was it fitted, and how does it do on what it has not seen?</li>
+    <li>So the same questions apply: fitted on what, and how good on what it has not seen?</li>
   </ul>
-  <aside class="notes"><p>Bring back the four-step flow of Day 1 session 1. Nothing new in kind: features, label, loss, adjustment. What is new is the size and the task. The model measured in the labs is a small open-weight one, called Kafeel in the case.</p></aside>
+  <aside class="notes"><p>Everything a language model does is this prediction, repeated. Bring back the four-step flow of Day 1 session 1. Nothing new in kind: features, label, loss, adjustment. What is new is the size and the task. The model measured in the labs is a small open-weight one, called Kafeel in the case.</p></aside>
+</section>
+
+<section class="slide" id="predictive-generative" data-lo="LO5">
+  <div class="kicker">Two kinds of task</div>
+  <h2>A predictive model returns a label; a generative model writes something new</h2>
+  <table class="t">
+    <tr><th></th><th>Predictive: Awwal</th><th>Generative: Kafeel</th></tr>
+    <tr><td>Returns</td><td>A probability of a second visit</td><td>A reply, a summary, a draft</td></tr>
+    <tr><td>Right answer</td><td>One per ticket, known later</td><td>Many acceptable texts</td></tr>
+    <tr><td>Checked by</td><td>Comparing with what happened</td><td>Grading against a source or a rubric</td></tr>
+  </table>
+  <div class="callout tip mt"><b>Choose by what the decision needs.</b> Dispatch needs a flag; a customer needs a reply.</div>
+  <aside class="notes"><p>The first two days built a predictive model; the rest of the course measures a generative one. A language model can also be asked a predictive question ("will this ticket need a second visit? yes or no"); then it is scored like Awwal, against the outcome. The mistake to name: judging a generative system by one fluent sample, or a predictive one by how plausible its explanation sounds. AE-311 returns to the choice when framing a product.</p></aside>
 </section>
 
 <section class="slide" id="tokens" data-lo="LO5">
@@ -401,7 +421,7 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
   <div class="tokens"><span>The</span><span> compress</span><span>or</span><span> of</span><span> a</span><span> fridge</span><span> or</span><span> an</span><span> air</span><span> condition</span><span>er</span><span> is</span><span> covered</span><span> for</span><span> </span><span>10</span><span> years</span><span> from</span><span> the</span><span> delivery</span><span> date</span><span>.</span></div>
   <ul class="bullets mt">
     <li>A <b>tokeniser</b> cuts text into pieces from a fixed vocabulary</li>
-    <li>Common words are one token; rarer words are several: <code>compress</code> + <code>or</code></li>
+    <li>Rarer words become several tokens: <code>compress</code> + <code>or</code></li>
     <li>Context length, speed and price are all counted in tokens</li>
   </ul>
   <aside class="notes"><p>Real output of the tokeniser used in Lab 2.4 (the vocabulary file of the default hosted model). 18 English words, 22 tokens for the whole clause. The cost side of tokens is AE-203's first session; here the point is what the model sees.</p></aside>
@@ -418,9 +438,8 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
       <tr class="hl"><td>Tokens per word</td><td class="num">1.22</td><td class="num">1.79</td></tr>
     </table>
     <ul class="bullets">
-      <li>An Arabic word often carries an article, a preposition and a pronoun in one written word</li>
-      <li>This vocabulary holds fewer whole Arabic words than whole English ones</li>
-      <li>So Arabic words are cut into more pieces</li>
+      <li>One written Arabic word often carries an article, a preposition and a pronoun</li>
+      <li>This vocabulary holds fewer whole Arabic words, so they are cut into more pieces</li>
       <li>Diacritics change the pieces: clause 2.2 is 22 tokens with its marks, 21 without</li>
     </ul>
   </div>
@@ -449,7 +468,7 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
       </div>
     </div>
   </div>
-  <p class="caption">Runs next/en-1 and next/en-4 of the supplied log. In this edition the supplied log was written by a scripted stand-in, not by a model: the shapes illustrate the idea and are replaced when the log is re-recorded.</p>
+  <p class="caption">Runs next/en-1 and next/en-4 of the supplied log, written in this edition by a scripted stand-in, not by a model.</p>
   <div class="callout tip mt"><b>Two shapes.</b> One continuation nearly certain, one wide open. Which token you get from the open one is decided by sampling: tomorrow's first session.</div>
   <aside class="notes"><p>Be plain with the room: the supplied logged runs of this edition were written by a script, because no key worked when the course was built; every record says "stand-in". Participants make live runs in task 5, and a trainer with a key re-records the whole log with labs/_tools/make_runs.py --live and updates this slide. The idea on the slide does not depend on the numbers: the output is a distribution, sometimes peaked, sometimes flat.</p></aside>
 </section>
@@ -458,10 +477,10 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
   <div class="kicker">Two stages of fitting</div>
   <h2>Pretraining teaches the language; post-training shapes the assistant</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Pretraining</h4><p class="small">Next-token prediction on a very large amount of text, up to a date: the <b>knowledge cut-off</b>.</p><p class="small mb0">The result continues any text plausibly. It has no notion of a question or a correct answer.</p></div>
-    <div class="card c-purple"><h4>Post-training</h4><p class="small">More fitting, on examples of the wanted behaviour: follow instructions, answer in a chat, decline some requests.</p><p class="small mb0">The result is the assistant people meet. Its habits, such as agreeing with the user, come from here too.</p></div>
+    <div class="card c-teal"><h4>Pretraining</h4><p class="small">Next-token prediction on a very large amount of text, up to a date: the <b>knowledge cut-off</b>.</p><p class="small mb0">The result continues any text plausibly.</p></div>
+    <div class="card c-purple"><h4>Post-training</h4><p class="small">More fitting, on examples of the wanted behaviour: follow instructions, answer in a chat, decline some requests.</p><p class="small mb0">Habits such as agreeing with the user come from here too.</p></div>
   </div>
-  <div class="callout warn mt"><b>What neither stage gives.</b> Rukn's warranty policy. A model answers about it only if the policy is in its training data or in front of it. Day 3 measures the difference.</div>
+  <div class="callout warn mt"><b>What neither stage gives.</b> Rukn's warranty policy, unless it is in the training data or in front of the model.</div>
   <aside class="notes"><p>Keep it at this level: two stages, both loss reduction on examples. "Open-weight" means the fitted numbers are published, so anyone can run or host the model; the labs use one through a free hosted endpoint and download nothing. Fine-tuning practice is in the track courses.</p></aside>
 </section>
 
@@ -477,10 +496,9 @@ run = U.ask("d2_4", "next/own-1",
 run["top"]        # five likely next tokens
 run["logged_at"]  # when it ran</code></pre>
     <ul class="bullets">
-      <li>A <b>small open-weight model</b> on a free hosted endpoint; nothing is downloaded</li>
-      <li>The course supplies logged runs; you add a few live ones to your own log</li>
+      <li>A <b>small open-weight model</b>; supplied logged runs, plus a few live ones of your own</li>
       <li>A run records the prompt, the settings, the seed and the output</li>
-      <li>Only <b>synthetic</b> text goes to the endpoint. What real data may be sent to a hosted model is decided in FN-106</li>
+      <li>Only <b>synthetic</b> text goes to the endpoint; FN-106 decides what real data may</li>
     </ul>
   </div>
   <aside class="notes"><p>The default is LFM3-1.7B on OpenRouter's free tier, set in labs/rukn.py and replaceable by any endpoint with a chat-completions API that returns token probabilities. Free tiers have daily request limits, which is why the labs replay supplied runs and make only a few live calls. The model's listing says prompts may be retained by the provider: one more reason to send synthetic text only. If the free model is busy or the key is refused, the live cell says so and the lab is complete without it.</p><p>Sources: OpenRouter documentation, API parameters and rate limits; OpenRouter model page of LFM3-1.7B (free).</p></aside>
@@ -510,9 +528,9 @@ run["logged_at"]  # when it ran</code></pre>
   <div class="kicker">Day 2 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>A score has a spread</h4><p class="small mb0">Five folds, the mean and the spread. A gap smaller than the spread is not a result.</p></div>
+    <div class="card c-teal"><h4>A score has a spread</h4><p class="small mb0">A gap smaller than the spread over folds is not a result.</p></div>
     <div class="card c-coral"><h4>Ask "known when?" and "new to the model?"</h4><p class="small mb0">0.979 became 0.757 in three fixes. Then ask for whom the model is worse, with counts.</p></div>
-    <div class="card c-purple"><h4>A language model predicts the next token</h4><p class="small mb0">It reads tokens, not words, and Arabic costs more of them. Its output is a distribution.</p></div>
+    <div class="card c-purple"><h4>A language model predicts the next token</h4><p class="small mb0">It reads tokens, and Arabic costs more of them. It writes; Awwal labels.</p></div>
   </div>
   <aside class="notes"><p>Ask each table which of today's numbers surprised them most. Usual answers: 0.979, the Abha flag, 1.79 tokens per word.</p></aside>
 </section>
@@ -520,6 +538,6 @@ run["logged_at"]  # when it ran</code></pre>
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Day 3: Language models and their limits</h2>
-  <p class="lead">Tomorrow you measure Kafeel the way you measured Awwal: many runs, a table, a count of what is unsupported. Then you read a published launch claim against its model card and an agent result recomputed from its logs.</p>
+  <p class="lead">Tomorrow you measure Kafeel the way you measured Awwal: many runs, a table, a count. Then you read a published launch claim against its evidence.</p>
   <aside class="notes"><p>Day 3 makes a handful of live calls per lab; a free key is enough. Ask participants to read data/claim/launch_claim.md tonight: one page.</p></aside>
 </section>

@@ -7,7 +7,7 @@ Data & AI Foundations Track · SDAIA Academy · FN-105 · Level 100
 
 Train, validate and question a model on 5,000 repair tickets, then measure a language model before trusting it
 
-Participants find out how models are made and where they fail by doing the work in small steps. The case is the after-sales service of a fictional home-appliance retailer. They fit a nearest-neighbour rule and a line by hand, then train and validate a classifier that predicts which repair tickets need a second visit, overfit it on purpose and find planted leakage. They then count tokens in Arabic and English, sample from a small open-weight model, test recall across a long warranty document, and check a published model claim against its evidence.
+Participants find out how models are made and where they fail by doing the work in small steps. The case is the after-sales service of a fictional home-appliance retailer. They fit a nearest-neighbour rule and a line by hand, then train and validate a classifier that predicts which repair tickets need a second visit, overfit it on purpose, see how leakage inflates a score and tell predictive tasks from generative ones. They then count tokens in Arabic and English, sample from a small open-weight model, test recall across a long warranty document, and check a published model claim against its evidence.
 
 **Format:** Intensive: 3 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -31,7 +31,7 @@ Participants find out how models are made and where they fail by doing the work 
 | Unit | Title | Sessions | Slides |
 |---|---|---|---|
 | Day 1 | Models from examples | Learning by hand; Training and testing; Overfitting on purpose; Thresholds and the cost of errors | [`slides/day1.html`](slides/day1.html) |
-| Day 2 | Evaluation and leakage | Cross-validation; Finding leakage; Error by subgroup; Tokens and next-token prediction | [`slides/day2.html`](slides/day2.html) |
+| Day 2 | Evaluation and leakage | Cross-validation; How leakage inflates a score; Error by subgroup; Tokens and next-token prediction | [`slides/day2.html`](slides/day2.html) |
 | Day 3 | Language models and their limits | Sampling and variability; Context and recall; Fabrication and grounding; Reading AI evidence | [`slides/day3.html`](slides/day3.html) |
 | Capstone | Capstone: the modelling report and its defence |  | [`slides/capstone.html`](slides/capstone.html) |
 <!-- /academy:units -->
@@ -54,7 +54,7 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 | 1.3 | Day 1 · Session 3 | Overfit on purpose | [`D1_3_overfit.ipynb`](labs/D1_3_overfit.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D1_3_overfit.ipynb) |
 | 1.4 | Day 1 · Session 4 | A threshold from the cost table | [`D1_4_threshold.ipynb`](labs/D1_4_threshold.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D1_4_threshold.ipynb) |
 | 2.1 | Day 2 · Session 1 | Three models over five folds | [`D2_1_cross_validation.ipynb`](labs/D2_1_cross_validation.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_1_cross_validation.ipynb) |
-| 2.2 | Day 2 · Session 2 | Three planted leaks | [`D2_2_leakage.ipynb`](labs/D2_2_leakage.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_2_leakage.ipynb) |
+| 2.2 | Day 2 · Session 2 | Leakage, shown once | [`D2_2_leakage.ipynb`](labs/D2_2_leakage.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_2_leakage.ipynb) |
 | 2.3 | Day 2 · Session 3 | Error by appliance and region | [`D2_3_subgroups.ipynb`](labs/D2_3_subgroups.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_3_subgroups.ipynb) |
 | 2.4 | Day 2 · Session 4 | Tokens and next-token probabilities | [`D2_4_tokens.ipynb`](labs/D2_4_tokens.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_4_tokens.ipynb) |
 | 3.1 | Day 3 · Session 1 | Twenty samples at three temperatures | [`D3_1_sampling.ipynb`](labs/D3_1_sampling.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D3_1_sampling.ipynb) |
