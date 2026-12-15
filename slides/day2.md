@@ -142,7 +142,7 @@ Lab 2.1 · 25 min
 
 Compare three models over five folds and report the spread beside the baseline.
 
-[D2_1_cross_validation.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_1_cross_validation.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_1_cross_validation.ipynb)
 
 - [ ] One model, five different splits: how much the score moves (5 min)
 - [ ] Five folds by hand for one model (6 min)
@@ -257,7 +257,7 @@ Lab 2.2 · 25 min
 
 With AI off, name the kind of leak each of three written fixes removes and watch the score fall, then mark which of ten proposed columns exist at dispatch.
 
-[D2_2_leakage.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_2_leakage.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_2_leakage.ipynb)
 
 - [ ] Run the contractor's pipeline and write down its score (3 min)
 - [ ] Three fixes, one kind of leak each: name the kind, then run (8 min)
@@ -362,7 +362,7 @@ Lab 2.3 · 25 min
 
 Compare error rates by appliance type and region and note one possible cause.
 
-[D2_3_subgroups.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_3_subgroups.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_3_subgroups.ipynb)
 
 - [ ] Overall miss and false-alarm rates at the chosen threshold (4 min)
 - [ ] Error rates by appliance type, with counts (6 min)
@@ -501,7 +501,7 @@ Lab 2.4 · 25 min
 
 Count tokens on parallel Arabic and English texts and read next-token probabilities from a small open-weight model.
 
-[D2_4_tokens.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_4_tokens.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_4_tokens.ipynb)
 
 - [ ] Tokenise one English and one Arabic sentence (5 min)
 - [ ] Token counts for sixteen parallel clauses (6 min)

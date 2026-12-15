@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/fn-105/slides/day1.md
   - Name the features, the label and the loss of a small prediction task
   - Classify a new ticket with a nearest-neighbour rule and compare two lines by their loss
   - Explain why a score on the training tickets overstates the score on new tickets
-  - [Lab 1.1: Twelve tickets by hand (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D1_1_by_hand.ipynb)
+  - [Lab 1.1: Twelve tickets by hand](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D1_1_by_hand.ipynb)
 - **Session 2: Training and testing**
   - Split tickets into training, validation and test parts and say what each is for
   - Compute a majority baseline and read every score against it
   - Train a logistic regression and a small tree and compare training and test scores
-  - [Lab 1.2: Train, test and a baseline (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D1_2_train_and_test.ipynb)
+  - [Lab 1.2: Train, test and a baseline](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D1_2_train_and_test.ipynb)
 - **Session 3: Overfitting on purpose**
   - Produce training and validation curves over a model's capacity
   - Recognise underfitting and overfitting from the two curves
   - Choose a setting on validation data and report the test score once
-  - [Lab 1.3: Overfit on purpose (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D1_3_overfit.ipynb)
+  - [Lab 1.3: Overfit on purpose](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D1_3_overfit.ipynb)
 - **Session 4: Thresholds and the cost of errors**
   - Count true and false positives and negatives at a threshold
   - Compute precision and recall and say what each costs the service
   - Choose the threshold that minimises a stated cost
-  - [Lab 1.4: A threshold from the cost table (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D1_4_threshold.ipynb)
+  - [Lab 1.4: A threshold from the cost table](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D1_4_threshold.ipynb)
 
 ### Day 2: Evaluation and leakage
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/fn-105/slides/day2.md
   - Explain why one split gives one draw of a score
   - Run five-fold cross-validation and report the mean and the spread
   - Compare a baseline and three models and decide whether a gap is larger than the spread
-  - [Lab 2.1: Three models over five folds (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_1_cross_validation.ipynb)
+  - [Lab 2.1: Three models over five folds](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_1_cross_validation.ipynb)
 - **Session 2: How leakage inflates a score**
   - Recognise target, duplicate and temporal leakage from a description of a column or a split
   - Explain how each kind of leak inflates a score, from a demonstration on the repair tickets
   - Decide whether a column exists at the moment the model must decide
-  - [Lab 2.2: Leakage, shown once (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_2_leakage.ipynb)
+  - [Lab 2.2: Leakage, shown once](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_2_leakage.ipynb)
 - **Session 3: Error by subgroup**
   - Compute miss and false-alarm rates for each subgroup with its count
   - Propose a cause for a subgroup gap and check it in the data
   - State who a wrong prediction affects
-  - [Lab 2.3: Error by appliance and region (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_3_subgroups.ipynb)
+  - [Lab 2.3: Error by appliance and region](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_3_subgroups.ipynb)
 - **Session 4: Tokens and next-token prediction**
   - Split Arabic and English text into tokens and compare the counts
   - Read the most likely next tokens and their probabilities from a logged run
   - Tell a generative task from a predictive one, and describe pretraining and post-training as fitting to a loss
-  - [Lab 2.4: Tokens and next-token probabilities (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_4_tokens.ipynb)
+  - [Lab 2.4: Tokens and next-token probabilities](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_4_tokens.ipynb)
 
 ### Day 3: Language models and their limits
 
@@ -85,22 +85,22 @@ Slides: https://sdaiaacademy.github.io/fn-105/slides/day3.md
   - Explain how temperature changes the choice of the next token
   - Measure agreement across repeated runs of one prompt
   - Report a model behaviour from several logged runs, never from one
-  - [Lab 3.1: Twenty samples at three temperatures (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D3_1_sampling.ipynb)
+  - [Lab 3.1: Twenty samples at three temperatures](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D3_1_sampling.ipynb)
 - **Session 2: Context and recall**
   - Describe the context window and count what a document takes of it
   - Test recall of one fact at several positions of a long document
   - Say when a tool or a search step is the better way to bring a fact in
-  - [Lab 3.2: One fact at five positions (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D3_2_recall.ipynb)
+  - [Lab 3.2: One fact at five positions](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D3_2_recall.ipynb)
 - **Session 3: Fabrication and grounding**
   - Distinguish a supported answer, an abstention and an unsupported answer
   - Count unsupported answers with and without the source in the context
   - Recognise sycophancy and a knowledge cut-off in a model's answers
-  - [Lab 3.3: Twenty questions, with and without the policy (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D3_3_grounding.ipynb)
+  - [Lab 3.3: Twenty questions, with and without the policy](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D3_3_grounding.ipynb)
 - **Session 4: Reading AI evidence**
   - Read a model card for what was measured, how and on what
   - Recompute a headline result as partial credit and as completed tasks
   - Write what a number supports and what it does not
-  - [Lab 3.4: Recompute the claim (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D3_4_evidence.ipynb)
+  - [Lab 3.4: Recompute the claim](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D3_4_evidence.ipynb)
 
 ### Capstone: Capstone: the modelling report and its defence
 
@@ -187,4 +187,4 @@ A modelling report on a new synthetic dataset (baseline, two models, threshold, 
 
 SDAIA Academy · Data & AI Foundations Track · How Machine Learning and Language Models Work
 
-Course version 2027.2.0 · engine 1.0.4 · built 2026-12-15 · commit 2ccee8b
+Course version 2027.2.0 · engine 1.0.5 · built 2026-12-15 · commit 2ccee8b

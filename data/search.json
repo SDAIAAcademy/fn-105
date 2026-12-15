@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.4",
+  "engine": "1.0.5",
   "build": {
     "at": "2026-12-15T07:30:07Z",
     "version": "2027.2.0",
@@ -114,7 +114,7 @@
       "n": 12,
       "session": 1,
       "title": "Twelve tickets by hand",
-      "text": "Lab 1.1 · 25 min Twelve tickets by hand Classify twelve tickets with a nearest-neighbour rule and fit a line on paper, then reproduce both in code and score them on six new tickets. D1_1_by_hand.ipynb On paper: the nearest neighbour of three new tickets 6 min On paper: the loss of two lines on six tickets 6 min The nearest-neighbour rule in code 5 min The loss in code, and the line with the lowest loss 4 min Training score against new tickets, in two sentences 4 min ✱ Stretch: Three neighbours in place of one",
+      "text": "Lab 1.1 · 25 min Twelve tickets by hand Classify twelve tickets with a nearest-neighbour rule and fit a line on paper, then reproduce both in code and score them on six new tickets. Open in Colab On paper: the nearest neighbour of three new tickets 6 min On paper: the loss of two lines on six tickets 6 min The nearest-neighbour rule in code 5 min The loss in code, and the line with the lowest loss 4 min Training score against new tickets, in two sentences 4 min ✱ Stretch: Three neighbours in place of one",
       "href": "../slides/day1.html#lab-1-1"
     },
     {
@@ -195,7 +195,7 @@
       "n": 21,
       "session": 2,
       "title": "Train, test and a baseline",
-      "text": "Lab 1.2 · 25 min Train, test and a baseline Train a classifier on the tickets and compare its training and test scores with a majority baseline. D1_2_train_and_test.ipynb Load the tickets and the split; the share of second visits 4 min The majority baseline 4 min A logistic regression: training and test accuracy 7 min A decision tree of depth 4: the same two scores 5 min The results table and one line for the head of service 5 min ✱ Stretch: Read the tree's first three questions",
+      "text": "Lab 1.2 · 25 min Train, test and a baseline Train a classifier on the tickets and compare its training and test scores with a majority baseline. Open in Colab Load the tickets and the split; the share of second visits 4 min The majority baseline 4 min A logistic regression: training and test accuracy 7 min A decision tree of depth 4: the same two scores 5 min The results table and one line for the head of service 5 min ✱ Stretch: Read the tree's first three questions",
       "href": "../slides/day1.html#lab-1-2"
     },
     {
@@ -267,7 +267,7 @@
       "n": 29,
       "session": 3,
       "title": "Overfit on purpose",
-      "text": "Lab 1.3 · 25 min Overfit on purpose Raise tree depth step by step and plot training and validation curves, then choose a depth and open the test set once. D1_3_overfit.ipynb Two trees: one question deep, and as deep as it wants 5 min Training and validation accuracy for depths 1 to 20 7 min Plot the two curves 5 min Choose the depth on validation, then open the test set once 4 min A learning curve: more tickets, same depth 4 min ✱ Stretch: Limit the leaf size in place of the depth",
+      "text": "Lab 1.3 · 25 min Overfit on purpose Raise tree depth step by step and plot training and validation curves, then choose a depth and open the test set once. Open in Colab Two trees: one question deep, and as deep as it wants 5 min Training and validation accuracy for depths 1 to 20 7 min Plot the two curves 5 min Choose the depth on validation, then open the test set once 4 min A learning curve: more tickets, same depth 4 min ✱ Stretch: Limit the leaf size in place of the depth",
       "href": "../slides/day1.html#lab-1-3"
     },
     {
@@ -348,7 +348,7 @@
       "n": 38,
       "session": 4,
       "title": "A threshold from the cost table",
-      "text": "Lab 1.4 · 25 min A threshold from the cost table Choose a threshold for second-visit predictions from the service's cost table. D1_4_threshold.ipynb The confusion matrix at threshold 0.5 5 min Precision and recall at 0.5 5 min The threshold table: precision, recall and cost 8 min Choose the threshold; compare with flagging nothing and everything 4 min A three-line note for the dispatch lead 3 min ✱ Stretch: Halve the cost of a miss and choose again",
+      "text": "Lab 1.4 · 25 min A threshold from the cost table Choose a threshold for second-visit predictions from the service's cost table. Open in Colab The confusion matrix at threshold 0.5 5 min Precision and recall at 0.5 5 min The threshold table: precision, recall and cost 8 min Choose the threshold; compare with flagging nothing and everything 4 min A three-line note for the dispatch lead 3 min ✱ Stretch: Halve the cost of a miss and choose again",
       "href": "../slides/day1.html#lab-1-4"
     },
     {
@@ -474,7 +474,7 @@
       "n": 12,
       "session": 1,
       "title": "Three models over five folds",
-      "text": "Lab 2.1 · 25 min Three models over five folds Compare three models over five folds and report the spread beside the baseline. D2_1_cross_validation.ipynb One model, five different splits: how much the score moves 5 min Five folds by hand for one model 6 min The baseline and three models over the same five folds 7 min The results table: mean, spread and the chosen model 4 min Is the gap larger than the spread? One line 3 min ✱ Stretch: A small neural network in the same pipeline",
+      "text": "Lab 2.1 · 25 min Three models over five folds Compare three models over five folds and report the spread beside the baseline. Open in Colab One model, five different splits: how much the score moves 5 min Five folds by hand for one model 6 min The baseline and three models over the same five folds 7 min The results table: mean, spread and the chosen model 4 min Is the gap larger than the spread? One line 3 min ✱ Stretch: A small neural network in the same pipeline",
       "href": "../slides/day2.html#lab-2-1"
     },
     {
@@ -564,7 +564,7 @@
       "n": 22,
       "session": 2,
       "title": "Leakage, shown once",
-      "text": "Lab 2.2 · 25 min Leakage, shown once With AI off, name the kind of leak each of three written fixes removes and watch the score fall, then mark which of ten proposed columns exist at dispatch. D2_2_leakage.ipynb Run the contractor's pipeline and write down its score 3 min Three fixes, one kind of leak each: name the kind, then run 8 min Known at dispatch? Mark ten columns of a data dictionary 8 min The score ladder and two sentences for the head of service 6 min ✱ Stretch: Rank the features of the leaky model by importance",
+      "text": "Lab 2.2 · 25 min Leakage, shown once With AI off, name the kind of leak each of three written fixes removes and watch the score fall, then mark which of ten proposed columns exist at dispatch. Open in Colab Run the contractor's pipeline and write down its score 3 min Three fixes, one kind of leak each: name the kind, then run 8 min Known at dispatch? Mark ten columns of a data dictionary 8 min The score ladder and two sentences for the head of service 6 min ✱ Stretch: Rank the features of the leaky model by importance",
       "href": "../slides/day2.html#lab-2-2"
     },
     {
@@ -645,7 +645,7 @@
       "n": 31,
       "session": 3,
       "title": "Error by appliance and region",
-      "text": "Lab 2.3 · 25 min Error by appliance and region Compare error rates by appliance type and region and note one possible cause. D2_3_subgroups.ipynb Overall miss and false-alarm rates at the chosen threshold 4 min Error rates by appliance type, with counts 6 min Error rates by region 5 min One possible cause, checked in the data 6 min Who is affected: two lines for the service 4 min ✱ Stretch: An interval for the smallest group",
+      "text": "Lab 2.3 · 25 min Error by appliance and region Compare error rates by appliance type and region and note one possible cause. Open in Colab Overall miss and false-alarm rates at the chosen threshold 4 min Error rates by appliance type, with counts 6 min Error rates by region 5 min One possible cause, checked in the data 6 min Who is affected: two lines for the service 4 min ✱ Stretch: An interval for the smallest group",
       "href": "../slides/day2.html#lab-2-3"
     },
     {
@@ -735,7 +735,7 @@
       "n": 41,
       "session": 4,
       "title": "Tokens and next-token probabilities",
-      "text": "Lab 2.4 · 25 min Tokens and next-token probabilities Count tokens on parallel Arabic and English texts and read next-token probabilities from a small open-weight model. D2_4_tokens.ipynb Tokenise one English and one Arabic sentence 5 min Token counts for sixteen parallel clauses 6 min Diacritics and tokens 4 min Read next-token probabilities from six logged runs 6 min One live run of your own sentence, logged 4 min ✱ Stretch: The same clauses with a second tokeniser",
+      "text": "Lab 2.4 · 25 min Tokens and next-token probabilities Count tokens on parallel Arabic and English texts and read next-token probabilities from a small open-weight model. Open in Colab Tokenise one English and one Arabic sentence 5 min Token counts for sixteen parallel clauses 6 min Diacritics and tokens 4 min Read next-token probabilities from six logged runs 6 min One live run of your own sentence, logged 4 min ✱ Stretch: The same clauses with a second tokeniser",
       "href": "../slides/day2.html#lab-2-4"
     },
     {
@@ -852,7 +852,7 @@
       "n": 11,
       "session": 1,
       "title": "Twenty samples at three temperatures",
-      "text": "Lab 3.1 · 25 min Twenty samples at three temperatures Sample one prompt twenty times at three temperatures and measure how often the answers agree. D3_1_sampling.ipynb Read the sixty logged runs 4 min Agreement of the exact answers at each temperature 6 min Agreement of the verdicts at each temperature 6 min Five fresh runs with new seeds, logged 5 min Two lines for the behaviour sheet, each citing runs 4 min ✱ Stretch: The same seed twice",
+      "text": "Lab 3.1 · 25 min Twenty samples at three temperatures Sample one prompt twenty times at three temperatures and measure how often the answers agree. Open in Colab Read the sixty logged runs 4 min Agreement of the exact answers at each temperature 6 min Agreement of the verdicts at each temperature 6 min Five fresh runs with new seeds, logged 5 min Two lines for the behaviour sheet, each citing runs 4 min ✱ Stretch: The same seed twice",
       "href": "../slides/day3.html#lab-3-1"
     },
     {
@@ -933,7 +933,7 @@
       "n": 20,
       "session": 2,
       "title": "One fact at five positions",
-      "text": "Lab 3.2 · 25 min One fact at five positions Place one warranty fact at five positions in a long document and test recall. D3_2_recall.ipynb Build the long document and count its tokens 4 min Place one fact at five positions 5 min Recall by position from the eighty logged runs 7 min One live run at the weakest position 5 min What the table supports: two lines 4 min ✱ Stretch: The short document against the long one",
+      "text": "Lab 3.2 · 25 min One fact at five positions Place one warranty fact at five positions in a long document and test recall. Open in Colab Build the long document and count its tokens 4 min Place one fact at five positions 5 min Recall by position from the eighty logged runs 7 min One live run at the weakest position 5 min What the table supports: two lines 4 min ✱ Stretch: The short document against the long one",
       "href": "../slides/day3.html#lab-3-2"
     },
     {
@@ -1014,7 +1014,7 @@
       "n": 29,
       "session": 3,
       "title": "Twenty questions, with and without the policy",
-      "text": "Lab 3.3 · 25 min Twenty questions, with and without the policy Ask twenty warranty questions with and without the policy in context and count unsupported answers. D3_3_grounding.ipynb Read the twenty questions and the grading rule 4 min Grade the answers given without the policy 6 min Grade the answers given with the policy 5 min Read every unsupported answer yourself 6 min Two lines for the behaviour sheet 4 min ✱ Stretch: A leading question",
+      "text": "Lab 3.3 · 25 min Twenty questions, with and without the policy Ask twenty warranty questions with and without the policy in context and count unsupported answers. Open in Colab Read the twenty questions and the grading rule 4 min Grade the answers given without the policy 6 min Grade the answers given with the policy 5 min Read every unsupported answer yourself 6 min Two lines for the behaviour sheet 4 min ✱ Stretch: A leading question",
       "href": "../slides/day3.html#lab-3-3"
     },
     {
@@ -1095,7 +1095,7 @@
       "n": 38,
       "session": 4,
       "title": "Recompute the claim",
-      "text": "Lab 3.4 · 25 min Recompute the claim Recompute a published agent result from its per-task logs as partial credit and as completed tasks, and draft the evidence brief. D3_4_evidence.ipynb Read the launch claim and the model card 4 min Reproduce the published score from the per-task logs 5 min Recompute it as completed tasks 6 min Date the benchmarks against the training cut-off 4 min Draft the evidence brief 6 min ✱ Stretch: The same model in another harness",
+      "text": "Lab 3.4 · 25 min Recompute the claim Recompute a published agent result from its per-task logs as partial credit and as completed tasks, and draft the evidence brief. Open in Colab Read the launch claim and the model card 4 min Reproduce the published score from the per-task logs 5 min Recompute it as completed tasks 6 min Date the benchmarks against the training cut-off 4 min Draft the evidence brief 6 min ✱ Stretch: The same model in another harness",
       "href": "../slides/day3.html#lab-3-4"
     },
     {
