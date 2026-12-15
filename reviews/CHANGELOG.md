@@ -1,5 +1,16 @@
 # Changes
 
+## 2027.3.0 (2026-12-15)
+
+Source: the editorial pass on pacing (terms introduced before use, recaps, reveals in speaking order).
+
+- Added: `course-assumes` (day 1), a refresher slide on the four ideas the course builds on: probability, least squares, gradient descent and the dataframe.
+- Changed: every term is now introduced where it is first needed, after the problem it names, with a one-line definition; headings and kickers that used a term before its slide named it were reworded. Results slides ask their question in the heading and show the answer last; kickers name the idea instead of the lab step.
+- Changed: `forest-and-network` (day 2) now comes before `cv-results`, whose table includes a forest.
+- Changed: `temperature` (day 3) carries a one-line recap of what a temperature does; the slides no longer presume another course.
+- Added: reveals (fragments) in speaking order on most content slides, with notes that follow the presses.
+- Changed: Lab 1.1 names gradient descent without presuming FN-103 (one sentence, student and solution notebooks).
+
 ## 2027.2.0 (2026-12-14)
 
 Source: the alignment of the AI Engineering and Data Science tracks (one owner per concept, exam-style practice items, pace).
