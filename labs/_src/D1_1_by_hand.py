@@ -181,7 +181,7 @@ U.check(best <= min(loss["A, twelve tickets"], loss["B, twelve tickets"]), "no l
 
 # %% [markdown]
 # 🔍 **Look at** the two slopes: line B says 6 minutes per year of age, the least-squares line says about the
-# same. In FN-103 you reached such a line by gradient descent; `polyfit` jumps to the same place with a formula.
+# same. Gradient descent reaches such a line in small steps; `polyfit` jumps to the same place with a formula.
 #
 # ## 5 · Training score against new tickets (4')
 #

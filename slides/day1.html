@@ -12,25 +12,38 @@
   <div class="cols cols-2">
     <ul class="bullets">
       <li><b>The after-sales service</b> repairs washers, fridges, air conditioners, ovens and dishwashers at home, in five regions</li>
-      <li>About <b>one repair in four</b> needs a second visit: the part was missing, or the fault came back</li>
-      <li>A second visit costs the service a trip and costs the customer a day</li>
-      <li>The question: <b>at dispatch, which tickets will need a second visit?</b></li>
+      <li class="frag">About <b>one repair in four</b> needs a second visit: the part was missing, or the fault came back</li>
+      <li class="frag">A second visit costs the service a trip and the customer a day</li>
+      <li class="frag">The question: <b>at dispatch, which tickets will need a second visit?</b></li>
     </ul>
     <div class="stack">
-      <div class="card c-teal"><h4>Who asks</h4><p class="small mb0">The head of after-sales decides. The dispatch lead owns the costs. You are the junior analyst.</p></div>
-      <div class="card c-coral"><h4>The data</h4><p class="small mb0">5,000 closed tickets over 18 months. The retailer (the case organisation) is fictional and every ticket is synthetic.</p></div>
+      <div class="card c-teal frag" data-frag="who"><h4>Who asks</h4><p class="small mb0">The head of after-sales decides. The dispatch lead owns the costs. You are the junior analyst.</p></div>
+      <div class="card c-coral frag" data-frag="who"><h4>The data</h4><p class="small mb0">5,000 closed tickets over 18 months. The retailer is fictional; every ticket is synthetic.</p></div>
     </div>
   </div>
-  <aside class="notes"><p>Introduce the people once; they return in every lab. Stress "at dispatch": the model may only use what is known before the technician leaves. That phrase becomes the leakage test of Day 2. The share of second visits is 26.6% in the 5,000 tickets (Lab 1.2).</p></aside>
+  <aside class="notes"><p>Press by press: how often a second visit happens, what it costs, then the question. Ask before the question appears: what would you want to know at dispatch? Last press: the roles and the data. Introduce the roles once; they return in every lab. Stress "at dispatch": the model may only use what is known before the technician leaves. That phrase becomes the test of Day 2 session 2. The share of second visits is 26.6% in the 5,000 tickets (Lab 1.2).</p></aside>
 </section>
 
 <!-- Session 1 -->
 
 <section class="slide section" id="s1" data-auto="section" data-session="1"></section>
 
+<section class="slide" id="course-assumes">
+  <div class="kicker">Refresher</div>
+  <h2>Four ideas this course builds on</h2>
+  <ul class="bullets">
+    <li>A <dfn>probability</dfn> is a number from 0 to 1 for how likely an outcome is; the probabilities of all possible outcomes add up to 1</li>
+    <li class="frag"><dfn>Least squares</dfn> finds the line whose squared errors, added up, are smallest</li>
+    <li class="frag"><dfn>Gradient descent</dfn> improves a model's numbers in small steps, each one making its error smaller</li>
+    <li class="frag">A <dfn>dataframe</dfn> is a table in code: one row per record, one named column per field. The labs use pandas</li>
+  </ul>
+  <p class="xsmall muted mt">More on the first three in FN-103, on dataframes in FN-101.</p>
+  <aside class="notes"><p>Two minutes, a refresher and no teaching. Before each press ask someone to say the next idea in their own words, then show the line. Where they are used: probabilities from session 2 on (a model that gives a probability, then a threshold on it); least squares and gradient descent in the next three slides; dataframes in every lab, starting with the pre-work notebook. If several people cannot say a line back, the line is still all the course needs; point them to the pre-work notebook and, for depth, FN-103 and FN-101.</p></aside>
+</section>
+
 <section class="slide" id="features-labels" data-lo="LO1">
-  <div class="kicker">Vocabulary</div>
-  <h2>A supervised model learns from examples that carry the answer</h2>
+  <div class="kicker">Learning from examples</div>
+  <h2>Old tickets carry the answer; the new one does not</h2>
   <table class="t">
     <tr><th>ticket</th><th class="num">age_years</th><th class="num">prior_visits</th><th class="num">second_visit</th></tr>
     <tr><td>T05</td><td class="num">4</td><td class="num">0</td><td class="num">0</td></tr>
@@ -39,16 +52,17 @@
     <tr class="hl"><td>new</td><td class="num">4</td><td class="num">2</td><td class="num">?</td></tr>
   </table>
   <div class="cols cols-3 mt">
-    <div class="card c-teal"><h4>Features</h4><p class="small mb0">What is known before the outcome: age, earlier visits.</p></div>
-    <div class="card c-coral"><h4>Label</h4><p class="small mb0">The outcome a person recorded afterwards: a second visit, yes or no.</p></div>
-    <div class="card c-purple"><h4>Model</h4><p class="small mb0">A rule that turns features into a predicted label.</p></div>
+    <div class="card c-teal frag"><h4><dfn data-term="feature">Features</dfn></h4><p class="small mb0">What is known before the outcome: age, earlier visits.</p></div>
+    <div class="card c-coral frag"><h4><dfn>Label</dfn></h4><p class="small mb0">The outcome a person recorded afterwards: a second visit, yes or no.</p></div>
+    <div class="card c-purple frag"><h4>Model</h4><p class="small mb0">A rule that turns features into a predicted label.</p></div>
   </div>
-  <aside class="notes"><p>"Supervised" means the examples come with the answer. Ask: who wrote the label, and when? A person, after the repair. A label is a record of the past, with its mistakes. Three of the twelve tickets of Lab 1.1 are shown.</p></aside>
+  <p class="small mt frag">Learning a model from examples that carry the label is <dfn>supervised learning</dfn>.</p>
+  <aside class="notes"><p>Show the table first and ask: what would you predict for the new ticket, and from which columns? Press 1: the features, what is known before the outcome. Press 2: the label. Ask: who wrote the label, and when? A person, after the repair. A label is a record of the past, with its mistakes. Press 3: the model, a rule from features to a label. Press 4: the name of the whole set-up: supervised, because the examples come with the answer. Three of the twelve tickets of Lab 1.1 are shown.</p></aside>
 </section>
 
 <section class="slide" id="nearest-neighbour" data-lo="LO1">
   <div class="kicker">The simplest model</div>
-  <h2>Nearest neighbour: a new ticket gets the label of the closest old one</h2>
+  <h2>A new ticket gets the label of the closest old one</h2>
   <div class="cols cols-32">
     <div class="figure">
       <svg viewBox="0 0 600 300" role="img" aria-label="Twelve tickets plotted by appliance age and earlier visits. Tickets with a second visit sit to the upper right. A new ticket at age 4 with 2 visits is closest to a ticket that had a second visit.">
@@ -64,68 +78,66 @@
     </div>
     <ul class="bullets">
       <li>Distance: <code>(age difference)² + (visits difference)²</code></li>
-      <li>The new ticket (4, 2) is 1 away from T06 (5, 2)</li>
-      <li>T06 needed a second visit, so the rule says <b>yes</b></li>
-      <li>Nothing is computed in advance: the model <b>is</b> the twelve tickets</li>
+      <li class="frag">The new ticket (4, 2) is 1 away from T06 (5, 2)</li>
+      <li class="frag">T06 needed a second visit, so the rule says <b>yes</b></li>
+      <li class="frag">This is the <dfn data-term="nearest neighbour">nearest-neighbour</dfn> rule: the model <b>is</b> the twelve tickets, nothing more</li>
     </ul>
   </div>
-  <aside class="notes"><p>Do the distance on the board for two candidates: T06 at distance 1, T04 (3, 1) at distance 2. This is N2 of the lab; its true label is 0, so the rule is wrong here, which they find in task 5. Do not reveal that yet.</p></aside>
+  <aside class="notes"><p>Show the plot and the distance; ask which old ticket is closest to the new one. Do the distance on the board for two candidates: T06 at distance 1, T04 (3, 1) at distance 2. Press 1: T06 is nearest. Press 2: so the rule says yes. Press 3: the rule's name, and the point that the model is the stored tickets. This is N2 of the lab; its true label is 0, so the rule is wrong here, which they find in task 5. Do not reveal that yet.</p></aside>
 </section>
 
 <section class="slide" id="line-and-loss" data-lo="LO1">
   <div class="kicker">A second kind of model</div>
-  <h2>A line has two numbers, and a loss says how wrong they are</h2>
+  <h2>A line has two numbers: how wrong is each choice?</h2>
   <div class="cols cols-2">
     <div>
       <pre class="code"><code class="language-python">minutes = a + b * age_years
 
-# the loss: mean squared error
+# how wrong: the mean of the squared errors
 loss = mean((prediction - minutes) ** 2)</code></pre>
       <ul class="bullets mt">
         <li>Each choice of <code>a</code> and <code>b</code> is a different line</li>
-        <li>The loss turns "how wrong" into <b>one number</b></li>
+        <li class="frag">A <dfn>loss</dfn> turns "how wrong" into <b>one number</b>; this one is the <dfn>mean squared error</dfn></li>
       </ul>
     </div>
     <table class="t">
       <tr><th>Line</th><th class="num">Loss on six tickets</th><th class="num">Loss on twelve</th></tr>
-      <tr><td>A: 30 + 5 × age</td><td class="num">20.8</td><td class="num">37.5</td></tr>
-      <tr><td>B: 25 + 6 × age</td><td class="num">17.3</td><td class="num">24.2</td></tr>
-      <tr class="hl"><td>Least squares: 25.7 + 6.06 × age</td><td class="num"></td><td class="num">23.1</td></tr>
+      <tr class="frag" data-frag="ab"><td>A: 30 + 5 × age</td><td class="num">20.8</td><td class="num">37.5</td></tr>
+      <tr class="frag" data-frag="ab"><td>B: 25 + 6 × age</td><td class="num">17.3</td><td class="num">24.2</td></tr>
+      <tr class="hl frag"><td>Least squares: 25.7 + 6.06 × age</td><td class="num"></td><td class="num">23.1</td></tr>
     </table>
   </div>
-  <div class="callout tip mt"><b>Fitting is comparing.</b> Change the numbers, keep the change when the loss falls, stop when it no longer falls.</div>
-  <aside class="notes"><p>Numbers are from Lab 1.1. Participants compute the two six-ticket losses with a pencil. Squaring makes every error positive and makes a 10-minute error count four times a 5-minute one. Ask what a loss of 23.1 means in minutes: a typical error of about 5 minutes (the square root).</p></aside>
+  <aside class="notes"><p>Numbers are from Lab 1.1. Ask first: how would you say which of two lines is less wrong? Press 1: the loss, one number for "how wrong". Squaring makes every error positive and makes a 10-minute error count four times a 5-minute one. Press 2: lines A and B; participants compute the two six-ticket losses with a pencil. Press 3: the least-squares line of the refresher, the lowest loss on the twelve. Fitting is comparing: change the numbers, keep the change when the loss falls (the next slide). Ask what a loss of 23.1 means in minutes: a typical error of about 5 minutes (the square root).</p></aside>
 </section>
 
 <section class="slide" id="reduce-the-loss" data-lo="LO1">
   <div class="kicker">How every model in this course is made</div>
-  <h2>Training means reducing a loss on labelled examples, step by step</h2>
+  <h2><dfn>Training</dfn> means reducing a loss on labelled examples, step by step</h2>
   <div class="flow">
     <div class="step c-teal"><b>1 · Start</b>any numbers for the model</div>
     <div class="arrow frag" data-frag="b">→</div><div class="step c-cyan frag" data-frag="b"><b>2 · Predict</b>on the training examples</div>
     <div class="arrow frag" data-frag="c">→</div><div class="step c-coral frag" data-frag="c"><b>3 · Measure</b>the loss against the labels</div>
     <div class="arrow frag" data-frag="d">→</div><div class="step c-purple frag" data-frag="d"><b>4 · Adjust</b>the numbers so the loss falls, and repeat</div>
   </div>
-  <div class="callout note mt frag"><b>You have done step 4.</b> Gradient descent in FN-103 is exactly this adjustment. A line has 2 numbers; the language model of Day 3 has more than a billion, fitted the same way.</div>
-  <aside class="notes"><p>Press once per step. This slide is the thread of the whole course: on Day 2 session 4 the same four steps return with "predict the next token" as the task. Do not re-teach gradient descent: point to FN-103 and move on.</p></aside>
+  <div class="callout note mt frag"><b>Step 4 is gradient descent.</b> A line has 2 numbers; the text model of Day 3 has over a billion, fitted the same way.</div>
+  <aside class="notes"><p>Press once per step; before step 4 ask what the adjustment should do. Last press: step 4 is the gradient descent of the refresher. This slide is the thread of the whole course: on Day 2 session 4 the same four steps return with "predict the next token" as the task. The refresher line is all the room needs on gradient descent; depth is in FN-103.</p></aside>
 </section>
 
 <section class="slide" id="training-score-flatters" data-lo="LO1">
   <div class="kicker">The first trap</div>
-  <h2>The score on the training tickets flatters the model</h2>
+  <h2>How does the rule score on its own tickets, and on new ones?</h2>
   <div class="cols cols-2 mid">
     <div class="cols cols-2">
-      <div class="stat center"><div class="big">100%</div><div class="lbl">nearest neighbour on the twelve tickets it was made from</div></div>
-      <div class="stat center"><div class="big">67%</div><div class="lbl">the same rule on six new tickets</div></div>
+      <div class="stat center frag"><div class="big">100%</div><div class="lbl">on the twelve tickets it was made from</div></div>
+      <div class="stat center frag"><div class="big">67%</div><div class="lbl">the same rule on six new tickets</div></div>
     </div>
     <ul class="bullets">
-      <li>Each training ticket is its <b>own</b> nearest neighbour</li>
-      <li>So 100% was certain before anyone looked at the data</li>
-      <li>The service will use the model on <b>new</b> tickets</li>
-      <li>Six tickets are too few to trust 67% either: Session 2 uses a thousand</li>
+      <li class="frag">Each training ticket is its <b>own</b> nearest neighbour, so 100% was certain in advance</li>
+      <li class="frag" data-frag="d">The service will use the model on <b>new</b> tickets: the training score flatters it</li>
+      <li class="frag" data-frag="d">Six tickets are too few to trust 67% either: Session 2 uses a thousand</li>
     </ul>
   </div>
-  <aside class="notes"><p>Lab 1.1, task 5: 12 of 12 against 4 of 6. The two-sentence explanation of outcome 1 is this slide in the participant's own words. Ask the room to predict the training score before showing it.</p></aside>
+  <aside class="notes"><p>Lab 1.1, task 5: 12 of 12 against 4 of 6. Ask the room to predict the training score before press 1 (100%), and the score on new tickets before press 2 (67%). Ask why before press 3. Press 4: the trap, and why 67% is not the answer either. The two-sentence explanation of outcome 1 is this slide in the participant's own words.</p></aside>
 </section>
 
 <section class="slide" id="scale-of-features" data-lo="LO1">
@@ -134,12 +146,12 @@ loss = mean((prediction - minutes) ** 2)</code></pre>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Age in <b>years</b> runs from 1 to 11; in <b>months</b> from 12 to 132</li>
-      <li>Change the unit and the nearest neighbour changes</li>
-      <li>Rescale features to a common spread before using distances</li>
+      <li class="frag">Change the unit and the nearest neighbour changes</li>
+      <li class="frag">With age in months, age decides every distance; visits no longer matter</li>
     </ul>
-    <div class="callout warn"><b>In the lab.</b> With age in months, visits no longer matter: every distance is decided by age. scikit-learn's <code>StandardScaler</code> rescales each feature; it appears in Lab 1.2.</div>
+    <div class="callout tip frag"><b>The fix.</b> <dfn>Scaling</dfn> puts every feature on a common spread before distances are computed.</div>
   </div>
-  <aside class="notes"><p>Short slide. A model has no idea what a unit is. This is the reason the logistic regression of Lab 1.2 sits in a pipeline with a scaler.</p></aside>
+  <aside class="notes"><p>Short slide. Ask first: if age is written in months, what happens to the nearest neighbour? Press 1: it changes. Press 2: what the lab shows. Press 3: the fix. A model has no idea what a unit is. scikit-learn's StandardScaler does the scaling; it appears in Lab 1.2, and it is the reason the logistic regression there sits in a pipeline with a scaler.</p></aside>
 </section>
 
 <section class="slide" id="check-training-score" data-lo="LO1">
@@ -171,51 +183,51 @@ loss = mean((prediction - minutes) ** 2)</code></pre>
   <h2>Split the tickets into three parts before you look at anything</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Training · 3,000</h4><p class="small mb0">The model is fitted on these. Its score here is not evidence.</p></div>
-    <div class="card c-amber"><h4>Validation · 1,000</h4><p class="small mb0">You compare models and settings on these. You may look as often as you like.</p></div>
-    <div class="card c-coral"><h4>Test · 1,000</h4><p class="small mb0">Opened once, at the end, for the number you report.</p></div>
+    <div class="card c-amber frag"><h4><dfn data-term="validation set">Validation</dfn> · 1,000</h4><p class="small mb0">You compare models and settings on these. You may look as often as you like.</p></div>
+    <div class="card c-coral frag"><h4><dfn data-term="test set">Test</dfn> · 1,000</h4><p class="small mb0">Opened once, at the end, for the number you report.</p></div>
   </div>
-  <div class="callout tip mt"><b>One rule.</b> Any ticket that helped you make a choice can no longer tell you how good the choice is.</div>
-  <aside class="notes"><p>The split of the labs is fixed in data/splits.csv so that every participant has the same numbers as the slides. Lab 1.2 uses training and test; Lab 1.3 adds validation, and shows why it is needed.</p></aside>
+  <div class="callout tip mt frag"><b>One rule.</b> Any ticket that helped you make a choice can no longer tell you how good the choice is.</div>
+  <aside class="notes"><p>Training is visible first: the last session showed why its score is not evidence. Press 1: the validation set, for choosing. Press 2: the test set, for the one number you report. Ask before press 3: why may you look at validation tickets as often as you like, but at test tickets only once? Press 3: the rule. The split of the labs is fixed in data/splits.csv so that every participant has the same numbers as the slides. Lab 1.2 uses training and test; Lab 1.3 adds validation, and shows why it is needed.</p></aside>
 </section>
 
 <section class="slide" id="majority-baseline" data-lo="LO2">
   <div class="kicker">Before any model</div>
-  <h2>A rule that knows nothing already scores 73%</h2>
+  <h2>How often is a rule that knows nothing right?</h2>
   <div class="cols cols-2 mid">
-    <div class="stat center"><div class="big">73.4%</div><div class="lbl">test accuracy of "no ticket needs a second visit"</div></div>
+    <div class="stat center frag" data-frag="a"><div class="big">73.4%</div><div class="lbl"><dfn>accuracy</dfn>, the share of test tickets it gets right</div></div>
     <ul class="bullets">
-      <li>26.6% of tickets need a second visit, so "no" is right for the rest</li>
-      <li>This is the <b>majority baseline</b></li>
-      <li>Every score is read as a <b>gain over the baseline</b></li>
-      <li>The baseline finds <b>none</b> of the second visits: accuracy hides that until Session 4</li>
+      <li>26.6% of tickets need a second visit; the rule says "no" to every ticket</li>
+      <li class="frag" data-frag="b">This rule is the <dfn>majority baseline</dfn></li>
+      <li class="frag" data-frag="c">Every score is read as a <b>gain over the baseline</b></li>
+      <li class="frag" data-frag="d">The baseline finds <b>none</b> of the second visits: accuracy hides that until Session 4</li>
     </ul>
   </div>
-  <aside class="notes"><p>Lab 1.2, task 2. Ask: is 80% accuracy good? The only honest reply is "against what?". In a fraud data set with 1% fraud the baseline scores 99%.</p></aside>
+  <aside class="notes"><p>Lab 1.2, task 2. Read the first line, ask the heading's question and let the room guess. Press 1: 73.4%, and the word for it: accuracy, the share it gets right. Press 2: the rule's name. Press 3: how every score is read from now on. Ask: is 80% accuracy good? The only honest reply is "against what?". In a fraud data set with 1% fraud the baseline scores 99%. Press 4: what accuracy hides.</p></aside>
 </section>
 
 <section class="slide" id="logistic-regression" data-lo="LO1 LO2">
   <div class="kicker">Model 1</div>
-  <h2>A logistic regression is a weighted sum squeezed into a probability</h2>
+  <h2>A <dfn>logistic regression</dfn> is a weighted sum squeezed into a probability</h2>
   <div class="flow">
     <div class="step c-teal"><b>Features</b>age, parts in stock, fault…</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>Weighted sum</b>one weight per feature</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>Squeeze</b>into a number between 0 and 1</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>Probability</b>of a second visit</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-cyan frag" data-frag="b"><b>Weighted sum</b>one <dfn>weight</dfn>, a fitted number, per feature</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-coral frag" data-frag="c"><b>Squeeze</b>into a number between 0 and 1</div>
+    <div class="arrow frag" data-frag="d">→</div>
+    <div class="step c-purple frag" data-frag="d"><b>Probability</b>of a second visit</div>
   </div>
   <ul class="bullets mt">
-    <li>It is the line of Session 1 with one more step</li>
-    <li>Training adjusts the weights until the loss on the training tickets stops falling</li>
-    <li>Each weight can be read: a positive weight pushes towards "second visit"</li>
+    <li class="frag" data-frag="e">It is the line of Session 1 with one more step</li>
+    <li class="frag" data-frag="e">Training adjusts the weights until the training loss stops falling</li>
+    <li class="frag" data-frag="f">Each weight can be read: a positive weight pushes towards "second visit"</li>
   </ul>
-  <aside class="notes"><p>Keep the formula off the slide. If asked: the squeeze is the logistic function and the loss is the log loss, which punishes a confident wrong probability hard. The weights of the fitted model are a good two-minute demonstration: parts_in_stock has the largest negative weight.</p></aside>
+  <aside class="notes"><p>Press once per step of the flow (three presses), then the two lines on training together, then the last line; before it, ask ask what a large positive weight on "appliance age" would mean. Keep the formula off the slide. If asked: the squeeze is the logistic function and the loss is the log loss, which punishes a confident wrong probability hard. The weights of the fitted model are a good two-minute demonstration: parts_in_stock has the largest negative weight.</p></aside>
 </section>
 
 <section class="slide" id="decision-tree" data-lo="LO1 LO2">
   <div class="kicker">Model 2</div>
-  <h2>A decision tree asks yes or no questions, one feature at a time</h2>
+  <h2>A <dfn>decision tree</dfn> asks yes or no questions, one feature at a time</h2>
   <div class="cols cols-2">
     <div class="trace">
       <div class="ev user"><b>question 1</b>Is the part in stock?</div>
@@ -225,26 +237,26 @@ loss = mean((prediction - minutes) ** 2)</code></pre>
       <div class="ev final"><b>leaf</b>low share of second visits</div>
     </div>
     <ul class="bullets">
-      <li>Training chooses the questions that separate the labels best</li>
-      <li><b>Depth</b> is how many questions may follow one another</li>
-      <li>A tree can find "air conditioner <b>and</b> summer"; a weighted sum cannot without help</li>
-      <li>A small neural network, in brief: many weighted sums stacked, fitted by the same loss reduction</li>
+      <li>A <dfn>leaf</dfn> is where the questions stop</li>
+      <li class="frag">Training chooses the questions that separate the labels best</li>
+      <li class="frag"><dfn>Depth</dfn> is how many questions may follow one another</li>
+      <li class="frag">A tree can find "air conditioner <b>and</b> summer"; a weighted sum cannot without help</li>
     </ul>
   </div>
-  <aside class="notes"><p>The questions shown are an illustration of the shape; the lab's stretch prints the real first questions with export_text. Neural networks are named here and used once in the stretch of Lab 2.1; depth in the track courses.</p></aside>
+  <aside class="notes"><p>The questions shown are an illustration of the shape; the lab's stretch prints the real first questions with export_text. Walk one ticket down the questions to a leaf. Ask before press 1: who chose these questions? Press 1: training did. Press 2: depth, the dial of the next session. Press 3: what a tree can find that the weighted sum of the last slide cannot. Neural networks are introduced on Day 2.</p></aside>
 </section>
 
 <section class="slide" id="two-scores" data-lo="LO2">
-  <div class="kicker">The result of Lab 1.2</div>
-  <h2>Both models beat the baseline, by less than the accuracy suggests</h2>
+  <div class="kicker">Gain over the baseline</div>
+  <h2>How much do the two models add to a rule with no model?</h2>
   <table class="t">
     <tr><th>Model</th><th class="num">Training</th><th class="num">Test</th><th class="num">Gain over baseline</th></tr>
     <tr><td>Majority baseline</td><td class="num">73.4%</td><td class="num">73.4%</td><td class="num">0.0</td></tr>
-    <tr class="hl"><td>Logistic regression</td><td class="num">79.0%</td><td class="num">78.4%</td><td class="num">+5.0</td></tr>
-    <tr><td>Tree, depth 4</td><td class="num">78.8%</td><td class="num">75.1%</td><td class="num">+1.7</td></tr>
+    <tr class="hl frag"><td>Logistic regression</td><td class="num">79.0%</td><td class="num">78.4%</td><td class="num">+5.0</td></tr>
+    <tr class="frag"><td>Tree, depth 4</td><td class="num">78.8%</td><td class="num">75.1%</td><td class="num">+1.7</td></tr>
   </table>
-  <div class="callout warn mt"><b>What goes wrong.</b> "78% accurate" in a report, with no baseline beside it. The reader hears 78 points of skill; the model has 5.</div>
-  <aside class="notes"><p>Numbers from Lab 1.2 on the fixed split. Note the tree: 78.8% in training, 75.1% in test. That gap is Session 3. The honest line for the head of after-sales: right on about 78 tickets in 100, 5 more than a rule with no model.</p></aside>
+  <div class="callout warn mt frag"><b>What goes wrong.</b> "78% accurate" in a report, with no baseline beside it. The reader hears 78 points of skill; the model has 5.</div>
+  <aside class="notes"><p>Numbers from Lab 1.2 on the fixed split. Ask for a guess before each row. Press 1: the logistic regression, 5 points over the baseline. Press 2: the tree: 78.8% in training, 75.1% in test; that gap is Session 3. Press 3: how the number is misread. The honest line for the head of after-sales: right on about 78 tickets in 100, 5 more than a rule with no model.</p></aside>
 </section>
 
 <section class="slide" id="pipeline-first-look" data-lo="LO2">
@@ -254,11 +266,10 @@ loss = mean((prediction - minutes) ** 2)</code></pre>
 model.fit(X_train, y_train)        # the scaler learns its averages here, and only here
 model.score(X_test, y_test)        # the test tickets are scaled with the training averages</code></pre>
   <ul class="bullets mt">
-    <li>A pipeline keeps the scaler and the model together</li>
-    <li>The test tickets never influence anything that is fitted</li>
-    <li>Day 2 shows what a score is worth when this rule is broken</li>
+    <li class="frag">A <dfn>pipeline</dfn> keeps the scaler and the model together, so they are fitted as one</li>
+    <li class="frag">The test tickets never influence anything that is fitted</li>
   </ul>
-  <aside class="notes"><p>Say only this much now. The reason becomes concrete in Lab 2.2, where a feature computed over all rows leaks the label. Source: scikit-learn user guide, common pitfalls.</p><p>Sources: scikit-learn user guide, Common pitfalls and recommended practices.</p></aside>
+  <aside class="notes"><p>Say only this much now. Read the three lines of code; ask before press 1 where the scaler learns its averages. Press 1: the name of the bundle. Press 2: the rule it protects. Day 2 shows what a score is worth when this rule is broken: the reason becomes concrete in Lab 2.2, where a feature computed over all rows leaks the label.</p><p>Sources: scikit-learn user guide, Common pitfalls and recommended practices.</p></aside>
 </section>
 
 <section class="slide" id="check-baseline" data-lo="LO2">
@@ -287,33 +298,33 @@ model.score(X_test, y_test)        # the test tickets are scaled with the traini
 
 <section class="slide" id="capacity-dial" data-lo="LO1 LO2">
   <div class="kicker">One dial</div>
-  <h2>Tree depth sets how much a model can remember</h2>
+  <h2>Tree depth sets a model's <dfn>capacity</dfn>: how much it can remember</h2>
   <div class="cols cols-3">
-    <div class="card c-cyan"><h4>Depth 1</h4><p class="small mb0">One question. 74.1% in training, 74.0% in validation. Too simple to see the pattern: <b>underfitting</b>.</p></div>
-    <div class="card c-teal"><h4>Depth 4</h4><p class="small mb0">Four questions in a row. 78.8% in training, 78.1% in validation.</p></div>
-    <div class="card c-coral"><h4>No limit</h4><p class="small mb0">Questions until every training ticket is right. 100% in training, 71.7% in validation: <b>overfitting</b>.</p></div>
+    <div class="card c-cyan frag"><h4>Depth 1</h4><p class="small mb0">One question. 74.1% in training, 74.0% in validation. Too simple to see the pattern: <dfn>underfitting</dfn>.</p></div>
+    <div class="card c-teal frag"><h4>Depth 4</h4><p class="small mb0">Four questions in a row. 78.8% in training, 78.1% in validation.</p></div>
+    <div class="card c-coral frag"><h4>No limit</h4><p class="small mb0">Questions until every training ticket is right. 100% in training, 71.7% in validation: <dfn>overfitting</dfn>, too closely fitted to its own tickets.</p></div>
   </div>
-  <div class="callout warn mt"><b>Below the baseline.</b> The tree that is perfect on its own tickets scores 71.7% on new ones. Always saying "no" scores 73.4%.</div>
-  <aside class="notes"><p>Lab 1.3, tasks 1 and 2. Let the last line land: more capacity made the model worse than no model. The unlimited tree has learnt each training ticket, noise included.</p></aside>
+  <div class="callout warn mt frag"><b>Below the baseline.</b> Perfect on its own tickets, 71.7% on new ones; always saying "no" scores 73.4%.</div>
+  <aside class="notes"><p>Lab 1.3, tasks 1 and 2. Before each card ask the room to guess the two scores. Press 1: depth 1, too simple: the name underfitting. Press 2: depth 4. Press 3: no limit, perfect in training: the name overfitting. Press 4: let the last line land: more capacity made the model worse than no model. The unlimited tree has learnt each training ticket, noise included.</p></aside>
 </section>
 
 <section class="slide" id="two-curves" data-lo="LO1 LO2">
   <div class="kicker">The picture to remember</div>
-  <h2>Training accuracy keeps rising; validation accuracy turns</h2>
+  <h2>As depth grows, what happens to training and validation accuracy?</h2>
   <div class="figure">
     <svg viewBox="0 0 660 300" role="img" aria-label="Accuracy against tree depth from 1 to 20. Training accuracy rises from 74% to almost 100%. Validation accuracy peaks at 78% at depth 4 and falls to 71% at depth 20, below the 73% baseline.">
       <line x1="40" y1="270" x2="640" y2="270" stroke="var(--line)" stroke-width="2"/><line x1="40" y1="20" x2="40" y2="270" stroke="var(--line)" stroke-width="2"/>
       <line x1="40" y1="243" x2="640" y2="243" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 5"/>
       <polyline fill="none" stroke="var(--teal)" stroke-width="4" points="50,237 80,220 110,216 140,200 170,192 200,186 230,176 260,160 290,147 320,126 350,108 380,92 410,80 440,65 470,56 500,48 530,42 560,36 590,34 620,32"/>
-      <polyline fill="none" stroke="var(--coral)" stroke-width="4" points="50,238 80,216 110,225 140,205 170,218 200,205 230,221 260,225 290,230 320,239 350,235 380,251 410,239 440,248 470,252 500,252 530,260 560,264 590,253 620,261"/>
-      <text x="520" y="26" font-size="16" fill="var(--teal-text)">training</text><text x="520" y="285" font-size="16" fill="var(--coral-text)">validation</text>
+      <polyline class="frag" data-frag="val" fill="none" stroke="var(--coral)" stroke-width="4" points="50,238 80,216 110,225 140,205 170,218 200,205 230,221 260,225 290,230 320,239 350,235 380,251 410,239 440,248 470,252 500,252 530,260 560,264 590,253 620,261"/>
+      <text x="520" y="26" font-size="16" fill="var(--teal-text)">training</text><text class="frag" data-frag="val" x="520" y="285" font-size="16" fill="var(--coral-text)">validation</text>
       <text x="46" y="238" font-size="14" fill="var(--muted)">baseline 73.4%</text>
       <text x="140" y="292" font-size="14" fill="var(--muted)" text-anchor="middle">depth 4</text><text x="620" y="292" font-size="14" fill="var(--muted)" text-anchor="middle">20</text>
       <text x="30" y="36" font-size="14" fill="var(--muted)" text-anchor="end">100</text><text x="30" y="270" font-size="14" fill="var(--muted)" text-anchor="end">70</text>
     </svg>
     <div class="caption">Lab 1.3: accuracy (%) for tree depths 1 to 20, 3,000 training and 1,000 validation tickets.</div>
   </div>
-  <aside class="notes"><p>Three zones, left to right: both low (underfitting), validation at its peak, the curves apart (overfitting). The gap between the curves is the overfitting. Validation peaks at depth 4 (78.1%) and ends at 71.1% at depth 20; training ends at 99.7%.</p></aside>
+  <aside class="notes"><p>The training curve is visible first: it keeps rising. Ask the room to sketch the validation curve in the air before the press. Press 1: validation rises, peaks and turns down, below the baseline. Three zones, left to right: both low (underfitting), validation at its peak, the curves apart (overfitting). The gap between the curves is the overfitting. Validation peaks at depth 4 (78.1%) and ends at 71.1% at depth 20; training ends at 99.7%.</p></aside>
 </section>
 
 <section class="slide" id="why-it-overfits" data-lo="LO1">
@@ -322,13 +333,13 @@ model.score(X_test, y_test)        # the test tickets are scaled with the traini
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Every data set mixes a <b>pattern</b> (parts missing, old appliance) with <b>accidents</b> (this customer, that day)</li>
-      <li>The loss on training tickets rewards learning both</li>
-      <li>The pattern returns in new tickets; the accidents do not</li>
-      <li>So the training score rises with capacity, always, and proves nothing</li>
+      <li class="frag">The loss on training tickets rewards learning both</li>
+      <li class="frag">The pattern returns in new tickets; the accidents do not</li>
+      <li class="frag">So the training score rises with capacity, always, and proves nothing</li>
     </ul>
-    <div class="card c-teal"><h4>At the after-sales service</h4><p class="small mb0">At depth 20 the tree has leaves that hold one ticket each. "A 37-month-old oven, 41 km away, in March" is not knowledge about ovens.</p></div>
+    <div class="card c-teal frag"><h4>At the after-sales service</h4><p class="small mb0">At depth 20 the tree has leaves that hold one ticket each. "A 37-month-old oven, 41 km away, in March" is not knowledge about ovens.</p></div>
   </div>
-  <aside class="notes"><p>Tie back to Session 1: the nearest-neighbour rule scored 100% on its own tickets for the same reason. Reducing a training loss is necessary and never sufficient.</p></aside>
+  <aside class="notes"><p>Press once per line, then the example. Ask before the third line: which of the two comes back in next month's tickets? Tie back to Session 1: the nearest-neighbour rule scored 100% on its own tickets for the same reason. Reducing a training loss is necessary and never sufficient.</p></aside>
 </section>
 
 <section class="slide" id="choose-then-test" data-lo="LO2">
@@ -336,31 +347,31 @@ model.score(X_test, y_test)        # the test tickets are scaled with the traini
   <h2>Choose on validation, then open the test set once</h2>
   <div class="flow">
     <div class="step c-teal"><b>1 · Fit</b>each depth on training</div>
-    <div class="arrow">→</div>
-    <div class="step c-amber"><b>2 · Choose</b>depth 4, the validation peak: 78.1%</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>3 · Report</b>the test score, once: 75.1%</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-amber frag" data-frag="b"><b>2 · Choose</b>depth 4, the validation peak: 78.1%</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-coral frag" data-frag="c"><b>3 · Report</b>the test score, once: 75.1%</div>
   </div>
   <ul class="bullets mt">
-    <li>78.1% was the <b>best of twenty</b> tries, so it is a little lucky</li>
-    <li>75.1% took part in no choice: it is the number for the report</li>
-    <li>If you now change the model because 75.1% disappoints, the test set has become a second validation set</li>
+    <li class="frag" data-frag="d">78.1% was the <b>best of twenty</b> tries, so it is a little lucky</li>
+    <li class="frag" data-frag="d">75.1% took part in no choice: it is the number for the report</li>
+    <li class="frag" data-frag="e">If you now change the model because 75.1% disappoints, the test set has become a second validation set</li>
   </ul>
-  <aside class="notes"><p>Lab 1.3, task 4. The three-point drop from 78.1% to 75.1% is partly selection luck and partly noise in 1,000 tickets; Day 2 session 1 measures that noise. The discipline is the point: one look.</p></aside>
+  <aside class="notes"><p>Press 1: choose on validation. Ask before press 2: which number goes into the report, 78.1% or the test score? Press 2: the test score, once. Press 3: why the two differ. Press 4: the habit to avoid. Lab 1.3, task 4. The three-point drop from 78.1% to 75.1% is partly selection luck and partly noise in 1,000 tickets; Day 2 session 1 measures that noise. The discipline is the point: one look.</p></aside>
 </section>
 
 <section class="slide" id="learning-curve" data-lo="LO2">
   <div class="kicker">The other remedy</div>
-  <h2>More tickets narrow the gap; they do not remove it</h2>
+  <h2>Do more training tickets close the gap?</h2>
   <table class="t">
     <tr><th class="num">Training tickets</th><th class="num">Training</th><th class="num">Validation</th><th class="num">Gap</th></tr>
     <tr><td class="num">200</td><td class="num">99.0%</td><td class="num">73.7%</td><td class="num">25.3</td></tr>
-    <tr><td class="num">1,000</td><td class="num">87.8%</td><td class="num">71.3%</td><td class="num">16.5</td></tr>
-    <tr><td class="num">3,000</td><td class="num">83.8%</td><td class="num">75.6%</td><td class="num">8.2</td></tr>
+    <tr class="frag"><td class="num">1,000</td><td class="num">87.8%</td><td class="num">71.3%</td><td class="num">16.5</td></tr>
+    <tr class="frag"><td class="num">3,000</td><td class="num">83.8%</td><td class="num">75.6%</td><td class="num">8.2</td></tr>
   </table>
-  <p class="caption">Lab 1.3: a tree of depth 8 trained on a growing number of tickets (a learning curve).</p>
-  <div class="callout tip mt"><b>Two brakes.</b> Less capacity, or more data. When the two curves are still far apart at all your data, reduce capacity.</div>
-  <aside class="notes"><p>Lab 1.3, task 5. The validation column is noisy from one size to the next (73.7, 72.3, 71.3, 75.9, 75.6 in the full table): read the trend in the gap, not single values. That noise is the opening of Day 2.</p></aside>
+  <p class="caption">Lab 1.3: a tree of depth 8 trained on a growing number of tickets, a <dfn>learning curve</dfn>.</p>
+  <div class="callout tip mt frag"><b>More data narrows the gap; it does not remove it.</b> When the two curves are still far apart at all your data, reduce capacity.</div>
+  <aside class="notes"><p>Ask the heading's question and let the room guess from the first row. Presses 1 and 2: 1,000 and 3,000 tickets. Press 3: the answer, and the other brake: less capacity. Lab 1.3, task 5. The validation column is noisy from one size to the next (73.7, 72.3, 71.3, 75.9, 75.6 in the full table): read the trend in the gap, not single values. That noise is the opening of Day 2.</p></aside>
 </section>
 
 <section class="slide" id="check-depth" data-lo="LO2">
@@ -393,11 +404,11 @@ model.score(X_test, y_test)        # the test tickets are scaled with the traini
   <div class="cols cols-2">
     <ul class="bullets">
       <li>The second-visit model scores each ticket between 0 and 1</li>
-      <li>A <b>threshold</b> turns the score into a flag: prepare this visit, or not</li>
-      <li>0.5 is a habit, not a law</li>
-      <li>The right threshold depends on what each kind of error <b>costs</b></li>
+      <li class="frag" data-frag="a">A <dfn>threshold</dfn> turns the score into a flag: prepare this visit, or not</li>
+      <li class="frag" data-frag="b">0.5 is a habit, not a law</li>
+      <li class="frag" data-frag="c">The right threshold depends on what each kind of error <b>costs</b></li>
     </ul>
-    <table class="t small">
+    <table class="t small frag" data-frag="a">
       <tr><th>Ticket</th><th class="num">Probability</th><th>Flag at 0.5</th><th>Flag at 0.2</th></tr>
       <tr><td>RC-101094</td><td class="num">0.49</td><td>no</td><td>yes</td></tr>
       <tr><td>RC-100772</td><td class="num">0.09</td><td>no</td><td>no</td></tr>
@@ -405,37 +416,37 @@ model.score(X_test, y_test)        # the test tickets are scaled with the traini
       <tr><td>RC-102011</td><td class="num">0.44</td><td>no</td><td>yes</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>The four tickets are the first rows of data/val_predictions.csv. A prepared visit means a senior technician and the likely parts are sent. Ask: who should set the threshold? Hold the answer until the cost slide.</p></aside>
+  <aside class="notes"><p>Ask first: the model says 0.49 for a ticket; does dispatch prepare the visit? Press 1: the threshold, and four tickets flagged at 0.5 and at 0.2. The four tickets are the first rows of data/val_predictions.csv. A prepared visit means a senior technician and the likely parts are sent. Press 2: 0.5 is a habit. Ask: who should set the threshold? Press 3: the costs; hold the full answer until the cost slide.</p></aside>
 </section>
 
 <section class="slide" id="confusion-matrix" data-lo="LO4">
   <div class="kicker">Four outcomes</div>
-  <h2>At threshold 0.5 the model is accurate and misses most second visits</h2>
+  <h2>At threshold 0.5, is the model good at finding second visits?</h2>
   <div class="cols cols-2 mid">
     <table class="t">
       <tr><th></th><th>Needed a second visit</th><th>Did not</th></tr>
-      <tr><td><b>Flagged</b></td><td><b>64</b> true positives</td><td><b>15</b> false alarms</td></tr>
-      <tr><td><b>Not flagged</b></td><td><b>202</b> misses</td><td><b>719</b> true negatives</td></tr>
+      <tr><td><b>Flagged</b></td><td><b>64</b> <dfn data-term="true positive">true positives</dfn> (TP)</td><td><b>15</b> false alarms: <dfn data-term="false positive">false positives</dfn> (FP)</td></tr>
+      <tr><td><b>Not flagged</b></td><td><b>202</b> misses: <dfn data-term="false negative">false negatives</dfn> (FN)</td><td><b>719</b> <dfn data-term="true negative">true negatives</dfn> (TN)</td></tr>
     </table>
     <ul class="bullets">
-      <li>Accuracy: (64 + 719) of 1,000 = <b>78.3%</b></li>
-      <li>Second visits found: 64 of 266</li>
-      <li>Second visits missed: <b>202</b></li>
-      <li>One number hid two very different kinds of error</li>
+      <li><b>Positive</b> means flagged; <b>true</b> means the flag, or its absence, was right</li>
+      <li class="frag">Accuracy: (64 + 719) of 1,000 = <b>78.3%</b></li>
+      <li class="frag">Second visits found: 64 of 266; missed: <b>202</b></li>
+      <li class="frag">One number hid two kinds of error</li>
     </ul>
   </div>
-  <aside class="notes"><p>Lab 1.4, task 1, on 1,000 validation tickets. A false positive is a false alarm; a false negative is a miss. Use the plain words; the abbreviations TP, FP, FN, TN are in the lab.</p></aside>
+  <aside class="notes"><p>Lab 1.4, task 1, on 1,000 validation tickets. Read the table with the room: rows are what the model did, columns what happened; the first line gives the names. The plain words false alarm and miss are used for the rest of the course. The table's own name, confusion matrix, can be given in passing; depth is in AE-201. Press 1: accuracy, 78.3%. Press 2: found and missed. Ask before press 3: is this a good model for dispatch? Press 3: one number hid two kinds of error.</p></aside>
 </section>
 
 <section class="slide" id="precision-recall" data-lo="LO4">
-  <div class="kicker">Two questions</div>
-  <h2>Precision asks about the flags; recall asks about the second visits</h2>
+  <div class="kicker">Beyond accuracy</div>
+  <h2>Two questions that accuracy cannot answer</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Precision</h4><p>Of the tickets I flagged, how many needed a second visit?</p><p class="small mb0"><code>TP / (TP + FP)</code> = 64 / 79 = <b>81%</b> at 0.5</p></div>
-    <div class="card c-coral"><h4>Recall</h4><p>Of the tickets that needed a second visit, how many did I flag?</p><p class="small mb0"><code>TP / (TP + FN)</code> = 64 / 266 = <b>24%</b> at 0.5</p></div>
+    <div class="card c-teal"><h4><dfn>Precision</dfn></h4><p>Of the tickets I flagged, how many needed a second visit?</p><p class="small mb0 frag"><code>TP / (TP + FP)</code> = 64 / 79 = <b>81%</b> at 0.5</p></div>
+    <div class="card c-coral frag"><h4><dfn>Recall</dfn></h4><p>Of the tickets that needed a second visit, how many did I flag?</p><p class="small mb0 frag"><code>TP / (TP + FN)</code> = 64 / 266 = <b>24%</b> at 0.5</p></div>
   </div>
-  <div class="callout tip mt"><b>They pull against each other.</b> Lower the threshold: more flags, higher recall, lower precision. No threshold gives both for free.</div>
-  <aside class="notes"><p>Lab 1.4, task 2. A way to remember: precision is about the flags you raised, recall about the cases that exist. At 0.2 precision is 42% and recall 80%.</p></aside>
+  <div class="callout tip mt frag"><b>They pull against each other.</b> Lower the threshold: more flags, higher recall, lower precision. No threshold gives both for free.</div>
+  <aside class="notes"><p>Lab 1.4, task 2. Read the precision question aloud and let the room compute it from the last slide's table before press 1 (81%). Press 2: the recall question; again let them compute before press 3 (24%). Ask before press 4: if you lower the threshold, which one rises? Press 4: the trade-off. A way to remember: precision is about the flags you raised, recall about the cases that exist. At 0.2 precision is 42% and recall 80%.</p></aside>
 </section>
 
 <section class="slide" id="cost-table" data-lo="LO4">
@@ -443,29 +454,29 @@ model.score(X_test, y_test)        # the test tickets are scaled with the traini
   <h2>The dispatch lead prices the two errors</h2>
   <div class="cols cols-2">
     <div class="card c-teal"><h4>Prepared visit · SAR 70</h4><p class="small mb0">Paid for every flagged ticket, needed or not: a senior technician and the likely parts.</p></div>
-    <div class="card c-coral"><h4>Missed second visit · SAR 340</h4><p class="small mb0">The return trip, the customer's lost day, the call-centre follow-up.</p></div>
+    <div class="card c-coral frag"><h4>Missed second visit · SAR 340</h4><p class="small mb0">The return trip, the customer's lost day, the call-centre follow-up.</p></div>
   </div>
-  <pre class="code mt"><code class="language-python">cost = 70 * (TP + FP) + 340 * FN</code></pre>
-  <div class="callout note mt"><b>Who decides.</b> The costs belong to the service. The analyst computes which threshold those costs imply.</div>
-  <aside class="notes"><p>The table is data/cost_table.json, owned by the dispatch lead in the case. A prepared visit is assumed to fix the fault. Real cost tables are rougher than this; a rough stated cost is still better than an unstated 0.5.</p></aside>
+  <pre class="code mt frag"><code class="language-python">cost = 70 * (TP + FP) + 340 * FN</code></pre>
+  <div class="callout note mt frag"><b>Who decides.</b> The costs belong to the service. The analyst computes which threshold those costs imply.</div>
+  <aside class="notes"><p>Press 1: the price of a miss; ask how many false alarms one miss is worth (almost five). Press 2: the cost of a threshold, from the four counts. Press 3: who decides. The table is data/cost_table.json, owned by the dispatch lead in the case. A prepared visit is assumed to fix the fault. Real cost tables are rougher than this; a rough stated cost is still better than an unstated 0.5.</p></aside>
 </section>
 
 <section class="slide" id="threshold-table" data-lo="LO4">
-  <div class="kicker">The result of Lab 1.4</div>
-  <h2>The cheapest threshold is 0.20, far below 0.5</h2>
+  <div class="kicker">The cheapest threshold</div>
+  <h2>Which threshold costs the service least?</h2>
   <table class="t small">
     <tr><th class="num">Threshold</th><th class="num">Flagged</th><th class="num">Misses</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">Cost per 1,000 tickets</th></tr>
     <tr><td class="num">0.10</td><td class="num">908</td><td class="num">5</td><td class="num">29%</td><td class="num">98%</td><td class="num">SAR 65,260</td></tr>
-    <tr class="hl"><td class="num">0.20</td><td class="num">513</td><td class="num">52</td><td class="num">42%</td><td class="num">80%</td><td class="num">SAR 53,590</td></tr>
+    <tr><td class="num">0.20</td><td class="num">513</td><td class="num">52</td><td class="num">42%</td><td class="num">80%</td><td class="num">SAR 53,590</td></tr>
     <tr><td class="num">0.30</td><td class="num">333</td><td class="num">99</td><td class="num">50%</td><td class="num">63%</td><td class="num">SAR 56,970</td></tr>
     <tr><td class="num">0.40</td><td class="num">206</td><td class="num">142</td><td class="num">60%</td><td class="num">47%</td><td class="num">SAR 62,700</td></tr>
     <tr><td class="num">0.50</td><td class="num">79</td><td class="num">202</td><td class="num">81%</td><td class="num">24%</td><td class="num">SAR 74,210</td></tr>
   </table>
   <div class="cols cols-2 mt">
-    <div class="callout note"><b>No model.</b> Prepare nothing: SAR 90,440. Prepare everything: SAR 70,000.</div>
-    <div class="callout tip"><b>With the model at 0.20.</b> SAR 53,590: SAR 16,410 less than the better simple policy.</div>
+    <div class="callout note frag"><b>No model.</b> Prepare nothing: SAR 90,440. Prepare everything: SAR 70,000.</div>
+    <div class="callout tip frag"><b>The cheapest: 0.20, far below 0.5.</b> SAR 53,590: SAR 16,410 less than the better simple policy.</div>
   </div>
-  <aside class="notes"><p>Five of the nine rows of the lab's table. At 0.5 the model costs more than preparing every visit. A miss costs almost five times a false alarm, so the cheapest threshold accepts 299 false alarms to avoid 150 misses. 0.25 costs SAR 53,780, almost the same: say so, the choice is not sharp.</p></aside>
+  <aside class="notes"><p>Let the room find the cheapest row before pressing. Press 1: the two policies with no model. Press 2: the answer, 0.20, and what it saves. Five of the nine rows of the lab's table. At 0.5 the model costs more than preparing every visit. A miss costs almost five times a false alarm, so the cheapest threshold accepts 299 false alarms to avoid 150 misses. 0.25 costs SAR 53,780, almost the same: say so, the choice is not sharp.</p></aside>
 </section>
 
 <section class="slide" id="who-pays" data-lo="LO4">
@@ -473,14 +484,13 @@ model.score(X_test, y_test)        # the test tickets are scaled with the traini
   <h2>Each kind of error lands on a different person</h2>
   <div class="cols cols-2">
     <div class="card c-coral"><h4>A miss</h4><p class="small mb0">The customer waits for a second visit and takes another day off. The service pays the return trip.</p></div>
-    <div class="card c-teal"><h4>A false alarm</h4><p class="small mb0">A senior technician and a parts kit go where they were not needed, and are missing elsewhere.</p></div>
+    <div class="card c-teal frag"><h4>A false alarm</h4><p class="small mb0">A senior technician and a parts kit go where they were not needed, and are missing elsewhere.</p></div>
   </div>
   <ul class="bullets mt">
-    <li>A threshold is a decision about <b>who carries the errors</b></li>
-    <li>State it with its cost table, so that someone can disagree with the costs</li>
-    <li>Day 2 asks whether the errors fall evenly across regions and appliance types</li>
+    <li class="frag">A threshold is a decision about <b>who carries the errors</b></li>
+    <li class="frag">State it with its cost table, so that someone can disagree with the costs</li>
   </ul>
-  <aside class="notes"><p>The SDAIA AI Ethics Principles are a national reference of this course; cite them by name and do not paraphrase their text. The practice taught here: name who is affected by each error before choosing a threshold.</p><p>Sources: SDAIA, AI Ethics Principles (listed in the course sources).</p></aside>
+  <aside class="notes"><p>Ask before press 1: who pays for a false alarm? Press 2: the threshold as a decision about people. Press 3: how to state it. Day 2 asks whether the errors fall evenly across regions and appliance types. The SDAIA AI Ethics Principles are a national reference of this course; cite them by name and do not paraphrase their text. The practice taught here: name who is affected by each error before choosing a threshold.</p><p>Sources: SDAIA, AI Ethics Principles (listed in the course sources).</p></aside>
 </section>
 
 <section class="slide" id="check-threshold" data-lo="LO4">
@@ -508,15 +518,15 @@ model.score(X_test, y_test)        # the test tickets are scaled with the traini
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>A model is fitted to a loss</h4><p class="small mb0">On labelled examples, step by step. A low training loss is the method, never the evidence.</p></div>
-    <div class="card c-coral"><h4>Score on unseen tickets, against a baseline</h4><p class="small mb0">Choose on validation, report from the test set once, and show the gain over a rule with no model.</p></div>
-    <div class="card c-purple"><h4>A threshold comes from costs</h4><p class="small mb0">Precision and recall pull against each other. The service's cost table decides where to stand.</p></div>
+    <div class="card c-coral frag"><h4>Score on unseen tickets, against a baseline</h4><p class="small mb0">Choose on validation, report the test score once, with its gain over the baseline.</p></div>
+    <div class="card c-purple frag"><h4>A threshold comes from costs</h4><p class="small mb0">Precision and recall pull against each other. The service's cost table decides where to stand.</p></div>
   </div>
-  <aside class="notes"><p>Ask each table for the one number of the day they would repeat to a colleague. Good candidates: 100% against 67%, 71.7% below the 73.4% baseline, SAR 53,590 against SAR 70,000.</p></aside>
+  <aside class="notes"><p>Before each press ask the room what the next thing to keep is. Then ask each table for the one number of the day they would repeat to a colleague. Good candidates: 100% against 67%, 71.7% below the 73.4% baseline, SAR 53,590 against SAR 70,000.</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
-  <h2>Day 2: Evaluation and leakage</h2>
-  <p class="lead">Tomorrow you attack today's scores: how much do they move from split to split, and what happens when the answer reaches the model by a side door? Unfinished labs can be finished at home; each one starts from supplied files.</p>
-  <aside class="notes"><p>For Day 2 session 4 participants need a free key for the hosted model (labs/README.md, "The hosted model") and should run 00_setup_check once. The leakage demonstration of session 2 is AI-off.</p></aside>
+  <h2>Day 2: scores you can defend</h2>
+  <p class="lead">Tomorrow you attack today's scores: how much do they move from split to split, and what happens when the answer reaches the model by a side door?</p>
+  <aside class="notes"><p>Unfinished labs can be finished at home; each one starts from supplied files. For Day 2 session 4 participants need a free key for the hosted model (labs/README.md, "The hosted model") and should run 00_setup_check once. The leakage demonstration of session 2 is AI-off.</p></aside>
 </section>
