@@ -1,7 +1,7 @@
 ---
 course: "How Machine Learning and Language Models Work"
 code: "FN-105"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -32,17 +32,21 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 - **Session 3 · Overfitting on purpose**: Tree depth as a dial: training and validation curves, and a test set opened once.
 - **Session 4 · Thresholds and the cost of errors**: From a probability to a decision: confusion matrix, precision, recall and a cost table.
 
+#### [day1#course-map] The course at a glance
+
+*How Machine Learning and Language Models Work*
+
 #### [day1#case-after-sales] One question from the after-sales service of a home-appliance retailer
 
 *The case*
 
 - **The after-sales service** repairs washers, fridges, air conditioners, ovens and dishwashers at home, in five regions
 - About **one repair in four** needs a second visit: the part was missing, or the fault came back
-- A second visit costs the service a trip and costs the customer a day
+- A second visit costs the service a trip and the customer a day
 - The question: **at dispatch, which tickets will need a second visit?**
 
 - **Who asks.** The head of after-sales decides. The dispatch lead owns the costs. You are the junior analyst.
-- **The data.** 5,000 closed tickets over 18 months. The retailer (the case organisation) is fictional and every ticket is synthetic.
+- **The data.** 5,000 closed tickets over 18 months. The retailer is fictional; every ticket is synthetic.
 
 ### Session 1: Learning by hand
 
@@ -54,9 +58,22 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 - Classify a new ticket with a nearest-neighbour rule and compare two lines by their loss
 - Explain why a score on the training tickets overstates the score on new tickets
 
-#### [day1#features-labels] A supervised model learns from examples that carry the answer
+Course map: Day 1 of 3, session 1 of 4
 
-*Vocabulary*
+#### [day1#course-assumes] Four ideas this course builds on
+
+*Refresher*
+
+- A **probability** is a number from 0 to 1 for how likely an outcome is; the probabilities of all possible outcomes add up to 1
+- Least squares finds the line whose squared errors, added up, are smallest
+- Gradient descent improves a model's numbers in small steps, each one making its error smaller
+- A **dataframe** is a table in code: one row per record, one named column per field. The labs use pandas
+
+More on the first three in FN-103; on dataframes, in the pre-work notebook.
+
+#### [day1#features-labels] Old tickets carry the answer; the new one does not
+
+*Learning from examples*
 
 | ticket | age_years | prior_visits | second_visit |
 | --- | --- | --- | --- |
@@ -69,7 +86,9 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 - **Label.** The outcome a person recorded afterwards: a second visit, yes or no.
 - **Model.** A rule that turns features into a predicted label.
 
-#### [day1#nearest-neighbour] Nearest neighbour: a new ticket gets the label of the closest old one
+Learning a model from examples that carry the label is supervised learning.
+
+#### [day1#nearest-neighbour] A new ticket gets the label of the closest old one
 
 *The simplest model*
 
@@ -78,29 +97,29 @@ Figure: The twelve tickets of Lab 1.1. Squares needed a second visit; circles di
 - Distance: `(age difference)² + (visits difference)²`
 - The new ticket (4, 2) is 1 away from T06 (5, 2)
 - T06 needed a second visit, so the rule says **yes**
-- Nothing is computed in advance: the model **is** the twelve tickets
+- This is the nearest-neighbour rule: the model **is** the twelve tickets, nothing more
 
-#### [day1#line-and-loss] A line has two numbers, and a loss says how wrong they are
+#### [day1#line-and-loss] A line has two numbers: how wrong is each choice?
 
 *A second kind of model*
 
 ```python
 minutes = a + b * age_years
+```
 
-# the loss: mean squared error
+```python
+# how wrong: the mean of the squared errors
 loss = mean((prediction - minutes) ** 2)
 ```
 
 - Each choice of `a` and `b` is a different line
-- The loss turns "how wrong" into **one number**
+- A loss turns "how wrong" into **one number**; this one is the mean squared error
 
-| Line | Loss on six tickets | Loss on twelve |
+| Line | How wrong, six tickets | Twelve tickets |
 | --- | --- | --- |
 | A: 30 + 5 × age | 20.8 | 37.5 |
 | B: 25 + 6 × age | 17.3 | 24.2 |
 | Least squares: 25.7 + 6.06 × age |  | 23.1 |
-
-> **Fitting is comparing.** Change the numbers, keep the change when the loss falls, stop when it no longer falls.
 
 #### [day1#reduce-the-loss] Training means reducing a loss on labelled examples, step by step
 
@@ -111,29 +130,28 @@ loss = mean((prediction - minutes) ** 2)
 3. **3 · Measure** the loss against the labels
 4. **4 · Adjust** the numbers so the loss falls, and repeat
 
-> **You have done step 4.** Gradient descent in FN-103 is exactly this adjustment. A line has 2 numbers; the language model of Day 3 has more than a billion, fitted the same way.
+> **Step 4 is gradient descent.** A line has 2 numbers; the text model of Day 3 has over a billion, fitted the same way.
 
-#### [day1#training-score-flatters] The score on the training tickets flatters the model
+#### [day1#training-score-flatters] How does the rule score on its own tickets, and on new ones?
 
 *The first trap*
 
-- **100%** nearest neighbour on the twelve tickets it was made from
+- **100%** on the twelve tickets it was made from
 - **67%** the same rule on six new tickets
 
-- Each training ticket is its **own** nearest neighbour
-- So 100% was certain before anyone looked at the data
-- The service will use the model on **new** tickets
+- Each training ticket is its **own** nearest neighbour, so 100% was certain in advance
+- The service will use the model on **new** tickets: the training score flatters it
 - Six tickets are too few to trust 67% either: Session 2 uses a thousand
 
-#### [day1#scale-of-features] A distance listens to the feature with the largest numbers
+#### [day1#scale-of-features] What happens to a distance when age is written in months?
 
 *What goes wrong*
 
 - Age in **years** runs from 1 to 11; in **months** from 12 to 132
 - Change the unit and the nearest neighbour changes
-- Rescale features to a common spread before using distances
+- With age in months, age decides every distance; visits no longer matter
 
-> **In the lab.** With age in months, visits no longer matter: every distance is decided by age. scikit-learn's `StandardScaler` rescales each feature; it appears in Lab 1.2.
+> **The fix.** Scaling puts every feature on a common spread before distances are computed.
 
 #### [day1#check-training-score] What does the score tell the service?
 
@@ -171,6 +189,8 @@ Classify twelve tickets with a nearest-neighbour rule and fit a line on paper, t
 - Compute a majority baseline and read every score against it
 - Train a logistic regression and a small tree and compare training and test scores
 
+Course map: Day 1 of 3, session 2 of 4
+
 #### [day1#three-parts] Split the tickets into three parts before you look at anything
 
 *The discipline*
@@ -181,14 +201,14 @@ Classify twelve tickets with a nearest-neighbour rule and fit a line on paper, t
 
 > **One rule.** Any ticket that helped you make a choice can no longer tell you how good the choice is.
 
-#### [day1#majority-baseline] A rule that knows nothing already scores 73%
+#### [day1#majority-baseline] How often is a rule that knows nothing right?
 
 *Before any model*
 
-**73.4%** test accuracy of "no ticket needs a second visit"
+**73.4%** accuracy, the share of test tickets it gets right
 
-- 26.6% of tickets need a second visit, so "no" is right for the rest
-- This is the **majority baseline**
+- 26.6% of tickets need a second visit; the rule says "no" to every ticket
+- This rule is the majority baseline
 - Every score is read as a **gain over the baseline**
 - The baseline finds **none** of the second visits: accuracy hides that until Session 4
 
@@ -197,12 +217,12 @@ Classify twelve tickets with a nearest-neighbour rule and fit a line on paper, t
 *Model 1*
 
 1. **Features** age, parts in stock, fault…
-2. **Weighted sum** one weight per feature
+2. **Weighted sum** one weight, a fitted number, per feature
 3. **Squeeze** into a number between 0 and 1
 4. **Probability** of a second visit
 
 - It is the line of Session 1 with one more step
-- Training adjusts the weights until the loss on the training tickets stops falling
+- Training adjusts the weights until the training loss stops falling
 - Each weight can be read: a positive weight pushes towards "second visit"
 
 #### [day1#decision-tree] A decision tree asks yes or no questions, one feature at a time
@@ -215,14 +235,14 @@ Classify twelve tickets with a nearest-neighbour rule and fit a line on paper, t
 - if yes: Is it an air conditioner in summer?
 - leaf: low share of second visits
 
+- A leaf is where the questions stop
 - Training chooses the questions that separate the labels best
-- **Depth** is how many questions may follow one another
+- Depth is how many questions may follow one another
 - A tree can find "air conditioner **and** summer"; a weighted sum cannot without help
-- A small neural network, in brief: many weighted sums stacked, fitted by the same loss reduction
 
-#### [day1#two-scores] Both models beat the baseline, by less than the accuracy suggests
+#### [day1#two-scores] How much do the two models add to a rule with no model?
 
-*The result of Lab 1.2*
+*Gain over the baseline*
 
 | Model | Training | Test | Gain over baseline |
 | --- | --- | --- | --- |
@@ -242,9 +262,8 @@ model.fit(X_train, y_train)        # the scaler learns its averages here, and on
 model.score(X_test, y_test)        # the test tickets are scaled with the training averages
 ```
 
-- A pipeline keeps the scaler and the model together
+- A pipeline keeps the scaler and the model together, so they are fitted as one
 - The test tickets never influence anything that is fitted
-- Day 2 shows what a score is worth when this rule is broken
 
 #### [day1#check-baseline] Which model would you report as better?
 
@@ -282,17 +301,19 @@ Train a classifier on the tickets and compare its training and test scores with 
 - Recognise underfitting and overfitting from the two curves
 - Choose a setting on validation data and report the test score once
 
-#### [day1#capacity-dial] Tree depth sets how much a model can remember
+Course map: Day 1 of 3, session 3 of 4
+
+#### [day1#capacity-dial] Tree depth sets a model's capacity: how much it can remember
 
 *One dial*
 
-- **Depth 1.** One question. 74.1% in training, 74.0% in validation. Too simple to see the pattern: **underfitting**.
+- **Depth 1.** One question. 74.1% in training, 74.0% in validation. Too simple to see the pattern: underfitting.
 - **Depth 4.** Four questions in a row. 78.8% in training, 78.1% in validation.
-- **No limit.** Questions until every training ticket is right. 100% in training, 71.7% in validation: **overfitting**.
+- **No limit.** Questions until every training ticket is right. 100% in training, 71.7% in validation: overfitting, too closely fitted to its own tickets.
 
-> **Below the baseline.** The tree that is perfect on its own tickets scores 71.7% on new ones. Always saying "no" scores 73.4%.
+> **Below the baseline.** Perfect on its own tickets, 71.7% on new ones; always saying "no" scores 73.4%.
 
-#### [day1#two-curves] Training accuracy keeps rising; validation accuracy turns
+#### [day1#two-curves] As depth grows, what happens to training and validation accuracy?
 
 *The picture to remember*
 
@@ -321,7 +342,7 @@ Figure: Lab 1.3: accuracy (%) for tree depths 1 to 20, 3,000 training and 1,000 
 - 75.1% took part in no choice: it is the number for the report
 - If you now change the model because 75.1% disappoints, the test set has become a second validation set
 
-#### [day1#learning-curve] More tickets narrow the gap; they do not remove it
+#### [day1#learning-curve] Do more training tickets close the gap?
 
 *The other remedy*
 
@@ -331,9 +352,9 @@ Figure: Lab 1.3: accuracy (%) for tree depths 1 to 20, 3,000 training and 1,000 
 | 1,000 | 87.8% | 71.3% | 16.5 |
 | 3,000 | 83.8% | 75.6% | 8.2 |
 
-Lab 1.3: a tree of depth 8 trained on a growing number of tickets (a learning curve).
+Lab 1.3: a tree of depth 8 trained on a growing number of tickets, a learning curve.
 
-> **Two brakes.** Less capacity, or more data. When the two curves are still far apart at all your data, reduce capacity.
+> **More data narrows the gap; it does not remove it.** When the two curves are still far apart at all your data, reduce capacity.
 
 #### [day1#check-depth] Which depth goes into the report?
 
@@ -371,12 +392,14 @@ Raise tree depth step by step and plot training and validation curves, then choo
 - Compute precision and recall and say what each costs the service
 - Choose the threshold that minimises a stated cost
 
+Course map: Day 1 of 3, session 4 of 4
+
 #### [day1#probability-to-decision] The model gives a probability; dispatch needs a yes or a no
 
 *From a model to a decision*
 
 - The second-visit model scores each ticket between 0 and 1
-- A **threshold** turns the score into a flag: prepare this visit, or not
+- A threshold turns the score into a flag: prepare this visit, or not
 - 0.5 is a habit, not a law
 - The right threshold depends on what each kind of error **costs**
 
@@ -387,23 +410,23 @@ Raise tree depth step by step and plot training and validation curves, then choo
 | RC-103220 | 0.25 | no | yes |
 | RC-102011 | 0.44 | no | yes |
 
-#### [day1#confusion-matrix] At threshold 0.5 the model is accurate and misses most second visits
+#### [day1#confusion-matrix] At threshold 0.5, is the model good at finding second visits?
 
 *Four outcomes*
 
 |  | Needed a second visit | Did not |
 | --- | --- | --- |
-| **Flagged** | **64** true positives | **15** false alarms |
-| **Not flagged** | **202** misses | **719** true negatives |
+| **Flagged** | **64** true positives (TP) | **15** false alarms: false positives (FP) |
+| **Not flagged** | **202** misses: false negatives (FN) | **719** true negatives (TN) |
 
+- **Positive** means flagged; **true** means the flag, or its absence, was right
 - Accuracy: (64 + 719) of 1,000 = **78.3%**
-- Second visits found: 64 of 266
-- Second visits missed: **202**
-- One number hid two very different kinds of error
+- Second visits found: 64 of 266; missed: **202**
+- One number hid two kinds of error
 
-#### [day1#precision-recall] Precision asks about the flags; recall asks about the second visits
+#### [day1#precision-recall] Two questions that accuracy cannot answer
 
-*Two questions*
+*Beyond accuracy*
 
 - **Precision.** Of the tickets I flagged, how many needed a second visit? `TP / (TP + FP)` = 64 / 79 = **81%** at 0.5
 - **Recall.** Of the tickets that needed a second visit, how many did I flag? `TP / (TP + FN)` = 64 / 266 = **24%** at 0.5
@@ -423,9 +446,9 @@ cost = 70 * (TP + FP) + 340 * FN
 
 > **Who decides.** The costs belong to the service. The analyst computes which threshold those costs imply.
 
-#### [day1#threshold-table] The cheapest threshold is 0.20, far below 0.5
+#### [day1#threshold-table] Which threshold costs the service least?
 
-*The result of Lab 1.4*
+*The cheapest threshold*
 
 | Threshold | Flagged | Misses | Precision | Recall | Cost per 1,000 tickets |
 | --- | --- | --- | --- | --- | --- |
@@ -437,7 +460,7 @@ cost = 70 * (TP + FP) + 340 * FN
 
 > **No model.** Prepare nothing: SAR 90,440. Prepare everything: SAR 70,000.
 
-> **With the model at 0.20.** SAR 53,590: SAR 16,410 less than the better simple policy.
+> **The cheapest: 0.20, far below 0.5.** SAR 53,590: SAR 16,410 less than the better simple policy.
 
 #### [day1#who-pays] Each kind of error lands on a different person
 
@@ -448,7 +471,6 @@ cost = 70 * (TP + FP) + 340 * FN
 
 - A threshold is a decision about **who carries the errors**
 - State it with its cost table, so that someone can disagree with the costs
-- Day 2 asks whether the errors fall evenly across regions and appliance types
 
 #### [day1#check-threshold] What happens to the threshold?
 
@@ -481,11 +503,11 @@ Choose a threshold for second-visit predictions from the service's cost table.
 *Day 1 · wrap-up*
 
 - **A model is fitted to a loss.** On labelled examples, step by step. A low training loss is the method, never the evidence.
-- **Score on unseen tickets, against a baseline.** Choose on validation, report from the test set once, and show the gain over a rule with no model.
+- **Score on unseen tickets, against a baseline.** Choose on validation, report the test score once, with its gain over the baseline.
 - **A threshold comes from costs.** Precision and recall pull against each other. The service's cost table decides where to stand.
 
-#### [day1#next] Day 2: Evaluation and leakage
+#### [day1#next] Day 2: scores you can defend
 
 *Next*
 
-Tomorrow you attack today's scores: how much do they move from split to split, and what happens when the answer reaches the model by a side door? Unfinished labs can be finished at home; each one starts from supplied files.
+Tomorrow you attack today's scores: how much do they move from split to split, and what happens when the answer reaches the model by a side door?

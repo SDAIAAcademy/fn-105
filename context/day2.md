@@ -1,7 +1,7 @@
 ---
 course: "How Machine Learning and Language Models Work"
 code: "FN-105"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -53,7 +53,9 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 - Run five-fold cross-validation and report the mean and the spread
 - Compare a baseline and three models and decide whether a gap is larger than the spread
 
-#### [day2#one-split-one-draw] One split is one draw: the same model scores 0.766 or 0.803
+Course map: Day 2 of 3, session 1 of 4
+
+#### [day2#one-split-one-draw] One split is one draw: how much does the score move?
 
 *The problem with yesterday*
 
@@ -70,31 +72,40 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 - The score moved by **0.037**
 - A difference between two models smaller than that may be the split talking
 
-#### [day2#auc-in-one-line] AUC: how often the model ranks a second-visit ticket above another
+#### [day2#auc-in-one-line] How often does the model rank a second-visit ticket above another?
 
 *Today's score*
 
+Take one ticket that needed a second visit and one that did not.
+
 - **0.5.** A coin. The model's probabilities carry no information.
-- **About 0.79.** The second-visit model's level: of 100 such pairs, the second-visit ticket gets the higher probability in about 79.
-- **1.0.** A perfect ranking. On real data, a reason to look for a leak.
+- **About 0.79.** The second-visit model: in about 79 of 100 such pairs, the second-visit ticket ranks higher.
+- **1.0.** A perfect ranking. On real data, too good to be true.
 
-- Take one ticket that needed a second visit and one that did not
-- AUC needs **no threshold**: the threshold and its cost come afterwards, as on Day 1
+- That share of pairs is the AUC (area under the curve). It needs **no threshold**: that comes afterwards, as on Day 1
 
-#### [day2#five-folds] Five folds give every ticket one turn as validation data
+#### [day2#five-folds] Cut the tickets into five parts; each part is validation data once
 
-*Cross-validation*
+*Five turns*
 
-Figure: Dark: the validation fold of the round. Light: the four training folds. Five rounds, five scores.
+Figure: Dark: the validation part of the round. Light: the four training parts. Five rounds, five scores.
 
+- Each part is a fold; the procedure is cross-validation
 - Report the **mean** of the five scores and their **spread**
 - The test set stays closed: cross-validation replaces the single validation split, not the test
 
-#### [day2#cv-results] Two models are level; one is clearly behind; all beat the baseline
+#### [day2#forest-and-network] A forest averages many trees; a neural network stacks weighted sums
 
-*The result of Lab 2.1*
+*Two more model families*
 
-| Model | Mean AUC | Spread (std) | Lowest fold | Highest fold |
+- **Random forest.** Two hundred trees, each trained on a random part of the tickets and features, voting together. The average of many different trees overfits far less than one deep tree.
+- **Small neural network.** Layers of weighted sums with a bend between them, fitted by the same loss reduction as the line of Lab 1.1. On table data it rarely beats a forest; on text and images it leads.
+
+#### [day2#cv-results] Which differences between the models are real?
+
+*Three models, five folds*
+
+| Model | Mean AUC | Spread | Lowest fold | Highest fold |
 | --- | --- | --- | --- | --- |
 | Random forest | 0.789 | 0.011 | 0.773 | 0.802 |
 | Logistic regression | 0.785 | 0.014 | 0.775 | 0.809 |
@@ -104,13 +115,6 @@ Figure: Dark: the validation fold of the round. Light: the four training folds. 
 > **A real gap.** The single tree is 0.05 behind, several times the spread.
 
 > **Not a gap.** Forest against logistic regression: 0.005, less than the spread.
-
-#### [day2#forest-and-network] A forest averages many trees; a neural network stacks weighted sums
-
-*Two more model families, in brief*
-
-- **Random forest.** Two hundred trees, each trained on a random part of the tickets and features, voting together. The average of many different trees overfits far less than one deep tree.
-- **Small neural network.** Layers of weighted sums with a bend between them, fitted by the same loss reduction as the line of Lab 1.1. On table data it rarely beats a forest; on text and images it leads.
 
 #### [day2#pipeline-in-folds] Everything that is fitted is fitted again inside each round
 
@@ -123,7 +127,7 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
 # then the fifth fold is scaled with those four folds' averages and scored
 ```
 
-> **What goes wrong.** Scaling, filling gaps or computing a rate on all the rows first, then cross-validating. The validation fold has already shaped the features: a quiet leak. Session 2 makes it loud.
+> **What goes wrong.** Scaling, filling gaps or computing a rate on all the rows first, then cross-validating. The validation fold has already shaped the features. Session 2 shows what that costs.
 
 #### [day2#check-gap-spread] Is model B better?
 
@@ -161,7 +165,9 @@ Compare three models over five folds and report the spread beside the baseline.
 - Explain how each kind of leak inflates a score, from a demonstration on the repair tickets
 - Decide whether a column exists at the moment the model must decide
 
-#### [day2#too-good] A score of 0.98 on a problem you know is not good news
+Course map: Day 2 of 3, session 2 of 4
+
+#### [day2#too-good] Is a score of 0.98 on a problem you know good news?
 
 *A contractor's result*
 
@@ -169,14 +175,14 @@ Compare three models over five folds and report the spread beside the baseline.
 - **0.789** the best honest model of Session 1
 
 - Same tickets, same kind of model
-- **Leakage**: in training, the model reads information it will not have in use
 - The score is real. It is the score of a different, easier problem
+- Leakage: in training, the model reads information it will not have in use
 
-#### [day2#three-leaks] The answer reaches the model by the target, by duplicates or by time
+#### [day2#three-leaks] The answer can reach the model in three ways
 
 *Three side doors*
 
-- **Target leak.** A feature that exists only because the outcome already happened. "A part was ordered on leaving."
+- **Target leak.** A feature that exists only because the outcome, the target, already happened. "A part was ordered on leaving."
 - **Duplicate leak.** The same ticket on both sides of the split. The model has seen the test question with its answer.
 - **Temporal leak.** Information from after the moment of prediction, in a feature or in the way the data were split.
 
@@ -184,7 +190,7 @@ Compare three models over five folds and report the spread beside the baseline.
 
 #### [day2#target-leak] A column recorded after the visit is almost the label itself
 
-*Fix A · a target leak*
+*Target leak*
 
 | `parts_ordered_after_visit` | Share with a second visit |
 | --- | --- |
@@ -197,7 +203,7 @@ Compare three models over five folds and report the spread beside the baseline.
 
 #### [day2#duplicate-leak] A ticket exported twice sits on both sides of the split
 
-*Fix B · a duplicate leak*
+*Duplicate leak*
 
 - The export ran twice: **1,489** tickets appear two times in 6,489 rows
 - A forest memorises its training rows, so it "predicts" the twin from memory
@@ -207,7 +213,7 @@ Compare three models over five folds and report the spread beside the baseline.
 
 #### [day2#temporal-leak] A feature and a split that both use the future
 
-*Fix C · a temporal leak*
+*Temporal leak*
 
 - **In a feature.** `tech_repeat_rate`: the technician's second-visit rate in the 45 days **before and after** the ticket. Fix: earlier tickets only.
 - **In the split.** A random split trains on June 2026 and tests on 2025. Fix: train before 1 March 2026, score the tickets after it.
@@ -216,7 +222,7 @@ Compare three models over five folds and report the spread beside the baseline.
 
 #### [day2#score-ladder] Each fix takes away score the model never earned
 
-*The leakage note*
+*Score ladder*
 
 | Item | Value |
 | --- | --- |
@@ -233,10 +239,10 @@ Compare three models over five folds and report the spread beside the baseline.
 
 | Proposed column | Exists at dispatch? |
 | --- | --- |
-| Technician's rate on tickets closed before this one | Yes |
+| Technician's rate on tickets closed before this one | Yes: past tickets only |
 | Technician's rate in the 45 days before and after | No: it reads the future |
 | Customer's rating of the visit, sent the next day | No: written after the outcome |
-| Warranty end date | Yes |
+| Warranty end date | Yes: set at sale |
 
 Two columns can mean almost the same and differ only in time. Mark them before any model is fitted.
 
@@ -274,6 +280,8 @@ With AI off, name the kind of leak each of three written fixes removes and watch
 - Compute miss and false-alarm rates for each subgroup with its count
 - Propose a cause for a subgroup gap and check it in the data
 - State who a wrong prediction affects
+
+Course map: Day 2 of 3, session 3 of 4
 
 #### [day2#average-hides] The overall error rates look acceptable
 
@@ -321,7 +329,7 @@ Lab 2.3: false-alarm rate by region at threshold 0.20, tickets opened from 1 Mar
 
 - **Few examples.** The model saw too few tickets of that kind. Dishwashers: 267 of 5,000.
 - **A feature means something else there.** Recorded differently, or not at all. Region R1: `parts_in_stock` is 1 on every ticket.
-- **A change over time.** The group behaves differently now than in the training period: **distribution shift**.
+- **A change over time.** The group behaves differently now than in the training period: distribution shift.
 
 > **A cause is a claim.** Write it with the check that supports it: the stock flag is 1.000 in Region R1.
 
@@ -381,11 +389,13 @@ Compare error rates by appliance type and region and note one possible cause.
 - Read the most likely next tokens and their probabilities from a logged run
 - Tell a generative task from a predictive one, and describe pretraining and post-training as fitting to a loss
 
-#### [day2#same-recipe] A language model is fitted like every model so far, on one task
+Course map: Day 2 of 3, session 4 of 4
+
+#### [day2#same-recipe] A language model is fitted like every model so far, to predict the next piece of text
 
 *The second half of the course*
 
-1. **Examples** text, cut into tokens
+1. **Examples** text, cut into short pieces called tokens
 2. **Label** the token that came next
 3. **Loss** how little probability the model gave that token
 4. **Adjust** a very large neural network, step by step
@@ -409,15 +419,15 @@ Compare error rates by appliance type and region and note one possible cause.
 
 *What the model reads*
 
-Clause 2.2 of the warranty policy, as the hosted model's tokeniser cuts it:
+Clause 2.2 of the warranty policy, cut into tokens for the lab's model:
 
 `The` ` compress` `or` ` of` ` a` ` fridge` ` or` ` an` ` air` ` condition` `er` ` is` ` covered` ` for` ` ` `10` ` years` ` from` ` the` ` delivery` ` date` `.`
 
-- A **tokeniser** cuts text into pieces from a fixed vocabulary
+- A tokeniser cuts text into pieces from a fixed vocabulary
 - Rarer words become several tokens: `compress` + `or`
-- Context length, speed and price are all counted in tokens
+- Length limits, speed and price are all counted in tokens
 
-#### [day2#arabic-tokens] The same policy is shorter in Arabic words and longer in tokens
+#### [day2#arabic-tokens] Does the same policy take more tokens in Arabic or in English?
 
 *Arabic script*
 
@@ -455,13 +465,13 @@ Clause 2.2 of the warranty policy, as the hosted model's tokeniser cuts it:
 
 Runs next/en-1 and next/en-4 of the supplied log, written in this edition by a scripted stand-in, not by a model.
 
-> **Two shapes.** One continuation nearly certain, one wide open. Which token you get from the open one is decided by sampling: tomorrow's first session.
+> **Two shapes.** One continuation nearly certain, one wide open. Which token you get from the open one is a random draw: tomorrow's first session.
 
-#### [day2#pretraining-posttraining] Pretraining teaches the language; post-training shapes the assistant
+#### [day2#pretraining-posttraining] Fitting happens in two stages: first the language, then the assistant
 
 *Two stages of fitting*
 
-- **Pretraining.** Next-token prediction on a very large amount of text, up to a date: the **knowledge cut-off**. The result continues any text plausibly.
+- **Pretraining.** Next-token prediction on a very large amount of text, written up to some date. The result continues any text plausibly.
 - **Post-training.** More fitting, on examples of the wanted behaviour: follow instructions, answer in a chat, decline some requests. Habits such as agreeing with the user come from here too.
 
 > **What neither stage gives.** The retailer's warranty policy, unless it is in the training data or in front of the model.
@@ -480,9 +490,10 @@ run["top"]        # five likely next tokens
 run["logged_at"]  # when it ran
 ```
 
-- A **small open-weight model**; supplied logged runs, plus a few live ones of your own
-- A run records the prompt, the settings, the seed and the output
-- Only **synthetic** text goes to the endpoint; FN-106 decides what real data may
+- A small open-weight model, whose fitted numbers are public
+- Supplied logged runs, plus a few live ones
+- A run records the text sent, the settings and the output
+- Only **synthetic** text is sent to the model
 
 #### [day2#check-tokens] Why does the Arabic letter not fit?
 

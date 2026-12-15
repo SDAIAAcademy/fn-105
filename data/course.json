@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.0.5",
+  "engine": "1.1.0",
   "build": {
-    "at": "2026-12-15T07:30:07Z",
-    "version": "2027.2.0",
-    "commit": "2ccee8b"
+    "at": "2026-12-15T21:38:42Z",
+    "version": "2027.3.0",
+    "commit": "c842cd7"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "fn-105",
     "code": "FN-105",
-    "version": "2027.2.0",
+    "version": "2027.3.0",
     "title": "How Machine Learning and Language Models Work",
     "tagline": "Train, validate and question a model on 5,000 repair tickets, then measure a language model before trusting it",
     "description": "Participants find out how models are made and where they fail by doing the work in small steps. The case is the after-sales service of a fictional home-appliance retailer. They fit a nearest-neighbour rule and a line by hand, then train and validate a classifier that predicts which repair tickets need a second visit, overfit it on purpose, see how leakage inflates a score and tell predictive tasks from generative ones. They then count tokens in Arabic and English, sample from a small open-weight model, test recall across a long warranty document, and check a published model claim against its evidence.",

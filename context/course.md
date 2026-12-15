@@ -1,7 +1,7 @@
 ---
 course: "How Machine Learning and Language Models Work"
 code: "FN-105"
-version: "2027.2.0"
+version: "2027.3.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -48,17 +48,21 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 - **Session 3 · Overfitting on purpose**: Tree depth as a dial: training and validation curves, and a test set opened once.
 - **Session 4 · Thresholds and the cost of errors**: From a probability to a decision: confusion matrix, precision, recall and a cost table.
 
+#### [day1#course-map] The course at a glance
+
+*How Machine Learning and Language Models Work*
+
 #### [day1#case-after-sales] One question from the after-sales service of a home-appliance retailer
 
 *The case*
 
 - **The after-sales service** repairs washers, fridges, air conditioners, ovens and dishwashers at home, in five regions
 - About **one repair in four** needs a second visit: the part was missing, or the fault came back
-- A second visit costs the service a trip and costs the customer a day
+- A second visit costs the service a trip and the customer a day
 - The question: **at dispatch, which tickets will need a second visit?**
 
 - **Who asks.** The head of after-sales decides. The dispatch lead owns the costs. You are the junior analyst.
-- **The data.** 5,000 closed tickets over 18 months. The retailer (the case organisation) is fictional and every ticket is synthetic.
+- **The data.** 5,000 closed tickets over 18 months. The retailer is fictional; every ticket is synthetic.
 
 ### Session 1: Learning by hand
 
@@ -70,9 +74,22 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 - Classify a new ticket with a nearest-neighbour rule and compare two lines by their loss
 - Explain why a score on the training tickets overstates the score on new tickets
 
-#### [day1#features-labels] A supervised model learns from examples that carry the answer
+Course map: Day 1 of 3, session 1 of 4
 
-*Vocabulary*
+#### [day1#course-assumes] Four ideas this course builds on
+
+*Refresher*
+
+- A **probability** is a number from 0 to 1 for how likely an outcome is; the probabilities of all possible outcomes add up to 1
+- Least squares finds the line whose squared errors, added up, are smallest
+- Gradient descent improves a model's numbers in small steps, each one making its error smaller
+- A **dataframe** is a table in code: one row per record, one named column per field. The labs use pandas
+
+More on the first three in FN-103; on dataframes, in the pre-work notebook.
+
+#### [day1#features-labels] Old tickets carry the answer; the new one does not
+
+*Learning from examples*
 
 | ticket | age_years | prior_visits | second_visit |
 | --- | --- | --- | --- |
@@ -85,7 +102,9 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 - **Label.** The outcome a person recorded afterwards: a second visit, yes or no.
 - **Model.** A rule that turns features into a predicted label.
 
-#### [day1#nearest-neighbour] Nearest neighbour: a new ticket gets the label of the closest old one
+Learning a model from examples that carry the label is supervised learning.
+
+#### [day1#nearest-neighbour] A new ticket gets the label of the closest old one
 
 *The simplest model*
 
@@ -94,29 +113,29 @@ Figure: The twelve tickets of Lab 1.1. Squares needed a second visit; circles di
 - Distance: `(age difference)² + (visits difference)²`
 - The new ticket (4, 2) is 1 away from T06 (5, 2)
 - T06 needed a second visit, so the rule says **yes**
-- Nothing is computed in advance: the model **is** the twelve tickets
+- This is the nearest-neighbour rule: the model **is** the twelve tickets, nothing more
 
-#### [day1#line-and-loss] A line has two numbers, and a loss says how wrong they are
+#### [day1#line-and-loss] A line has two numbers: how wrong is each choice?
 
 *A second kind of model*
 
 ```python
 minutes = a + b * age_years
+```
 
-# the loss: mean squared error
+```python
+# how wrong: the mean of the squared errors
 loss = mean((prediction - minutes) ** 2)
 ```
 
 - Each choice of `a` and `b` is a different line
-- The loss turns "how wrong" into **one number**
+- A loss turns "how wrong" into **one number**; this one is the mean squared error
 
-| Line | Loss on six tickets | Loss on twelve |
+| Line | How wrong, six tickets | Twelve tickets |
 | --- | --- | --- |
 | A: 30 + 5 × age | 20.8 | 37.5 |
 | B: 25 + 6 × age | 17.3 | 24.2 |
 | Least squares: 25.7 + 6.06 × age |  | 23.1 |
-
-> **Fitting is comparing.** Change the numbers, keep the change when the loss falls, stop when it no longer falls.
 
 #### [day1#reduce-the-loss] Training means reducing a loss on labelled examples, step by step
 
@@ -127,29 +146,28 @@ loss = mean((prediction - minutes) ** 2)
 3. **3 · Measure** the loss against the labels
 4. **4 · Adjust** the numbers so the loss falls, and repeat
 
-> **You have done step 4.** Gradient descent in FN-103 is exactly this adjustment. A line has 2 numbers; the language model of Day 3 has more than a billion, fitted the same way.
+> **Step 4 is gradient descent.** A line has 2 numbers; the text model of Day 3 has over a billion, fitted the same way.
 
-#### [day1#training-score-flatters] The score on the training tickets flatters the model
+#### [day1#training-score-flatters] How does the rule score on its own tickets, and on new ones?
 
 *The first trap*
 
-- **100%** nearest neighbour on the twelve tickets it was made from
+- **100%** on the twelve tickets it was made from
 - **67%** the same rule on six new tickets
 
-- Each training ticket is its **own** nearest neighbour
-- So 100% was certain before anyone looked at the data
-- The service will use the model on **new** tickets
+- Each training ticket is its **own** nearest neighbour, so 100% was certain in advance
+- The service will use the model on **new** tickets: the training score flatters it
 - Six tickets are too few to trust 67% either: Session 2 uses a thousand
 
-#### [day1#scale-of-features] A distance listens to the feature with the largest numbers
+#### [day1#scale-of-features] What happens to a distance when age is written in months?
 
 *What goes wrong*
 
 - Age in **years** runs from 1 to 11; in **months** from 12 to 132
 - Change the unit and the nearest neighbour changes
-- Rescale features to a common spread before using distances
+- With age in months, age decides every distance; visits no longer matter
 
-> **In the lab.** With age in months, visits no longer matter: every distance is decided by age. scikit-learn's `StandardScaler` rescales each feature; it appears in Lab 1.2.
+> **The fix.** Scaling puts every feature on a common spread before distances are computed.
 
 #### [day1#check-training-score] What does the score tell the service?
 
@@ -187,6 +205,8 @@ Classify twelve tickets with a nearest-neighbour rule and fit a line on paper, t
 - Compute a majority baseline and read every score against it
 - Train a logistic regression and a small tree and compare training and test scores
 
+Course map: Day 1 of 3, session 2 of 4
+
 #### [day1#three-parts] Split the tickets into three parts before you look at anything
 
 *The discipline*
@@ -197,14 +217,14 @@ Classify twelve tickets with a nearest-neighbour rule and fit a line on paper, t
 
 > **One rule.** Any ticket that helped you make a choice can no longer tell you how good the choice is.
 
-#### [day1#majority-baseline] A rule that knows nothing already scores 73%
+#### [day1#majority-baseline] How often is a rule that knows nothing right?
 
 *Before any model*
 
-**73.4%** test accuracy of "no ticket needs a second visit"
+**73.4%** accuracy, the share of test tickets it gets right
 
-- 26.6% of tickets need a second visit, so "no" is right for the rest
-- This is the **majority baseline**
+- 26.6% of tickets need a second visit; the rule says "no" to every ticket
+- This rule is the majority baseline
 - Every score is read as a **gain over the baseline**
 - The baseline finds **none** of the second visits: accuracy hides that until Session 4
 
@@ -213,12 +233,12 @@ Classify twelve tickets with a nearest-neighbour rule and fit a line on paper, t
 *Model 1*
 
 1. **Features** age, parts in stock, fault…
-2. **Weighted sum** one weight per feature
+2. **Weighted sum** one weight, a fitted number, per feature
 3. **Squeeze** into a number between 0 and 1
 4. **Probability** of a second visit
 
 - It is the line of Session 1 with one more step
-- Training adjusts the weights until the loss on the training tickets stops falling
+- Training adjusts the weights until the training loss stops falling
 - Each weight can be read: a positive weight pushes towards "second visit"
 
 #### [day1#decision-tree] A decision tree asks yes or no questions, one feature at a time
@@ -231,14 +251,14 @@ Classify twelve tickets with a nearest-neighbour rule and fit a line on paper, t
 - if yes: Is it an air conditioner in summer?
 - leaf: low share of second visits
 
+- A leaf is where the questions stop
 - Training chooses the questions that separate the labels best
-- **Depth** is how many questions may follow one another
+- Depth is how many questions may follow one another
 - A tree can find "air conditioner **and** summer"; a weighted sum cannot without help
-- A small neural network, in brief: many weighted sums stacked, fitted by the same loss reduction
 
-#### [day1#two-scores] Both models beat the baseline, by less than the accuracy suggests
+#### [day1#two-scores] How much do the two models add to a rule with no model?
 
-*The result of Lab 1.2*
+*Gain over the baseline*
 
 | Model | Training | Test | Gain over baseline |
 | --- | --- | --- | --- |
@@ -258,9 +278,8 @@ model.fit(X_train, y_train)        # the scaler learns its averages here, and on
 model.score(X_test, y_test)        # the test tickets are scaled with the training averages
 ```
 
-- A pipeline keeps the scaler and the model together
+- A pipeline keeps the scaler and the model together, so they are fitted as one
 - The test tickets never influence anything that is fitted
-- Day 2 shows what a score is worth when this rule is broken
 
 #### [day1#check-baseline] Which model would you report as better?
 
@@ -298,17 +317,19 @@ Train a classifier on the tickets and compare its training and test scores with 
 - Recognise underfitting and overfitting from the two curves
 - Choose a setting on validation data and report the test score once
 
-#### [day1#capacity-dial] Tree depth sets how much a model can remember
+Course map: Day 1 of 3, session 3 of 4
+
+#### [day1#capacity-dial] Tree depth sets a model's capacity: how much it can remember
 
 *One dial*
 
-- **Depth 1.** One question. 74.1% in training, 74.0% in validation. Too simple to see the pattern: **underfitting**.
+- **Depth 1.** One question. 74.1% in training, 74.0% in validation. Too simple to see the pattern: underfitting.
 - **Depth 4.** Four questions in a row. 78.8% in training, 78.1% in validation.
-- **No limit.** Questions until every training ticket is right. 100% in training, 71.7% in validation: **overfitting**.
+- **No limit.** Questions until every training ticket is right. 100% in training, 71.7% in validation: overfitting, too closely fitted to its own tickets.
 
-> **Below the baseline.** The tree that is perfect on its own tickets scores 71.7% on new ones. Always saying "no" scores 73.4%.
+> **Below the baseline.** Perfect on its own tickets, 71.7% on new ones; always saying "no" scores 73.4%.
 
-#### [day1#two-curves] Training accuracy keeps rising; validation accuracy turns
+#### [day1#two-curves] As depth grows, what happens to training and validation accuracy?
 
 *The picture to remember*
 
@@ -337,7 +358,7 @@ Figure: Lab 1.3: accuracy (%) for tree depths 1 to 20, 3,000 training and 1,000 
 - 75.1% took part in no choice: it is the number for the report
 - If you now change the model because 75.1% disappoints, the test set has become a second validation set
 
-#### [day1#learning-curve] More tickets narrow the gap; they do not remove it
+#### [day1#learning-curve] Do more training tickets close the gap?
 
 *The other remedy*
 
@@ -347,9 +368,9 @@ Figure: Lab 1.3: accuracy (%) for tree depths 1 to 20, 3,000 training and 1,000 
 | 1,000 | 87.8% | 71.3% | 16.5 |
 | 3,000 | 83.8% | 75.6% | 8.2 |
 
-Lab 1.3: a tree of depth 8 trained on a growing number of tickets (a learning curve).
+Lab 1.3: a tree of depth 8 trained on a growing number of tickets, a learning curve.
 
-> **Two brakes.** Less capacity, or more data. When the two curves are still far apart at all your data, reduce capacity.
+> **More data narrows the gap; it does not remove it.** When the two curves are still far apart at all your data, reduce capacity.
 
 #### [day1#check-depth] Which depth goes into the report?
 
@@ -387,12 +408,14 @@ Raise tree depth step by step and plot training and validation curves, then choo
 - Compute precision and recall and say what each costs the service
 - Choose the threshold that minimises a stated cost
 
+Course map: Day 1 of 3, session 4 of 4
+
 #### [day1#probability-to-decision] The model gives a probability; dispatch needs a yes or a no
 
 *From a model to a decision*
 
 - The second-visit model scores each ticket between 0 and 1
-- A **threshold** turns the score into a flag: prepare this visit, or not
+- A threshold turns the score into a flag: prepare this visit, or not
 - 0.5 is a habit, not a law
 - The right threshold depends on what each kind of error **costs**
 
@@ -403,23 +426,23 @@ Raise tree depth step by step and plot training and validation curves, then choo
 | RC-103220 | 0.25 | no | yes |
 | RC-102011 | 0.44 | no | yes |
 
-#### [day1#confusion-matrix] At threshold 0.5 the model is accurate and misses most second visits
+#### [day1#confusion-matrix] At threshold 0.5, is the model good at finding second visits?
 
 *Four outcomes*
 
 |  | Needed a second visit | Did not |
 | --- | --- | --- |
-| **Flagged** | **64** true positives | **15** false alarms |
-| **Not flagged** | **202** misses | **719** true negatives |
+| **Flagged** | **64** true positives (TP) | **15** false alarms: false positives (FP) |
+| **Not flagged** | **202** misses: false negatives (FN) | **719** true negatives (TN) |
 
+- **Positive** means flagged; **true** means the flag, or its absence, was right
 - Accuracy: (64 + 719) of 1,000 = **78.3%**
-- Second visits found: 64 of 266
-- Second visits missed: **202**
-- One number hid two very different kinds of error
+- Second visits found: 64 of 266; missed: **202**
+- One number hid two kinds of error
 
-#### [day1#precision-recall] Precision asks about the flags; recall asks about the second visits
+#### [day1#precision-recall] Two questions that accuracy cannot answer
 
-*Two questions*
+*Beyond accuracy*
 
 - **Precision.** Of the tickets I flagged, how many needed a second visit? `TP / (TP + FP)` = 64 / 79 = **81%** at 0.5
 - **Recall.** Of the tickets that needed a second visit, how many did I flag? `TP / (TP + FN)` = 64 / 266 = **24%** at 0.5
@@ -439,9 +462,9 @@ cost = 70 * (TP + FP) + 340 * FN
 
 > **Who decides.** The costs belong to the service. The analyst computes which threshold those costs imply.
 
-#### [day1#threshold-table] The cheapest threshold is 0.20, far below 0.5
+#### [day1#threshold-table] Which threshold costs the service least?
 
-*The result of Lab 1.4*
+*The cheapest threshold*
 
 | Threshold | Flagged | Misses | Precision | Recall | Cost per 1,000 tickets |
 | --- | --- | --- | --- | --- | --- |
@@ -453,7 +476,7 @@ cost = 70 * (TP + FP) + 340 * FN
 
 > **No model.** Prepare nothing: SAR 90,440. Prepare everything: SAR 70,000.
 
-> **With the model at 0.20.** SAR 53,590: SAR 16,410 less than the better simple policy.
+> **The cheapest: 0.20, far below 0.5.** SAR 53,590: SAR 16,410 less than the better simple policy.
 
 #### [day1#who-pays] Each kind of error lands on a different person
 
@@ -464,7 +487,6 @@ cost = 70 * (TP + FP) + 340 * FN
 
 - A threshold is a decision about **who carries the errors**
 - State it with its cost table, so that someone can disagree with the costs
-- Day 2 asks whether the errors fall evenly across regions and appliance types
 
 #### [day1#check-threshold] What happens to the threshold?
 
@@ -497,14 +519,14 @@ Choose a threshold for second-visit predictions from the service's cost table.
 *Day 1 · wrap-up*
 
 - **A model is fitted to a loss.** On labelled examples, step by step. A low training loss is the method, never the evidence.
-- **Score on unseen tickets, against a baseline.** Choose on validation, report from the test set once, and show the gain over a rule with no model.
+- **Score on unseen tickets, against a baseline.** Choose on validation, report the test score once, with its gain over the baseline.
 - **A threshold comes from costs.** Precision and recall pull against each other. The service's cost table decides where to stand.
 
-#### [day1#next] Day 2: Evaluation and leakage
+#### [day1#next] Day 2: scores you can defend
 
 *Next*
 
-Tomorrow you attack today's scores: how much do they move from split to split, and what happens when the answer reaches the model by a side door? Unfinished labs can be finished at home; each one starts from supplied files.
+Tomorrow you attack today's scores: how much do they move from split to split, and what happens when the answer reaches the model by a side door?
 
 ## Day 2: Evaluation and leakage
 
@@ -548,7 +570,9 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 - Run five-fold cross-validation and report the mean and the spread
 - Compare a baseline and three models and decide whether a gap is larger than the spread
 
-#### [day2#one-split-one-draw] One split is one draw: the same model scores 0.766 or 0.803
+Course map: Day 2 of 3, session 1 of 4
+
+#### [day2#one-split-one-draw] One split is one draw: how much does the score move?
 
 *The problem with yesterday*
 
@@ -565,31 +589,40 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 - The score moved by **0.037**
 - A difference between two models smaller than that may be the split talking
 
-#### [day2#auc-in-one-line] AUC: how often the model ranks a second-visit ticket above another
+#### [day2#auc-in-one-line] How often does the model rank a second-visit ticket above another?
 
 *Today's score*
 
+Take one ticket that needed a second visit and one that did not.
+
 - **0.5.** A coin. The model's probabilities carry no information.
-- **About 0.79.** The second-visit model's level: of 100 such pairs, the second-visit ticket gets the higher probability in about 79.
-- **1.0.** A perfect ranking. On real data, a reason to look for a leak.
+- **About 0.79.** The second-visit model: in about 79 of 100 such pairs, the second-visit ticket ranks higher.
+- **1.0.** A perfect ranking. On real data, too good to be true.
 
-- Take one ticket that needed a second visit and one that did not
-- AUC needs **no threshold**: the threshold and its cost come afterwards, as on Day 1
+- That share of pairs is the AUC (area under the curve). It needs **no threshold**: that comes afterwards, as on Day 1
 
-#### [day2#five-folds] Five folds give every ticket one turn as validation data
+#### [day2#five-folds] Cut the tickets into five parts; each part is validation data once
 
-*Cross-validation*
+*Five turns*
 
-Figure: Dark: the validation fold of the round. Light: the four training folds. Five rounds, five scores.
+Figure: Dark: the validation part of the round. Light: the four training parts. Five rounds, five scores.
 
+- Each part is a fold; the procedure is cross-validation
 - Report the **mean** of the five scores and their **spread**
 - The test set stays closed: cross-validation replaces the single validation split, not the test
 
-#### [day2#cv-results] Two models are level; one is clearly behind; all beat the baseline
+#### [day2#forest-and-network] A forest averages many trees; a neural network stacks weighted sums
 
-*The result of Lab 2.1*
+*Two more model families*
 
-| Model | Mean AUC | Spread (std) | Lowest fold | Highest fold |
+- **Random forest.** Two hundred trees, each trained on a random part of the tickets and features, voting together. The average of many different trees overfits far less than one deep tree.
+- **Small neural network.** Layers of weighted sums with a bend between them, fitted by the same loss reduction as the line of Lab 1.1. On table data it rarely beats a forest; on text and images it leads.
+
+#### [day2#cv-results] Which differences between the models are real?
+
+*Three models, five folds*
+
+| Model | Mean AUC | Spread | Lowest fold | Highest fold |
 | --- | --- | --- | --- | --- |
 | Random forest | 0.789 | 0.011 | 0.773 | 0.802 |
 | Logistic regression | 0.785 | 0.014 | 0.775 | 0.809 |
@@ -599,13 +632,6 @@ Figure: Dark: the validation fold of the round. Light: the four training folds. 
 > **A real gap.** The single tree is 0.05 behind, several times the spread.
 
 > **Not a gap.** Forest against logistic regression: 0.005, less than the spread.
-
-#### [day2#forest-and-network] A forest averages many trees; a neural network stacks weighted sums
-
-*Two more model families, in brief*
-
-- **Random forest.** Two hundred trees, each trained on a random part of the tickets and features, voting together. The average of many different trees overfits far less than one deep tree.
-- **Small neural network.** Layers of weighted sums with a bend between them, fitted by the same loss reduction as the line of Lab 1.1. On table data it rarely beats a forest; on text and images it leads.
 
 #### [day2#pipeline-in-folds] Everything that is fitted is fitted again inside each round
 
@@ -618,7 +644,7 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
 # then the fifth fold is scaled with those four folds' averages and scored
 ```
 
-> **What goes wrong.** Scaling, filling gaps or computing a rate on all the rows first, then cross-validating. The validation fold has already shaped the features: a quiet leak. Session 2 makes it loud.
+> **What goes wrong.** Scaling, filling gaps or computing a rate on all the rows first, then cross-validating. The validation fold has already shaped the features. Session 2 shows what that costs.
 
 #### [day2#check-gap-spread] Is model B better?
 
@@ -656,7 +682,9 @@ Compare three models over five folds and report the spread beside the baseline.
 - Explain how each kind of leak inflates a score, from a demonstration on the repair tickets
 - Decide whether a column exists at the moment the model must decide
 
-#### [day2#too-good] A score of 0.98 on a problem you know is not good news
+Course map: Day 2 of 3, session 2 of 4
+
+#### [day2#too-good] Is a score of 0.98 on a problem you know good news?
 
 *A contractor's result*
 
@@ -664,14 +692,14 @@ Compare three models over five folds and report the spread beside the baseline.
 - **0.789** the best honest model of Session 1
 
 - Same tickets, same kind of model
-- **Leakage**: in training, the model reads information it will not have in use
 - The score is real. It is the score of a different, easier problem
+- Leakage: in training, the model reads information it will not have in use
 
-#### [day2#three-leaks] The answer reaches the model by the target, by duplicates or by time
+#### [day2#three-leaks] The answer can reach the model in three ways
 
 *Three side doors*
 
-- **Target leak.** A feature that exists only because the outcome already happened. "A part was ordered on leaving."
+- **Target leak.** A feature that exists only because the outcome, the target, already happened. "A part was ordered on leaving."
 - **Duplicate leak.** The same ticket on both sides of the split. The model has seen the test question with its answer.
 - **Temporal leak.** Information from after the moment of prediction, in a feature or in the way the data were split.
 
@@ -679,7 +707,7 @@ Compare three models over five folds and report the spread beside the baseline.
 
 #### [day2#target-leak] A column recorded after the visit is almost the label itself
 
-*Fix A · a target leak*
+*Target leak*
 
 | `parts_ordered_after_visit` | Share with a second visit |
 | --- | --- |
@@ -692,7 +720,7 @@ Compare three models over five folds and report the spread beside the baseline.
 
 #### [day2#duplicate-leak] A ticket exported twice sits on both sides of the split
 
-*Fix B · a duplicate leak*
+*Duplicate leak*
 
 - The export ran twice: **1,489** tickets appear two times in 6,489 rows
 - A forest memorises its training rows, so it "predicts" the twin from memory
@@ -702,7 +730,7 @@ Compare three models over five folds and report the spread beside the baseline.
 
 #### [day2#temporal-leak] A feature and a split that both use the future
 
-*Fix C · a temporal leak*
+*Temporal leak*
 
 - **In a feature.** `tech_repeat_rate`: the technician's second-visit rate in the 45 days **before and after** the ticket. Fix: earlier tickets only.
 - **In the split.** A random split trains on June 2026 and tests on 2025. Fix: train before 1 March 2026, score the tickets after it.
@@ -711,7 +739,7 @@ Compare three models over five folds and report the spread beside the baseline.
 
 #### [day2#score-ladder] Each fix takes away score the model never earned
 
-*The leakage note*
+*Score ladder*
 
 | Item | Value |
 | --- | --- |
@@ -728,10 +756,10 @@ Compare three models over five folds and report the spread beside the baseline.
 
 | Proposed column | Exists at dispatch? |
 | --- | --- |
-| Technician's rate on tickets closed before this one | Yes |
+| Technician's rate on tickets closed before this one | Yes: past tickets only |
 | Technician's rate in the 45 days before and after | No: it reads the future |
 | Customer's rating of the visit, sent the next day | No: written after the outcome |
-| Warranty end date | Yes |
+| Warranty end date | Yes: set at sale |
 
 Two columns can mean almost the same and differ only in time. Mark them before any model is fitted.
 
@@ -769,6 +797,8 @@ With AI off, name the kind of leak each of three written fixes removes and watch
 - Compute miss and false-alarm rates for each subgroup with its count
 - Propose a cause for a subgroup gap and check it in the data
 - State who a wrong prediction affects
+
+Course map: Day 2 of 3, session 3 of 4
 
 #### [day2#average-hides] The overall error rates look acceptable
 
@@ -816,7 +846,7 @@ Lab 2.3: false-alarm rate by region at threshold 0.20, tickets opened from 1 Mar
 
 - **Few examples.** The model saw too few tickets of that kind. Dishwashers: 267 of 5,000.
 - **A feature means something else there.** Recorded differently, or not at all. Region R1: `parts_in_stock` is 1 on every ticket.
-- **A change over time.** The group behaves differently now than in the training period: **distribution shift**.
+- **A change over time.** The group behaves differently now than in the training period: distribution shift.
 
 > **A cause is a claim.** Write it with the check that supports it: the stock flag is 1.000 in Region R1.
 
@@ -876,11 +906,13 @@ Compare error rates by appliance type and region and note one possible cause.
 - Read the most likely next tokens and their probabilities from a logged run
 - Tell a generative task from a predictive one, and describe pretraining and post-training as fitting to a loss
 
-#### [day2#same-recipe] A language model is fitted like every model so far, on one task
+Course map: Day 2 of 3, session 4 of 4
+
+#### [day2#same-recipe] A language model is fitted like every model so far, to predict the next piece of text
 
 *The second half of the course*
 
-1. **Examples** text, cut into tokens
+1. **Examples** text, cut into short pieces called tokens
 2. **Label** the token that came next
 3. **Loss** how little probability the model gave that token
 4. **Adjust** a very large neural network, step by step
@@ -904,15 +936,15 @@ Compare error rates by appliance type and region and note one possible cause.
 
 *What the model reads*
 
-Clause 2.2 of the warranty policy, as the hosted model's tokeniser cuts it:
+Clause 2.2 of the warranty policy, cut into tokens for the lab's model:
 
 `The` ` compress` `or` ` of` ` a` ` fridge` ` or` ` an` ` air` ` condition` `er` ` is` ` covered` ` for` ` ` `10` ` years` ` from` ` the` ` delivery` ` date` `.`
 
-- A **tokeniser** cuts text into pieces from a fixed vocabulary
+- A tokeniser cuts text into pieces from a fixed vocabulary
 - Rarer words become several tokens: `compress` + `or`
-- Context length, speed and price are all counted in tokens
+- Length limits, speed and price are all counted in tokens
 
-#### [day2#arabic-tokens] The same policy is shorter in Arabic words and longer in tokens
+#### [day2#arabic-tokens] Does the same policy take more tokens in Arabic or in English?
 
 *Arabic script*
 
@@ -950,13 +982,13 @@ Clause 2.2 of the warranty policy, as the hosted model's tokeniser cuts it:
 
 Runs next/en-1 and next/en-4 of the supplied log, written in this edition by a scripted stand-in, not by a model.
 
-> **Two shapes.** One continuation nearly certain, one wide open. Which token you get from the open one is decided by sampling: tomorrow's first session.
+> **Two shapes.** One continuation nearly certain, one wide open. Which token you get from the open one is a random draw: tomorrow's first session.
 
-#### [day2#pretraining-posttraining] Pretraining teaches the language; post-training shapes the assistant
+#### [day2#pretraining-posttraining] Fitting happens in two stages: first the language, then the assistant
 
 *Two stages of fitting*
 
-- **Pretraining.** Next-token prediction on a very large amount of text, up to a date: the **knowledge cut-off**. The result continues any text plausibly.
+- **Pretraining.** Next-token prediction on a very large amount of text, written up to some date. The result continues any text plausibly.
 - **Post-training.** More fitting, on examples of the wanted behaviour: follow instructions, answer in a chat, decline some requests. Habits such as agreeing with the user come from here too.
 
 > **What neither stage gives.** The retailer's warranty policy, unless it is in the training data or in front of the model.
@@ -975,9 +1007,10 @@ run["top"]        # five likely next tokens
 run["logged_at"]  # when it ran
 ```
 
-- A **small open-weight model**; supplied logged runs, plus a few live ones of your own
-- A run records the prompt, the settings, the seed and the output
-- Only **synthetic** text goes to the endpoint; FN-106 decides what real data may
+- A small open-weight model, whose fitted numbers are public
+- Supplied logged runs, plus a few live ones
+- A run records the text sent, the settings and the output
+- Only **synthetic** text is sent to the model
 
 #### [day2#check-tokens] Why does the Arabic letter not fit?
 
@@ -1061,7 +1094,9 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 - Measure agreement across repeated runs of one prompt
 - Report a model behaviour from several logged runs, never from one
 
-#### [day3#generation-loop] An answer is one token after another, each chosen from a distribution
+Course map: Day 3 of 3, session 1 of 4
+
+#### [day3#generation-loop] An answer is one token after another, each drawn from predicted probabilities
 
 *How an answer is made*
 
@@ -1070,12 +1105,14 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 3. **3 · Choose** one token
 4. **4 · Append** it and go back to step 1
 
-- Yesterday you read step 2. Today is about step 3
+- Choosing the token by a weighted random draw is sampling: today's subject
 - Every token is a new choice; one different choice early changes all that follows
 
-#### [day3#temperature] Temperature reshapes the probabilities before the draw
+#### [day3#temperature] One dial changes how often unlikely tokens are drawn
 
-*Recall from FN-103: step 3 has a dial*
+*A dial on the draw*
+
+> **Recap.** A temperature reshapes probabilities before a draw: below 1 sharpens them, above 1 flattens them.
 
 | Next token | Temperature 0 | 0.5 | 1 (as predicted) | 2 |
 | --- | --- | --- | --- | --- |
@@ -1087,12 +1124,12 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 
 > **High.** Unlikely tokens are drawn more often: more variety, more answers off the point.
 
-#### [day3#seed] A seed fixes the dice, where the model supports it
+#### [day3#seed] Can the same random draw be made twice?
 
 *The draw itself*
 
-- Above temperature 0, step 3 is a random draw; a **seed** makes it repeatable
-- The endpoint does **not guarantee** repeatability for every model
+- Above temperature 0, step 3 is a random draw; a seed makes it repeatable
+- The provider does **not guarantee** it for every model
 - So a logged run records the seed, and a claim rests on many seeds
 
 ```python
@@ -1102,9 +1139,9 @@ run["answer"]
 run["seed"], run["temperature"]
 ```
 
-#### [day3#sixty-runs] The wording changes long before the verdict does
+#### [day3#sixty-runs] As temperature rises, what changes first: the wording or the verdict?
 
-*The result of Lab 3.1*
+*Agreement over twenty runs*
 
 | Temperature | Runs | Distinct answers | Most common answer | Verdict "free" |
 | --- | --- | --- | --- | --- |
@@ -1164,7 +1201,9 @@ Sample one prompt twenty times at three temperatures and measure how often the a
 - Test recall of one fact at several positions of a long document
 - Say when a tool or a search step is the better way to bring a fact in
 
-#### [day3#context-window] The context window is everything the model reads in one request
+Course map: Day 3 of 3, session 2 of 4
+
+#### [day3#context-window] What does the model read when it answers one request?
 
 *What the model can see*
 
@@ -1173,11 +1212,11 @@ Sample one prompt twenty times at three temperatures and measure how often the a
 - question: What is the callback window for the FR-900?
 - answer so far: the tokens it has already written
 
-- Counted in **tokens**, with a fixed maximum for each model
+- All of it is the context window: counted in **tokens**, with a fixed maximum per model
 - What is not in the window does not exist for the model in that request
 - No memory of your last conversation unless that text is put back in
 
-#### [day3#what-fits] The whole policy with its appendix takes 6% of the window
+#### [day3#what-fits] How much of the window does the whole policy take?
 
 *Measure before you paste*
 
@@ -1185,7 +1224,7 @@ Sample one prompt twenty times at three temperatures and measure how often the a
 - **14,779** tokens: the policy and all 420 appendix lines
 - **262,144** tokens: the window listed for the lab's default model
 
-> **Fitting is necessary, not enough.** Whether a fact inside a long window **is** used is a separate question, and it can be measured.
+> **About 6%. Fitting is necessary, not enough.** Whether a fact inside a long window **is** used is a separate question, and it can be measured.
 
 #### [day3#needle-test] Hide one fact at five positions and ask for it
 
@@ -1199,9 +1238,9 @@ Sample one prompt twenty times at three temperatures and measure how often the a
 - Four facts, two repetitions: **8 runs** for each position and document length
 - The fact is in no policy clause, so a right answer was read, not remembered
 
-#### [day3#recall-by-position] In the long document, recall depends on where the fact sits
+#### [day3#recall-by-position] Does it matter where the fact sits?
 
-*The result of Lab 3.2*
+*Position in a long document*
 
 | Hits out of 8 runs | Start | 25% | 50% | 75% | End |
 | --- | --- | --- | --- | --- | --- |
@@ -1210,7 +1249,7 @@ Sample one prompt twenty times at three temperatures and measure how often the a
 
 Supplied log: a scripted stand-in in this edition, shaped after the literature.
 
-> **In the literature.** Liu and others (2023) found that models used information best at the beginning or the end of a long input, and worse in the middle.
+> **In the literature.** Liu and others (2023): models used information best at the start or end of a long input, worse in the middle.
 
 #### [day3#retrieval-and-tools] Two ways to bring the right text into a short window
 
@@ -1267,7 +1306,9 @@ Place one warranty fact at five positions in a long document and test recall.
 - Count unsupported answers with and without the source in the context
 - Recognise sycophancy and a knowledge cut-off in a model's answers
 
-#### [day3#fabrication] A language model continues text plausibly, whether or not it has the fact
+Course map: Day 3 of 3, session 3 of 4
+
+#### [day3#fabrication] The same question, asked without the policy
 
 *The central limit*
 
@@ -1279,7 +1320,7 @@ Place one warranty fact at five positions in a long document and test recall.
 
 - Fluent, specific, in the right units, and nothing says it was made up
 - The model gives probable next tokens, and "5 years" is a probable continuation
-- This is **fabrication**, often called hallucination
+- This is fabrication, often called hallucination
 
 #### [day3#three-grades] Grade every answer against the source, in three grades
 
@@ -1291,9 +1332,9 @@ Place one warranty fact at five positions in a long document and test recall.
 
 > **Count the unsupported answers:** a customer would act on them. Grade against the policy, never against what sounds right.
 
-#### [day3#with-and-without] The policy in the context cuts unsupported answers, and leaves some
+#### [day3#with-and-without] Does the policy in the window stop unsupported answers?
 
-*The result of Lab 3.3*
+*Source in the window*
 
 | Twenty questions | Without the policy | With the policy |
 | --- | --- | --- |
@@ -1303,7 +1344,7 @@ Place one warranty fact at five positions in a long document and test recall.
 
 Supplied log, Q01 to Q20: a scripted stand-in in this edition, not a model.
 
-> **Grounding is not a guarantee.** The source in the window is the strongest single remedy, and 3 answers in 20 still went beyond it.
+> **Putting the source in the window is grounding.** It is the strongest single remedy, and 3 answers in 20 still went beyond it.
 
 #### [day3#silent-source] The hardest question is the one the source does not answer
 
@@ -1318,7 +1359,7 @@ Supplied log, Q01 to Q20: a scripted stand-in in this edition, not a model.
 - Five of the twenty questions have no answer in the policy; the model said "not stated" for 3
 - A test without unanswerable questions misses this failure
 
-#### [day3#sycophancy] A leading question can pull the answer away from the source
+#### [day3#sycophancy] The same fact, asked two ways
 
 *A habit from post-training*
 
@@ -1331,18 +1372,18 @@ Supplied log, Q01 to Q20: a scripted stand-in in this edition, not a model.
 **Warranty assistant (weak example):** Yes, that's right: the compressor is covered for 15 years.
 
 - The policy was in the window both times
-- **Sycophancy**: agreeing with what the user appears to believe (Sharma and others, 2023)
+- Sycophancy: agreeing with what the user appears to believe (Sharma and others, 2023)
 - Test by asking neutrally, then with a wrong belief, and compare
 
 #### [day3#knowledge-cutoff] The training text ends on a date; the world does not
 
 *One more limit*
 
-- The **knowledge cut-off** is the date the pretraining text ends
+- The knowledge cut-off is the date the pretraining text ends
 - Asked about later products or prices, the model continues plausibly from older text
-- The model card should state the date. If it does not, that is a finding
+- The model's documentation should state the date; if it does not, that is a finding
 
-- **At the after-sales service.** If the warranty were revised next month, a model trained on the old text would keep answering with the old terms. The current policy in the window fixes that.
+- **At the after-sales service.** If the warranty changed next month, a model trained on the old text would keep the old terms; the current policy in the window fixes that.
 
 #### [day3#check-grounding] Which answer is unsupported?
 
@@ -1380,15 +1421,18 @@ Ask twenty warranty questions with and without the policy in context and count u
 - Recompute a headline result as partial credit and as completed tasks
 - Write what a number supports and what it does not
 
+Course map: Day 3 of 3, session 4 of 4
+
 #### [day3#launch-claim] "Rivals the top AI models … in tool use"
 
 *A proposal reaches the after-sales service*
 
-- **From the launch announcement of Llama 3.1 405B.** The first openly available model that "rivals the top AI models" in general knowledge, steerability, math, tool use and multilingual translation. Meta, 23 July 2024. An integrator quotes it to propose an agent for the after-sales service's desk.
+- **From the launch announcement of Llama 3.1 405B.** The first openly available model that "rivals the top AI models" in general knowledge, steerability, math, tool use and multilingual translation. Meta, 23 July 2024.
 
+- An integrator quotes it to propose an agent for the service desk: the model working through tasks with tools
 - One sentence, written by the model's maker
 - Ask **what was measured, how, on what**, and does the sentence follow?
-- Three documents answer it: the announcement, the model card, an independent agent result with logs
+- Three documents answer it: the announcement, the maker's test report, an independent result with logs
 
 #### [day3#model-card] A model card says what was measured, how and on what
 
@@ -1399,14 +1443,14 @@ Ask twenty warranty questions with and without the policy in context and count u
 | Training data and cut-off | Publicly available online data; the pretraining data end in December 2023 |
 | Supported languages | Eight: English, German, French, Italian, Portuguese, Hindi, Spanish, Thai. Arabic is not one of them |
 | Tool use, 405B | API-Bank 92.0, BFCL 88.5, Gorilla API Bench 35.3, Nexus 58.7 |
-| How | Benchmark, number of examples shown, metric: stated for each row |
+| How | The benchmark (a published test), examples shown, metric: stated for each row |
 | Not said | Whether the test items could have been in the training text |
 
-#### [day3#three-ways] The same logs give 7.4%, 14.1% or 20.8%, depending on how a half-done task counts
+#### [day3#three-ways] How should a half-done task count?
 
-*The result of Lab 3.4*
+*Same logs, three counts*
 
-| Llama 3.1 405B on TheAgentCompany, 175 tasks | Percent |
+| Llama 3.1 405B on TheAgentCompany, 175 tasks, each graded at several checkpoints | Percent |
 | --- | --- |
 | Completed tasks: every checkpoint passed (13 of 175) | **7.4** |
 | Partial completion score: the paper's headline score | 14.1 |
@@ -1414,11 +1458,11 @@ Ask twenty warranty questions with and without the policy in context and count u
 
 > **Partial credit.** A task with half its checkpoints passed scores 0.25 in the paper's formula. For the desk, the task is not done.
 
-> **Against the top model.** On the same harness Claude 3.5 Sonnet completed 24.0% of the tasks.
+> **Against the top model.** On the same tasks and setup, Claude 3.5 Sonnet completed 24.0%.
 
-#### [day3#contamination] The card's benchmarks predate the cut-off; the agent benchmark does not
+#### [day3#contamination] Which of these tests could the model have seen in training?
 
-*Has the model seen the test?*
+*Dates against the cut-off*
 
 | Benchmark | Reported in | First public | Before the December 2023 cut-off? |
 | --- | --- | --- | --- |
@@ -1427,16 +1471,18 @@ Ask twenty warranty questions with and without the policy in context and count u
 | Gorilla API Bench | model card | 2023-05 | yes |
 | TheAgentCompany | agent result | 2024-12 | no: after the model's release |
 
-- **Benchmark contamination**: test items in the training data, Day 2's leakage at internet scale
+- Benchmark contamination: test items in the training data, Day 2's leakage at internet scale
 - A date says the test **could** have been seen, not that it was
 
-#### [day3#harness-effects] A benchmark score belongs to a model and its harness together
+#### [day3#harness-effects] A benchmark score belongs to a model and the machinery around it
 
-*The machinery around the model*
+*Same model, different scores*
 
 - **Attempts.** One run or the best of several. Retries after a failure.
 - **Help.** The tools provided, the browser, how the task is worded.
 - **Scoring.** Who grades, by what rule, with partial credit or not.
+
+Together: the harness, the program that runs and scores the tasks.
 
 > **The same model, two harnesses.** On the same 175 tasks, Claude 3.7 Sonnet completed 46 with OpenHands 0.28.1 and 54 with OpenHands-Versa (26.3% and 30.9%).
 
@@ -1447,7 +1493,7 @@ Ask twenty warranty questions with and without the policy in context and count u
 - **Supports.** High scores on tool-call benchmarks (BFCL 88.5). On 175 work tasks, a partial completion score of 14.1%, which the logs reproduce.
 - **Does not support.** "Rivals the top models" as an agent: 7.4% of tasks completed, against 24.0%. The after-sales service's desk: Arabic not supported, card benchmarks older than the cut-off, one harness.
 
-> **End with a request.** A run on the after-sales service's own desk tasks, in Arabic and English, scored as completed tasks, with the logs.
+> **End with a request.** A run on the service's own desk tasks, in Arabic and English, scored as completed tasks, with logs.
 
 #### [day3#check-evidence] What does the number support?
 
@@ -1479,7 +1525,7 @@ Recompute a published agent result from its per-task logs as partial credit and 
 
 *Day 3 · wrap-up*
 
-- **One run is one draw.** A model's behaviour is a count over many logged runs, with the settings and the seeds beside it.
+- **One run is one draw.** A behaviour is a count over many logged runs, with settings and seeds beside it.
 - **Fluent is not supported.** Grade answers against the source and count the unsupported ones before anyone relies on the model.
 - **A number supports what was measured.** Ask how it was counted, on what, with how many tries, and whether the model had seen the test.
 
@@ -1487,7 +1533,7 @@ Recompute a published agent result from its per-task logs as partial credit and 
 
 *Next*
 
-A new dataset from the retailer's installation service, one language model, a public repository whose README reports measured results, and ten minutes in which you rerun one experiment. The brief is in labs/capstone.
+A new dataset from the retailer's installation service, one language model, a public repository with measured results, and a ten-minute defence. The brief is in labs/capstone.
 
 ## Capstone: Capstone: the modelling report and its defence
 

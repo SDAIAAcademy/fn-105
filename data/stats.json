@@ -1,19 +1,19 @@
 {
   "v": 1,
-  "engine": "1.0.5",
+  "engine": "1.1.0",
   "build": {
-    "at": "2026-12-15T07:30:07Z",
-    "version": "2027.2.0",
-    "commit": "2ccee8b"
+    "at": "2026-12-15T21:38:42Z",
+    "version": "2027.3.0",
+    "commit": "c842cd7"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 4,
-    "slides": 135,
-    "words": 10082,
-    "notes": 122,
-    "notes_ratio": 0.9,
+    "slides": 137,
+    "words": 10091,
+    "notes": 124,
+    "notes_ratio": 0.91,
     "activities": 14,
     "styles": 24,
     "slide_minutes": null,
@@ -22,7 +22,7 @@
       "pills": 0,
       "callouts": 54,
       "tables": 22,
-      "code": 6,
+      "code": 7,
       "tokens": 1,
       "flows": 6,
       "stats": 13,
@@ -42,7 +42,7 @@
       "columns": 71,
       "images": 0,
       "drawings": 15,
-      "fragments": 7
+      "fragments": 272
     },
     "minutes": 600
   },
@@ -52,9 +52,9 @@
       "kind": "day",
       "label": "Day 1",
       "title": "Models from examples",
-      "slides": 40,
-      "words": 3063,
-      "notes": 36,
+      "slides": 42,
+      "words": 3107,
+      "notes": 38,
       "notes_ratio": 0.9,
       "activities": 4,
       "styles": 0,
@@ -62,9 +62,9 @@
       "components": {
         "cards": 21,
         "pills": 0,
-        "callouts": 15,
+        "callouts": 14,
         "tables": 7,
-        "code": 3,
+        "code": 4,
         "tokens": 0,
         "flows": 3,
         "stats": 3,
@@ -84,7 +84,7 @@
         "columns": 23,
         "images": 0,
         "drawings": 6,
-        "fragments": 7
+        "fragments": 100
       },
       "minutes": 200,
       "sessions": [
@@ -92,19 +92,19 @@
           "n": 1,
           "label": "Session 1",
           "title": "Learning by hand",
-          "slides": 9,
-          "words": 732,
-          "notes": 8,
-          "notes_ratio": 0.89,
+          "slides": 10,
+          "words": 807,
+          "notes": 9,
+          "notes_ratio": 0.9,
           "activities": 1,
           "styles": 0,
           "slide_minutes": null,
           "components": {
             "cards": 3,
             "pills": 0,
-            "callouts": 4,
+            "callouts": 3,
             "tables": 2,
-            "code": 1,
+            "code": 2,
             "tokens": 0,
             "flows": 1,
             "stats": 2,
@@ -124,7 +124,7 @@
             "columns": 7,
             "images": 0,
             "drawings": 2,
-            "fragments": 7
+            "fragments": 30
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -134,7 +134,7 @@
           "label": "Session 2",
           "title": "Training and testing",
           "slides": 9,
-          "words": 687,
+          "words": 671,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -165,7 +165,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 24
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -175,7 +175,7 @@
           "label": "Session 3",
           "title": "Overfitting on purpose",
           "slides": 8,
-          "words": 581,
+          "words": 585,
           "notes": 7,
           "notes_ratio": 0.88,
           "activities": 1,
@@ -206,7 +206,7 @@
             "columns": 3,
             "images": 0,
             "drawings": 2,
-            "fragments": 0
+            "fragments": 20
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -216,7 +216,7 @@
           "label": "Session 4",
           "title": "Thresholds and the cost of errors",
           "slides": 11,
-          "words": 824,
+          "words": 798,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 1,
@@ -247,7 +247,7 @@
             "columns": 8,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 21
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -260,7 +260,7 @@
       "label": "Day 2",
       "title": "Evaluation and leakage",
       "slides": 43,
-      "words": 3264,
+      "words": 3247,
       "notes": 39,
       "notes_ratio": 0.91,
       "activities": 5,
@@ -291,7 +291,7 @@
         "columns": 24,
         "images": 0,
         "drawings": 5,
-        "fragments": 0
+        "fragments": 80
       },
       "minutes": 200,
       "sessions": [
@@ -300,7 +300,7 @@
           "label": "Session 1",
           "title": "Cross-validation",
           "slides": 9,
-          "words": 685,
+          "words": 684,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -331,7 +331,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 2,
-            "fragments": 0
+            "fragments": 14
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -341,7 +341,7 @@
           "label": "Session 2",
           "title": "How leakage inflates a score",
           "slides": 10,
-          "words": 718,
+          "words": 704,
           "notes": 9,
           "notes_ratio": 0.9,
           "activities": 1,
@@ -372,7 +372,7 @@
             "columns": 7,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 24
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -382,7 +382,7 @@
           "label": "Session 3",
           "title": "Error by subgroup",
           "slides": 9,
-          "words": 700,
+          "words": 697,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -413,7 +413,7 @@
             "columns": 6,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 13
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -423,7 +423,7 @@
           "label": "Session 4",
           "title": "Tokens and next-token prediction",
           "slides": 12,
-          "words": 896,
+          "words": 897,
           "notes": 11,
           "notes_ratio": 0.92,
           "activities": 1,
@@ -454,7 +454,7 @@
             "columns": 6,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 29
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -467,7 +467,7 @@
       "label": "Day 3",
       "title": "Language models and their limits",
       "slides": 40,
-      "words": 3192,
+      "words": 3174,
       "notes": 36,
       "notes_ratio": 0.9,
       "activities": 5,
@@ -476,7 +476,7 @@
       "components": {
         "cards": 17,
         "pills": 0,
-        "callouts": 17,
+        "callouts": 18,
         "tables": 8,
         "code": 1,
         "tokens": 0,
@@ -498,7 +498,7 @@
         "columns": 20,
         "images": 0,
         "drawings": 4,
-        "fragments": 0
+        "fragments": 85
       },
       "minutes": 200,
       "sessions": [
@@ -507,7 +507,7 @@
           "label": "Session 1",
           "title": "Sampling and variability",
           "slides": 8,
-          "words": 617,
+          "words": 631,
           "notes": 7,
           "notes_ratio": 0.88,
           "activities": 1,
@@ -516,7 +516,7 @@
           "components": {
             "cards": 0,
             "pills": 0,
-            "callouts": 4,
+            "callouts": 5,
             "tables": 2,
             "code": 1,
             "tokens": 0,
@@ -538,7 +538,7 @@
             "columns": 4,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 20
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -548,7 +548,7 @@
           "label": "Session 2",
           "title": "Context and recall",
           "slides": 9,
-          "words": 728,
+          "words": 723,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -579,7 +579,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 22
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -589,7 +589,7 @@
           "label": "Session 3",
           "title": "Fabrication and grounding",
           "slides": 9,
-          "words": 721,
+          "words": 699,
           "notes": 8,
           "notes_ratio": 0.89,
           "activities": 1,
@@ -620,7 +620,7 @@
             "columns": 5,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 21
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -630,7 +630,7 @@
           "label": "Session 4",
           "title": "Reading AI evidence",
           "slides": 11,
-          "words": 885,
+          "words": 880,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 1,
@@ -661,7 +661,7 @@
             "columns": 6,
             "images": 0,
             "drawings": 1,
-            "fragments": 0
+            "fragments": 22
           },
           "minutes": 50,
           "lab_minutes": 25
@@ -705,7 +705,7 @@
         "columns": 4,
         "images": 0,
         "drawings": 0,
-        "fragments": 0
+        "fragments": 7
       },
       "minutes": null,
       "sessions": []
@@ -775,8 +775,8 @@
         "day2#one-split-one-draw",
         "day2#auc-in-one-line",
         "day2#five-folds",
-        "day2#cv-results",
         "day2#forest-and-network",
+        "day2#cv-results",
         "day2#pipeline-in-folds",
         "day2#check-gap-spread",
         "capstone#the-brief"

@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.0.5",
+  "engine": "1.1.0",
   "build": {
-    "at": "2026-12-15T07:30:07Z",
-    "version": "2027.2.0",
-    "commit": "2ccee8b"
+    "at": "2026-12-15T21:38:42Z",
+    "version": "2027.3.0",
+    "commit": "c842cd7"
   },
   "lang": "en",
   "dir": "ltr",
@@ -29,80 +29,98 @@
     },
     {
       "deck": "day1",
-      "id": "case-after-sales",
+      "id": "course-map",
       "n": 3,
       "session": 0,
+      "title": "The course at a glance",
+      "text": "How Machine Learning and Language Models Work The course at a glance Day 1 You are here Models from examples Learning by hand Lab 1.1 Training and testing Lab 1.2 Overfitting on purpose Lab 1.3 Thresholds and the cost of errors Lab 1.4 Day 2 Evaluation and leakage Cross-validation Lab 2.1 How leakage inflates a score Lab 2.2 Error by subgroup Lab 2.3 Tokens and next-token prediction Lab 2.4 Day 3 Language models and their limits Sampling and variability Lab 3.1 Context and recall Lab 3.2 Fabrication and grounding Lab 3.3 Reading AI evidence Lab 3.4 Capstone The modelling report and its defence",
+      "href": "../slides/day1.html#course-map"
+    },
+    {
+      "deck": "day1",
+      "id": "case-after-sales",
+      "n": 4,
+      "session": 0,
       "title": "One question from the after-sales service of a home-appliance retailer",
-      "text": "The case One question from the after-sales service of a home-appliance retailer The after-sales service repairs washers, fridges, air conditioners, ovens and dishwashers at home, in five regions About one repair in four needs a second visit: the part was missing, or the fault came back A second visit costs the service a trip and costs the customer a day The question: at dispatch, which tickets will need a second visit? Who asks The head of after-sales decides. The dispatch lead owns the costs. You are the junior analyst. The data 5,000 closed tickets over 18 months. The retailer (the case organisation) is fictional and every ticket is synthetic.",
+      "text": "The case One question from the after-sales service of a home-appliance retailer The after-sales service repairs washers, fridges, air conditioners, ovens and dishwashers at home, in five regions About one repair in four needs a second visit: the part was missing, or the fault came back A second visit costs the service a trip and the customer a day The question: at dispatch, which tickets will need a second visit? Who asks The head of after-sales decides. The dispatch lead owns the costs. You are the junior analyst. The data 5,000 closed tickets over 18 months. The retailer is fictional; every ticket is synthetic.",
       "href": "../slides/day1.html#case-after-sales"
     },
     {
       "deck": "day1",
       "id": "s1",
-      "n": 4,
+      "n": 5,
       "session": 1,
       "title": "Learning by hand",
-      "text": "Session 1 Learning by hand Name the features, the label and the loss of a small prediction task Classify a new ticket with a nearest-neighbour rule and compare two lines by their loss Explain why a score on the training tickets overstates the score on new tickets 01",
+      "text": "Session 1 Learning by hand Name the features, the label and the loss of a small prediction task Classify a new ticket with a nearest-neighbour rule and compare two lines by their loss Explain why a score on the training tickets overstates the score on new tickets 01 Day 1 Models from examples You are here Day 2 Evaluation and leakage Day 3 Language models and their limits Capstone",
       "href": "../slides/day1.html#s1"
     },
     {
       "deck": "day1",
-      "id": "features-labels",
-      "n": 5,
+      "id": "course-assumes",
+      "n": 6,
       "session": 1,
-      "title": "A supervised model learns from examples that carry the answer",
-      "text": "Vocabulary A supervised model learns from examples that carry the answer ticket age_years prior_visits second_visit T05 4 0 0 T06 5 2 1 T11 10 0 0 new 4 2 ? Features What is known before the outcome: age, earlier visits. Label The outcome a person recorded afterwards: a second visit, yes or no. Model A rule that turns features into a predicted label.",
+      "title": "Four ideas this course builds on",
+      "text": "Refresher Four ideas this course builds on A probability is a number from 0 to 1 for how likely an outcome is; the probabilities of all possible outcomes add up to 1 Least squares finds the line whose squared errors, added up, are smallest Gradient descent improves a model's numbers in small steps, each one making its error smaller A dataframe is a table in code: one row per record, one named column per field. The labs use pandas More on the first three in FN-103; on dataframes, in the pre-work notebook.",
+      "href": "../slides/day1.html#course-assumes"
+    },
+    {
+      "deck": "day1",
+      "id": "features-labels",
+      "n": 7,
+      "session": 1,
+      "title": "Old tickets carry the answer; the new one does not",
+      "text": "Learning from examples Old tickets carry the answer; the new one does not ticket age_years prior_visits second_visit T05 4 0 0 T06 5 2 1 T11 10 0 0 new 4 2 ? Features What is known before the outcome: age, earlier visits. Label The outcome a person recorded afterwards: a second visit, yes or no. Model A rule that turns features into a predicted label. Learning a model from examples that carry the label is supervised learning.",
       "href": "../slides/day1.html#features-labels"
     },
     {
       "deck": "day1",
       "id": "nearest-neighbour",
-      "n": 6,
+      "n": 8,
       "session": 1,
-      "title": "Nearest neighbour: a new ticket gets the label of the closest old one",
-      "text": "The simplest model Nearest neighbour: a new ticket gets the label of the closest old one new appliance age (years) earlier visits The twelve tickets of Lab 1.1. Squares needed a second visit; circles did not. Distance: (age difference)² + (visits difference)² The new ticket (4, 2) is 1 away from T06 (5, 2) T06 needed a second visit, so the rule says yes Nothing is computed in advance: the model is the twelve tickets",
+      "title": "A new ticket gets the label of the closest old one",
+      "text": "The simplest model A new ticket gets the label of the closest old one new appliance age (years) earlier visits The twelve tickets of Lab 1.1. Squares needed a second visit; circles did not. Distance: (age difference)² + (visits difference)² The new ticket (4, 2) is 1 away from T06 (5, 2) T06 needed a second visit, so the rule says yes This is the nearest-neighbour rule: the model is the twelve tickets, nothing more",
       "href": "../slides/day1.html#nearest-neighbour"
     },
     {
       "deck": "day1",
       "id": "line-and-loss",
-      "n": 7,
+      "n": 9,
       "session": 1,
-      "title": "A line has two numbers, and a loss says how wrong they are",
-      "text": "A second kind of model A line has two numbers, and a loss says how wrong they are minutes = a + b * age_years # the loss: mean squared error loss = mean((prediction - minutes) ** 2) Each choice of a and b is a different line The loss turns \"how wrong\" into one number Line Loss on six tickets Loss on twelve A: 30 + 5 × age 20.8 37.5 B: 25 + 6 × age 17.3 24.2 Least squares: 25.7 + 6.06 × age 23.1 Fitting is comparing. Change the numbers, keep the change when the loss falls, stop when it no longer falls.",
+      "title": "A line has two numbers: how wrong is each choice?",
+      "text": "A second kind of model A line has two numbers: how wrong is each choice? minutes = a + b * age_years # how wrong: the mean of the squared errors loss = mean((prediction - minutes) ** 2) Each choice of a and b is a different line A loss turns \"how wrong\" into one number; this one is the mean squared error Line How wrong, six tickets Twelve tickets A: 30 + 5 × age 20.8 37.5 B: 25 + 6 × age 17.3 24.2 Least squares: 25.7 + 6.06 × age 23.1",
       "href": "../slides/day1.html#line-and-loss"
     },
     {
       "deck": "day1",
       "id": "reduce-the-loss",
-      "n": 8,
+      "n": 10,
       "session": 1,
       "title": "Training means reducing a loss on labelled examples, step by step",
-      "text": "How every model in this course is made Training means reducing a loss on labelled examples, step by step 1 · Start any numbers for the model → 2 · Predict on the training examples → 3 · Measure the loss against the labels → 4 · Adjust the numbers so the loss falls, and repeat You have done step 4. Gradient descent in FN-103 is exactly this adjustment. A line has 2 numbers; the language model of Day 3 has more than a billion, fitted the same way.",
+      "text": "How every model in this course is made Training means reducing a loss on labelled examples, step by step 1 · Start any numbers for the model → 2 · Predict on the training examples → 3 · Measure the loss against the labels → 4 · Adjust the numbers so the loss falls, and repeat Step 4 is gradient descent. A line has 2 numbers; the text model of Day 3 has over a billion, fitted the same way.",
       "href": "../slides/day1.html#reduce-the-loss"
     },
     {
       "deck": "day1",
       "id": "training-score-flatters",
-      "n": 9,
+      "n": 11,
       "session": 1,
-      "title": "The score on the training tickets flatters the model",
-      "text": "The first trap The score on the training tickets flatters the model 100% nearest neighbour on the twelve tickets it was made from 67% the same rule on six new tickets Each training ticket is its own nearest neighbour So 100% was certain before anyone looked at the data The service will use the model on new tickets Six tickets are too few to trust 67% either: Session 2 uses a thousand",
+      "title": "How does the rule score on its own tickets, and on new ones?",
+      "text": "The first trap How does the rule score on its own tickets, and on new ones? 100% on the twelve tickets it was made from 67% the same rule on six new tickets Each training ticket is its own nearest neighbour, so 100% was certain in advance The service will use the model on new tickets: the training score flatters it Six tickets are too few to trust 67% either: Session 2 uses a thousand",
       "href": "../slides/day1.html#training-score-flatters"
     },
     {
       "deck": "day1",
       "id": "scale-of-features",
-      "n": 10,
+      "n": 12,
       "session": 1,
-      "title": "A distance listens to the feature with the largest numbers",
-      "text": "What goes wrong A distance listens to the feature with the largest numbers Age in years runs from 1 to 11; in months from 12 to 132 Change the unit and the nearest neighbour changes Rescale features to a common spread before using distances In the lab. With age in months, visits no longer matter: every distance is decided by age. scikit-learn's StandardScaler rescales each feature; it appears in Lab 1.2.",
+      "title": "What happens to a distance when age is written in months?",
+      "text": "What goes wrong What happens to a distance when age is written in months? Age in years runs from 1 to 11; in months from 12 to 132 Change the unit and the nearest neighbour changes With age in months, age decides every distance; visits no longer matter The fix. Scaling puts every feature on a common spread before distances are computed.",
       "href": "../slides/day1.html#scale-of-features"
     },
     {
       "deck": "day1",
       "id": "check-training-score",
-      "n": 11,
+      "n": 13,
       "session": 1,
       "title": "What does the score tell the service?",
       "text": "Checkpoint What does the score tell the service? The junior analyst reports: \"The nearest-neighbour rule is right on 12 of the 12 tickets it was built from.\" What should the dispatch lead conclude about next week's tickets? Nothing yet: each ticket was matched with itself, so the score had to be 12 of 12 The rule will be right on almost every new ticket The score is unreliable only because twelve tickets are few The rule is broken, because no model should score 100%",
@@ -111,7 +129,7 @@
     {
       "deck": "day1",
       "id": "lab-1-1",
-      "n": 12,
+      "n": 14,
       "session": 1,
       "title": "Twelve tickets by hand",
       "text": "Lab 1.1 · 25 min Twelve tickets by hand Classify twelve tickets with a nearest-neighbour rule and fit a line on paper, then reproduce both in code and score them on six new tickets. Open in Colab On paper: the nearest neighbour of three new tickets 6 min On paper: the loss of two lines on six tickets 6 min The nearest-neighbour rule in code 5 min The loss in code, and the line with the lowest loss 4 min Training score against new tickets, in two sentences 4 min ✱ Stretch: Three neighbours in place of one",
@@ -120,16 +138,16 @@
     {
       "deck": "day1",
       "id": "s2",
-      "n": 13,
+      "n": 15,
       "session": 2,
       "title": "Training and testing",
-      "text": "Session 2 Training and testing Split tickets into training, validation and test parts and say what each is for Compute a majority baseline and read every score against it Train a logistic regression and a small tree and compare training and test scores 02",
+      "text": "Session 2 Training and testing Split tickets into training, validation and test parts and say what each is for Compute a majority baseline and read every score against it Train a logistic regression and a small tree and compare training and test scores 02 Day 1 Models from examples You are here Day 2 Evaluation and leakage Day 3 Language models and their limits Capstone",
       "href": "../slides/day1.html#s2"
     },
     {
       "deck": "day1",
       "id": "three-parts",
-      "n": 14,
+      "n": 16,
       "session": 2,
       "title": "Split the tickets into three parts before you look at anything",
       "text": "The discipline Split the tickets into three parts before you look at anything Training · 3,000 The model is fitted on these. Its score here is not evidence. Validation · 1,000 You compare models and settings on these. You may look as often as you like. Test · 1,000 Opened once, at the end, for the number you report. One rule. Any ticket that helped you make a choice can no longer tell you how good the choice is.",
@@ -138,52 +156,52 @@
     {
       "deck": "day1",
       "id": "majority-baseline",
-      "n": 15,
+      "n": 17,
       "session": 2,
-      "title": "A rule that knows nothing already scores 73%",
-      "text": "Before any model A rule that knows nothing already scores 73% 73.4% test accuracy of \"no ticket needs a second visit\" 26.6% of tickets need a second visit, so \"no\" is right for the rest This is the majority baseline Every score is read as a gain over the baseline The baseline finds none of the second visits: accuracy hides that until Session 4",
+      "title": "How often is a rule that knows nothing right?",
+      "text": "Before any model How often is a rule that knows nothing right? 73.4% accuracy, the share of test tickets it gets right 26.6% of tickets need a second visit; the rule says \"no\" to every ticket This rule is the majority baseline Every score is read as a gain over the baseline The baseline finds none of the second visits: accuracy hides that until Session 4",
       "href": "../slides/day1.html#majority-baseline"
     },
     {
       "deck": "day1",
       "id": "logistic-regression",
-      "n": 16,
+      "n": 18,
       "session": 2,
       "title": "A logistic regression is a weighted sum squeezed into a probability",
-      "text": "Model 1 A logistic regression is a weighted sum squeezed into a probability Features age, parts in stock, fault… → Weighted sum one weight per feature → Squeeze into a number between 0 and 1 → Probability of a second visit It is the line of Session 1 with one more step Training adjusts the weights until the loss on the training tickets stops falling Each weight can be read: a positive weight pushes towards \"second visit\"",
+      "text": "Model 1 A logistic regression is a weighted sum squeezed into a probability Features age, parts in stock, fault… → Weighted sum one weight, a fitted number, per feature → Squeeze into a number between 0 and 1 → Probability of a second visit It is the line of Session 1 with one more step Training adjusts the weights until the training loss stops falling Each weight can be read: a positive weight pushes towards \"second visit\"",
       "href": "../slides/day1.html#logistic-regression"
     },
     {
       "deck": "day1",
       "id": "decision-tree",
-      "n": 17,
+      "n": 19,
       "session": 2,
       "title": "A decision tree asks yes or no questions, one feature at a time",
-      "text": "Model 2 A decision tree asks yes or no questions, one feature at a time question 1 Is the part in stock? if no Is the appliance older than 10 years? leaf high share of second visits if yes Is it an air conditioner in summer? leaf low share of second visits Training chooses the questions that separate the labels best Depth is how many questions may follow one another A tree can find \"air conditioner and summer\"; a weighted sum cannot without help A small neural network, in brief: many weighted sums stacked, fitted by the same loss reduction",
+      "text": "Model 2 A decision tree asks yes or no questions, one feature at a time question 1 Is the part in stock? if no Is the appliance older than 10 years? leaf high share of second visits if yes Is it an air conditioner in summer? leaf low share of second visits A leaf is where the questions stop Training chooses the questions that separate the labels best Depth is how many questions may follow one another A tree can find \"air conditioner and summer\"; a weighted sum cannot without help",
       "href": "../slides/day1.html#decision-tree"
     },
     {
       "deck": "day1",
       "id": "two-scores",
-      "n": 18,
+      "n": 20,
       "session": 2,
-      "title": "Both models beat the baseline, by less than the accuracy suggests",
-      "text": "The result of Lab 1.2 Both models beat the baseline, by less than the accuracy suggests Model Training Test Gain over baseline Majority baseline 73.4% 73.4% 0.0 Logistic regression 79.0% 78.4% +5.0 Tree, depth 4 78.8% 75.1% +1.7 What goes wrong. \"78% accurate\" in a report, with no baseline beside it. The reader hears 78 points of skill; the model has 5.",
+      "title": "How much do the two models add to a rule with no model?",
+      "text": "Gain over the baseline How much do the two models add to a rule with no model? Model Training Test Gain over baseline Majority baseline 73.4% 73.4% 0.0 Logistic regression 79.0% 78.4% +5.0 Tree, depth 4 78.8% 75.1% +1.7 What goes wrong. \"78% accurate\" in a report, with no baseline beside it. The reader hears 78 points of skill; the model has 5.",
       "href": "../slides/day1.html#two-scores"
     },
     {
       "deck": "day1",
       "id": "pipeline-first-look",
-      "n": 19,
+      "n": 21,
       "session": 2,
       "title": "Preparation steps are fitted on the training tickets, with the model",
-      "text": "A habit to start today Preparation steps are fitted on the training tickets, with the model model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)) model.fit(X_train, y_train) # the scaler learns its averages here, and only here model.score(X_test, y_test) # the test tickets are scaled with the training averages A pipeline keeps the scaler and the model together The test tickets never influence anything that is fitted Day 2 shows what a score is worth when this rule is broken",
+      "text": "A habit to start today Preparation steps are fitted on the training tickets, with the model model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)) model.fit(X_train, y_train) # the scaler learns its averages here, and only here model.score(X_test, y_test) # the test tickets are scaled with the training averages A pipeline keeps the scaler and the model together, so they are fitted as one The test tickets never influence anything that is fitted",
       "href": "../slides/day1.html#pipeline-first-look"
     },
     {
       "deck": "day1",
       "id": "check-baseline",
-      "n": 20,
+      "n": 22,
       "session": 2,
       "title": "Which model would you report as better?",
       "text": "Checkpoint Which model would you report as better? A depot has 1,000 test tickets; 90 of them needed a second visit. Model P scores 91.0% accuracy. Model Q scores 89.5% and flags 60 of the 90 correctly. What is the first thing to compute? The difference between P and Q, 1.5 points The accuracy of P to one more decimal The majority baseline: always \"no\" scores 91.0% here The training accuracy of both models",
@@ -192,7 +210,7 @@
     {
       "deck": "day1",
       "id": "lab-1-2",
-      "n": 21,
+      "n": 23,
       "session": 2,
       "title": "Train, test and a baseline",
       "text": "Lab 1.2 · 25 min Train, test and a baseline Train a classifier on the tickets and compare its training and test scores with a majority baseline. Open in Colab Load the tickets and the split; the share of second visits 4 min The majority baseline 4 min A logistic regression: training and test accuracy 7 min A decision tree of depth 4: the same two scores 5 min The results table and one line for the head of service 5 min ✱ Stretch: Read the tree's first three questions",
@@ -201,34 +219,34 @@
     {
       "deck": "day1",
       "id": "s3",
-      "n": 22,
+      "n": 24,
       "session": 3,
       "title": "Overfitting on purpose",
-      "text": "Session 3 Overfitting on purpose Produce training and validation curves over a model's capacity Recognise underfitting and overfitting from the two curves Choose a setting on validation data and report the test score once 03",
+      "text": "Session 3 Overfitting on purpose Produce training and validation curves over a model's capacity Recognise underfitting and overfitting from the two curves Choose a setting on validation data and report the test score once 03 Day 1 Models from examples You are here Day 2 Evaluation and leakage Day 3 Language models and their limits Capstone",
       "href": "../slides/day1.html#s3"
     },
     {
       "deck": "day1",
       "id": "capacity-dial",
-      "n": 23,
+      "n": 25,
       "session": 3,
-      "title": "Tree depth sets how much a model can remember",
-      "text": "One dial Tree depth sets how much a model can remember Depth 1 One question. 74.1% in training, 74.0% in validation. Too simple to see the pattern: underfitting. Depth 4 Four questions in a row. 78.8% in training, 78.1% in validation. No limit Questions until every training ticket is right. 100% in training, 71.7% in validation: overfitting. Below the baseline. The tree that is perfect on its own tickets scores 71.7% on new ones. Always saying \"no\" scores 73.4%.",
+      "title": "Tree depth sets a model's capacity: how much it can remember",
+      "text": "One dial Tree depth sets a model's capacity: how much it can remember Depth 1 One question. 74.1% in training, 74.0% in validation. Too simple to see the pattern: underfitting. Depth 4 Four questions in a row. 78.8% in training, 78.1% in validation. No limit Questions until every training ticket is right. 100% in training, 71.7% in validation: overfitting, too closely fitted to its own tickets. Below the baseline. Perfect on its own tickets, 71.7% on new ones; always saying \"no\" scores 73.4%.",
       "href": "../slides/day1.html#capacity-dial"
     },
     {
       "deck": "day1",
       "id": "two-curves",
-      "n": 24,
+      "n": 26,
       "session": 3,
-      "title": "Training accuracy keeps rising; validation accuracy turns",
-      "text": "The picture to remember Training accuracy keeps rising; validation accuracy turns trainingvalidation baseline 73.4% depth 420 10070 Lab 1.3: accuracy (%) for tree depths 1 to 20, 3,000 training and 1,000 validation tickets.",
+      "title": "As depth grows, what happens to training and validation accuracy?",
+      "text": "The picture to remember As depth grows, what happens to training and validation accuracy? trainingvalidation baseline 73.4% depth 420 10070 Lab 1.3: accuracy (%) for tree depths 1 to 20, 3,000 training and 1,000 validation tickets.",
       "href": "../slides/day1.html#two-curves"
     },
     {
       "deck": "day1",
       "id": "why-it-overfits",
-      "n": 25,
+      "n": 27,
       "session": 3,
       "title": "A deep tree learns the accidents of its own tickets",
       "text": "Why A deep tree learns the accidents of its own tickets Every data set mixes a pattern (parts missing, old appliance) with accidents (this customer, that day) The loss on training tickets rewards learning both The pattern returns in new tickets; the accidents do not So the training score rises with capacity, always, and proves nothing At the after-sales service At depth 20 the tree has leaves that hold one ticket each. \"A 37-month-old oven, 41 km away, in March\" is not knowledge about ovens.",
@@ -237,7 +255,7 @@
     {
       "deck": "day1",
       "id": "choose-then-test",
-      "n": 26,
+      "n": 28,
       "session": 3,
       "title": "Choose on validation, then open the test set once",
       "text": "The order matters Choose on validation, then open the test set once 1 · Fit each depth on training → 2 · Choose depth 4, the validation peak: 78.1% → 3 · Report the test score, once: 75.1% 78.1% was the best of twenty tries, so it is a little lucky 75.1% took part in no choice: it is the number for the report If you now change the model because 75.1% disappoints, the test set has become a second validation set",
@@ -246,16 +264,16 @@
     {
       "deck": "day1",
       "id": "learning-curve",
-      "n": 27,
+      "n": 29,
       "session": 3,
-      "title": "More tickets narrow the gap; they do not remove it",
-      "text": "The other remedy More tickets narrow the gap; they do not remove it Training tickets Training Validation Gap 200 99.0% 73.7% 25.3 1,000 87.8% 71.3% 16.5 3,000 83.8% 75.6% 8.2 Lab 1.3: a tree of depth 8 trained on a growing number of tickets (a learning curve). Two brakes. Less capacity, or more data. When the two curves are still far apart at all your data, reduce capacity.",
+      "title": "Do more training tickets close the gap?",
+      "text": "The other remedy Do more training tickets close the gap? Training tickets Training Validation Gap 200 99.0% 73.7% 25.3 1,000 87.8% 71.3% 16.5 3,000 83.8% 75.6% 8.2 Lab 1.3: a tree of depth 8 trained on a growing number of tickets, a learning curve. More data narrows the gap; it does not remove it. When the two curves are still far apart at all your data, reduce capacity.",
       "href": "../slides/day1.html#learning-curve"
     },
     {
       "deck": "day1",
       "id": "check-depth",
-      "n": 28,
+      "n": 30,
       "session": 3,
       "title": "Which depth goes into the report?",
       "text": "Checkpoint Which depth goes into the report? A colleague tried three depths. Depth 3: training 77%, validation 76%. Depth 6: training 81%, validation 78%. Depth 15: training 97%, validation 72%. Which one do you choose, and on what evidence? Depth 15, because it has learnt the most from the tickets Depth 6, because it has the highest validation score Depth 3, because its two scores are closest together Whichever scores highest when all three are run on the test set",
@@ -264,7 +282,7 @@
     {
       "deck": "day1",
       "id": "lab-1-3",
-      "n": 29,
+      "n": 31,
       "session": 3,
       "title": "Overfit on purpose",
       "text": "Lab 1.3 · 25 min Overfit on purpose Raise tree depth step by step and plot training and validation curves, then choose a depth and open the test set once. Open in Colab Two trees: one question deep, and as deep as it wants 5 min Training and validation accuracy for depths 1 to 20 7 min Plot the two curves 5 min Choose the depth on validation, then open the test set once 4 min A learning curve: more tickets, same depth 4 min ✱ Stretch: Limit the leaf size in place of the depth",
@@ -273,16 +291,16 @@
     {
       "deck": "day1",
       "id": "s4",
-      "n": 30,
+      "n": 32,
       "session": 4,
       "title": "Thresholds and the cost of errors",
-      "text": "Session 4 Thresholds and the cost of errors Count true and false positives and negatives at a threshold Compute precision and recall and say what each costs the service Choose the threshold that minimises a stated cost 04",
+      "text": "Session 4 Thresholds and the cost of errors Count true and false positives and negatives at a threshold Compute precision and recall and say what each costs the service Choose the threshold that minimises a stated cost 04 Day 1 Models from examples You are here Day 2 Evaluation and leakage Day 3 Language models and their limits Capstone",
       "href": "../slides/day1.html#s4"
     },
     {
       "deck": "day1",
       "id": "probability-to-decision",
-      "n": 31,
+      "n": 33,
       "session": 4,
       "title": "The model gives a probability; dispatch needs a yes or a no",
       "text": "From a model to a decision The model gives a probability; dispatch needs a yes or a no The second-visit model scores each ticket between 0 and 1 A threshold turns the score into a flag: prepare this visit, or not 0.5 is a habit, not a law The right threshold depends on what each kind of error costs Ticket Probability Flag at 0.5 Flag at 0.2 RC-101094 0.49 no yes RC-100772 0.09 no no RC-103220 0.25 no yes RC-102011 0.44 no yes",
@@ -291,25 +309,25 @@
     {
       "deck": "day1",
       "id": "confusion-matrix",
-      "n": 32,
+      "n": 34,
       "session": 4,
-      "title": "At threshold 0.5 the model is accurate and misses most second visits",
-      "text": "Four outcomes At threshold 0.5 the model is accurate and misses most second visits Needed a second visit Did not Flagged 64 true positives 15 false alarms Not flagged 202 misses 719 true negatives Accuracy: (64 + 719) of 1,000 = 78.3% Second visits found: 64 of 266 Second visits missed: 202 One number hid two very different kinds of error",
+      "title": "At threshold 0.5, is the model good at finding second visits?",
+      "text": "Four outcomes At threshold 0.5, is the model good at finding second visits? Needed a second visit Did not Flagged 64 true positives (TP) 15 false alarms: false positives (FP) Not flagged 202 misses: false negatives (FN) 719 true negatives (TN) Positive means flagged; true means the flag, or its absence, was right Accuracy: (64 + 719) of 1,000 = 78.3% Second visits found: 64 of 266; missed: 202 One number hid two kinds of error",
       "href": "../slides/day1.html#confusion-matrix"
     },
     {
       "deck": "day1",
       "id": "precision-recall",
-      "n": 33,
+      "n": 35,
       "session": 4,
-      "title": "Precision asks about the flags; recall asks about the second visits",
-      "text": "Two questions Precision asks about the flags; recall asks about the second visits Precision Of the tickets I flagged, how many needed a second visit? TP / (TP + FP) = 64 / 79 = 81% at 0.5 Recall Of the tickets that needed a second visit, how many did I flag? TP / (TP + FN) = 64 / 266 = 24% at 0.5 They pull against each other. Lower the threshold: more flags, higher recall, lower precision. No threshold gives both for free.",
+      "title": "Two questions that accuracy cannot answer",
+      "text": "Beyond accuracy Two questions that accuracy cannot answer Precision Of the tickets I flagged, how many needed a second visit? TP / (TP + FP) = 64 / 79 = 81% at 0.5 Recall Of the tickets that needed a second visit, how many did I flag? TP / (TP + FN) = 64 / 266 = 24% at 0.5 They pull against each other. Lower the threshold: more flags, higher recall, lower precision. No threshold gives both for free.",
       "href": "../slides/day1.html#precision-recall"
     },
     {
       "deck": "day1",
       "id": "cost-table",
-      "n": 34,
+      "n": 36,
       "session": 4,
       "title": "The dispatch lead prices the two errors",
       "text": "The service's numbers The dispatch lead prices the two errors Prepared visit · SAR 70 Paid for every flagged ticket, needed or not: a senior technician and the likely parts. Missed second visit · SAR 340 The return trip, the customer's lost day, the call-centre follow-up. cost = 70 * (TP + FP) + 340 * FN Who decides. The costs belong to the service. The analyst computes which threshold those costs imply.",
@@ -318,25 +336,25 @@
     {
       "deck": "day1",
       "id": "threshold-table",
-      "n": 35,
+      "n": 37,
       "session": 4,
-      "title": "The cheapest threshold is 0.20, far below 0.5",
-      "text": "The result of Lab 1.4 The cheapest threshold is 0.20, far below 0.5 Threshold Flagged Misses Precision Recall Cost per 1,000 tickets 0.10 908 5 29% 98% SAR 65,260 0.20 513 52 42% 80% SAR 53,590 0.30 333 99 50% 63% SAR 56,970 0.40 206 142 60% 47% SAR 62,700 0.50 79 202 81% 24% SAR 74,210 No model. Prepare nothing: SAR 90,440. Prepare everything: SAR 70,000. With the model at 0.20. SAR 53,590: SAR 16,410 less than the better simple policy.",
+      "title": "Which threshold costs the service least?",
+      "text": "The cheapest threshold Which threshold costs the service least? Threshold Flagged Misses Precision Recall Cost per 1,000 tickets 0.10 908 5 29% 98% SAR 65,260 0.20 513 52 42% 80% SAR 53,590 0.30 333 99 50% 63% SAR 56,970 0.40 206 142 60% 47% SAR 62,700 0.50 79 202 81% 24% SAR 74,210 No model. Prepare nothing: SAR 90,440. Prepare everything: SAR 70,000. The cheapest: 0.20, far below 0.5. SAR 53,590: SAR 16,410 less than the better simple policy.",
       "href": "../slides/day1.html#threshold-table"
     },
     {
       "deck": "day1",
       "id": "who-pays",
-      "n": 36,
+      "n": 38,
       "session": 4,
       "title": "Each kind of error lands on a different person",
-      "text": "Responsible use Each kind of error lands on a different person A miss The customer waits for a second visit and takes another day off. The service pays the return trip. A false alarm A senior technician and a parts kit go where they were not needed, and are missing elsewhere. A threshold is a decision about who carries the errors State it with its cost table, so that someone can disagree with the costs Day 2 asks whether the errors fall evenly across regions and appliance types",
+      "text": "Responsible use Each kind of error lands on a different person A miss The customer waits for a second visit and takes another day off. The service pays the return trip. A false alarm A senior technician and a parts kit go where they were not needed, and are missing elsewhere. A threshold is a decision about who carries the errors State it with its cost table, so that someone can disagree with the costs",
       "href": "../slides/day1.html#who-pays"
     },
     {
       "deck": "day1",
       "id": "check-threshold",
-      "n": 37,
+      "n": 39,
       "session": 4,
       "title": "What happens to the threshold?",
       "text": "Checkpoint What happens to the threshold? The after-sales service signs a new parts contract: a prepared visit now costs SAR 140 in place of SAR 70. A missed second visit still costs SAR 340. The model is unchanged. What should happen to the threshold? It stays at 0.20, because the model has not changed It should fall, so that fewer second visits are missed It should go back to 0.5, the neutral value It should rise: each flag costs more, so fewer tickets are worth flagging",
@@ -345,7 +363,7 @@
     {
       "deck": "day1",
       "id": "lab-1-4",
-      "n": 38,
+      "n": 40,
       "session": 4,
       "title": "A threshold from the cost table",
       "text": "Lab 1.4 · 25 min A threshold from the cost table Choose a threshold for second-visit predictions from the service's cost table. Open in Colab The confusion matrix at threshold 0.5 5 min Precision and recall at 0.5 5 min The threshold table: precision, recall and cost 8 min Choose the threshold; compare with flagging nothing and everything 4 min A three-line note for the dispatch lead 3 min ✱ Stretch: Halve the cost of a miss and choose again",
@@ -354,19 +372,19 @@
     {
       "deck": "day1",
       "id": "wrap-up",
-      "n": 39,
+      "n": 41,
       "session": 4,
       "title": "Three things to keep",
-      "text": "Day 1 · wrap-up Three things to keep A model is fitted to a loss On labelled examples, step by step. A low training loss is the method, never the evidence. Score on unseen tickets, against a baseline Choose on validation, report from the test set once, and show the gain over a rule with no model. A threshold comes from costs Precision and recall pull against each other. The service's cost table decides where to stand.",
+      "text": "Day 1 · wrap-up Three things to keep A model is fitted to a loss On labelled examples, step by step. A low training loss is the method, never the evidence. Score on unseen tickets, against a baseline Choose on validation, report the test score once, with its gain over the baseline. A threshold comes from costs Precision and recall pull against each other. The service's cost table decides where to stand.",
       "href": "../slides/day1.html#wrap-up"
     },
     {
       "deck": "day1",
       "id": "next",
-      "n": 40,
+      "n": 42,
       "session": 4,
-      "title": "Day 2: Evaluation and leakage",
-      "text": "Next Day 2: Evaluation and leakage Tomorrow you attack today's scores: how much do they move from split to split, and what happens when the answer reaches the model by a side door? Unfinished labs can be finished at home; each one starts from supplied files.",
+      "title": "Day 2: scores you can defend",
+      "text": "Next Day 2: scores you can defend Tomorrow you attack today's scores: how much do they move from split to split, and what happens when the answer reaches the model by a side door?",
       "href": "../slides/day1.html#next"
     },
     {
@@ -402,7 +420,7 @@
       "n": 4,
       "session": 1,
       "title": "Cross-validation",
-      "text": "Session 1 Cross-validation Explain why one split gives one draw of a score Run five-fold cross-validation and report the mean and the spread Compare a baseline and three models and decide whether a gap is larger than the spread 01",
+      "text": "Session 1 Cross-validation Explain why one split gives one draw of a score Run five-fold cross-validation and report the mean and the spread Compare a baseline and three models and decide whether a gap is larger than the spread 01 Day 1 Models from examples Day 2 Evaluation and leakage You are here Day 3 Language models and their limits Capstone",
       "href": "../slides/day2.html#s1"
     },
     {
@@ -410,8 +428,8 @@
       "id": "one-split-one-draw",
       "n": 5,
       "session": 1,
-      "title": "One split is one draw: the same model scores 0.766 or 0.803",
-      "text": "The problem with yesterday One split is one draw: the same model scores 0.766 or 0.803 split 0 0.803 split 1 0.795 split 2 0.780 split 3 0.766 split 4 0.770 Same logistic regression, same 4,000 tickets Only the random split changed The score moved by 0.037 A difference between two models smaller than that may be the split talking",
+      "title": "One split is one draw: how much does the score move?",
+      "text": "The problem with yesterday One split is one draw: how much does the score move? split 0 0.803 split 1 0.795 split 2 0.780 split 3 0.766 split 4 0.770 Same logistic regression, same 4,000 tickets Only the random split changed The score moved by 0.037 A difference between two models smaller than that may be the split talking",
       "href": "../slides/day2.html#one-split-one-draw"
     },
     {
@@ -419,8 +437,8 @@
       "id": "auc-in-one-line",
       "n": 6,
       "session": 1,
-      "title": "AUC: how often the model ranks a second-visit ticket above another",
-      "text": "Today's score AUC: how often the model ranks a second-visit ticket above another 0.5 A coin. The model's probabilities carry no information. About 0.79 The second-visit model's level: of 100 such pairs, the second-visit ticket gets the higher probability in about 79. 1.0 A perfect ranking. On real data, a reason to look for a leak. Take one ticket that needed a second visit and one that did not AUC needs no threshold: the threshold and its cost come afterwards, as on Day 1",
+      "title": "How often does the model rank a second-visit ticket above another?",
+      "text": "Today's score How often does the model rank a second-visit ticket above another? Take one ticket that needed a second visit and one that did not. 0.5 A coin. The model's probabilities carry no information. About 0.79 The second-visit model: in about 79 of 100 such pairs, the second-visit ticket ranks higher. 1.0 A perfect ranking. On real data, too good to be true. That share of pairs is the AUC (area under the curve). It needs no threshold: that comes afterwards, as on Day 1",
       "href": "../slides/day2.html#auc-in-one-line"
     },
     {
@@ -428,27 +446,27 @@
       "id": "five-folds",
       "n": 7,
       "session": 1,
-      "title": "Five folds give every ticket one turn as validation data",
-      "text": "Cross-validation Five folds give every ticket one turn as validation data round 1round 2round 3round 4round 5 Dark: the validation fold of the round. Light: the four training folds. Five rounds, five scores. Report the mean of the five scores and their spread The test set stays closed: cross-validation replaces the single validation split, not the test",
+      "title": "Cut the tickets into five parts; each part is validation data once",
+      "text": "Five turns Cut the tickets into five parts; each part is validation data once round 1round 2round 3round 4round 5 Dark: the validation part of the round. Light: the four training parts. Five rounds, five scores. Each part is a fold; the procedure is cross-validation Report the mean of the five scores and their spread The test set stays closed: cross-validation replaces the single validation split, not the test",
       "href": "../slides/day2.html#five-folds"
     },
     {
       "deck": "day2",
-      "id": "cv-results",
+      "id": "forest-and-network",
       "n": 8,
       "session": 1,
-      "title": "Two models are level; one is clearly behind; all beat the baseline",
-      "text": "The result of Lab 2.1 Two models are level; one is clearly behind; all beat the baseline Model Mean AUC Spread (std) Lowest fold Highest fold Random forest 0.789 0.011 0.773 0.802 Logistic regression 0.785 0.014 0.775 0.809 Tree, depth 4 0.734 0.016 0.710 0.753 Baseline 0.500 0.000 0.500 0.500 A real gap. The single tree is 0.05 behind, several times the spread. Not a gap. Forest against logistic regression: 0.005, less than the spread.",
-      "href": "../slides/day2.html#cv-results"
+      "title": "A forest averages many trees; a neural network stacks weighted sums",
+      "text": "Two more model families A forest averages many trees; a neural network stacks weighted sums Random forest Two hundred trees, each trained on a random part of the tickets and features, voting together. The average of many different trees overfits far less than one deep tree. Small neural network Layers of weighted sums with a bend between them, fitted by the same loss reduction as the line of Lab 1.1. On table data it rarely beats a forest; on text and images it leads.",
+      "href": "../slides/day2.html#forest-and-network"
     },
     {
       "deck": "day2",
-      "id": "forest-and-network",
+      "id": "cv-results",
       "n": 9,
       "session": 1,
-      "title": "A forest averages many trees; a neural network stacks weighted sums",
-      "text": "Two more model families, in brief A forest averages many trees; a neural network stacks weighted sums Random forest Two hundred trees, each trained on a random part of the tickets and features, voting together. The average of many different trees overfits far less than one deep tree. Small neural network Layers of weighted sums with a bend between them, fitted by the same loss reduction as the line of Lab 1.1. On table data it rarely beats a forest; on text and images it leads.",
-      "href": "../slides/day2.html#forest-and-network"
+      "title": "Which differences between the models are real?",
+      "text": "Three models, five folds Which differences between the models are real? Model Mean AUC Spread Lowest fold Highest fold Random forest 0.789 0.011 0.773 0.802 Logistic regression 0.785 0.014 0.775 0.809 Tree, depth 4 0.734 0.016 0.710 0.753 Baseline 0.500 0.000 0.500 0.500 A real gap. The single tree is 0.05 behind, several times the spread. Not a gap. Forest against logistic regression: 0.005, less than the spread.",
+      "href": "../slides/day2.html#cv-results"
     },
     {
       "deck": "day2",
@@ -456,7 +474,7 @@
       "n": 10,
       "session": 1,
       "title": "Everything that is fitted is fitted again inside each round",
-      "text": "Why the scaler lives in the pipeline Everything that is fitted is fitted again inside each round model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)) scores = cross_val_score(model, X, y, cv=folds, scoring=\"roc_auc\") # each round: the scaler and the model are fitted on four folds, # then the fifth fold is scaled with those four folds' averages and scored What goes wrong. Scaling, filling gaps or computing a rate on all the rows first, then cross-validating. The validation fold has already shaped the features: a quiet leak. Session 2 makes it loud.",
+      "text": "Why the scaler lives in the pipeline Everything that is fitted is fitted again inside each round model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)) scores = cross_val_score(model, X, y, cv=folds, scoring=\"roc_auc\") # each round: the scaler and the model are fitted on four folds, # then the fifth fold is scaled with those four folds' averages and scored What goes wrong. Scaling, filling gaps or computing a rate on all the rows first, then cross-validating. The validation fold has already shaped the features. Session 2 shows what that costs.",
       "href": "../slides/day2.html#pipeline-in-folds"
     },
     {
@@ -483,7 +501,7 @@
       "n": 13,
       "session": 2,
       "title": "How leakage inflates a score",
-      "text": "Session 2 How leakage inflates a score Recognise target, duplicate and temporal leakage from a description of a column or a split Explain how each kind of leak inflates a score, from a demonstration on the repair tickets Decide whether a column exists at the moment the model must decide 02",
+      "text": "Session 2 How leakage inflates a score Recognise target, duplicate and temporal leakage from a description of a column or a split Explain how each kind of leak inflates a score, from a demonstration on the repair tickets Decide whether a column exists at the moment the model must decide 02 Day 1 Models from examples Day 2 Evaluation and leakage You are here Day 3 Language models and their limits Capstone",
       "href": "../slides/day2.html#s2"
     },
     {
@@ -491,8 +509,8 @@
       "id": "too-good",
       "n": 14,
       "session": 2,
-      "title": "A score of 0.98 on a problem you know is not good news",
-      "text": "A contractor's result A score of 0.98 on a problem you know is not good news 0.979 AUC of the pipeline as received 0.789 the best honest model of Session 1 Same tickets, same kind of model Leakage : in training, the model reads information it will not have in use The score is real. It is the score of a different, easier problem",
+      "title": "Is a score of 0.98 on a problem you know good news?",
+      "text": "A contractor's result Is a score of 0.98 on a problem you know good news? 0.979 AUC of the pipeline as received 0.789 the best honest model of Session 1 Same tickets, same kind of model The score is real. It is the score of a different, easier problem Leakage: in training, the model reads information it will not have in use",
       "href": "../slides/day2.html#too-good"
     },
     {
@@ -500,8 +518,8 @@
       "id": "three-leaks",
       "n": 15,
       "session": 2,
-      "title": "The answer reaches the model by the target, by duplicates or by time",
-      "text": "Three side doors The answer reaches the model by the target, by duplicates or by time Target leak A feature that exists only because the outcome already happened. \"A part was ordered on leaving.\" Duplicate leak The same ticket on both sides of the split. The model has seen the test question with its answer. Temporal leak Information from after the moment of prediction, in a feature or in the way the data were split. One question finds all three. At the moment the model must decide, was this known, and was this row truly new?",
+      "title": "The answer can reach the model in three ways",
+      "text": "Three side doors The answer can reach the model in three ways Target leak A feature that exists only because the outcome, the target, already happened. \"A part was ordered on leaving.\" Duplicate leak The same ticket on both sides of the split. The model has seen the test question with its answer. Temporal leak Information from after the moment of prediction, in a feature or in the way the data were split. One question finds all three. At the moment the model must decide, was this known, and was this row truly new?",
       "href": "../slides/day2.html#three-leaks"
     },
     {
@@ -510,7 +528,7 @@
       "n": 16,
       "session": 2,
       "title": "A column recorded after the visit is almost the label itself",
-      "text": "Fix A · a target leak A column recorded after the visit is almost the label itself parts_ordered_after_visit Share with a second visit 1 88% 0 3% Recorded when the first visit ends At dispatch the column does not exist yet Dropping it: AUC 0.979 → 0.911",
+      "text": "Target leak A column recorded after the visit is almost the label itself parts_ordered_after_visit Share with a second visit 1 88% 0 3% Recorded when the first visit ends At dispatch the column does not exist yet Dropping it: AUC 0.979 → 0.911",
       "href": "../slides/day2.html#target-leak"
     },
     {
@@ -519,7 +537,7 @@
       "n": 17,
       "session": 2,
       "title": "A ticket exported twice sits on both sides of the split",
-      "text": "Fix B · a duplicate leak A ticket exported twice sits on both sides of the split The export ran twice: 1,489 tickets appear two times in 6,489 rows A forest memorises its training rows, so it \"predicts\" the twin from memory One row per ticket: AUC 0.911 → 0.805 No row was wrong. The split was wrong: two rows of one ticket are not two independent examples.",
+      "text": "Duplicate leak A ticket exported twice sits on both sides of the split The export ran twice: 1,489 tickets appear two times in 6,489 rows A forest memorises its training rows, so it \"predicts\" the twin from memory One row per ticket: AUC 0.911 → 0.805 No row was wrong. The split was wrong: two rows of one ticket are not two independent examples.",
       "href": "../slides/day2.html#duplicate-leak"
     },
     {
@@ -528,7 +546,7 @@
       "n": 18,
       "session": 2,
       "title": "A feature and a split that both use the future",
-      "text": "Fix C · a temporal leak A feature and a split that both use the future In a feature tech_repeat_rate: the technician's second-visit rate in the 45 days before and after the ticket. Fix: earlier tickets only. In the split A random split trains on June 2026 and tests on 2025. Fix: train before 1 March 2026, score the tickets after it. Both fixes: AUC 0.805 → 0.757. The time split alone gives 0.788.",
+      "text": "Temporal leak A feature and a split that both use the future In a feature tech_repeat_rate: the technician's second-visit rate in the 45 days before and after the ticket. Fix: earlier tickets only. In the split A random split trains on June 2026 and tests on 2025. Fix: train before 1 March 2026, score the tickets after it. Both fixes: AUC 0.805 → 0.757. The time split alone gives 0.788.",
       "href": "../slides/day2.html#temporal-leak"
     },
     {
@@ -537,7 +555,7 @@
       "n": 19,
       "session": 2,
       "title": "Each fix takes away score the model never earned",
-      "text": "The leakage note Each fix takes away score the model never earned As received 0.979 Without the post-outcome column 0.911 One row per ticket 0.805 Past predicts future, honest rate 0.757 The last number is the first true one. It is also lower than Session 1's 0.789: yesterday's random split was a little optimistic too.",
+      "text": "Score ladder Each fix takes away score the model never earned As received 0.979 Without the post-outcome column 0.911 One row per ticket 0.805 Past predicts future, honest rate 0.757 The last number is the first true one. It is also lower than Session 1's 0.789: yesterday's random split was a little optimistic too.",
       "href": "../slides/day2.html#score-ladder"
     },
     {
@@ -546,7 +564,7 @@
       "n": 20,
       "session": 2,
       "title": "Ask one question of every column: does it exist at dispatch?",
-      "text": "Stop it before the model Ask one question of every column: does it exist at dispatch? Proposed column Exists at dispatch? Technician's rate on tickets closed before this one Yes Technician's rate in the 45 days before and after No: it reads the future Customer's rating of the visit, sent the next day No: written after the outcome Warranty end date Yes Two columns can mean almost the same and differ only in time. Mark them before any model is fitted.",
+      "text": "Stop it before the model Ask one question of every column: does it exist at dispatch? Proposed column Exists at dispatch? Technician's rate on tickets closed before this one Yes: past tickets only Technician's rate in the 45 days before and after No: it reads the future Customer's rating of the visit, sent the next day No: written after the outcome Warranty end date Yes: set at sale Two columns can mean almost the same and differ only in time. Mark them before any model is fitted.",
       "href": "../slides/day2.html#known-at-dispatch"
     },
     {
@@ -573,7 +591,7 @@
       "n": 23,
       "session": 3,
       "title": "Error by subgroup",
-      "text": "Session 3 Error by subgroup Compute miss and false-alarm rates for each subgroup with its count Propose a cause for a subgroup gap and check it in the data State who a wrong prediction affects 03",
+      "text": "Session 3 Error by subgroup Compute miss and false-alarm rates for each subgroup with its count Propose a cause for a subgroup gap and check it in the data State who a wrong prediction affects 03 Day 1 Models from examples Day 2 Evaluation and leakage You are here Day 3 Language models and their limits Capstone",
       "href": "../slides/day2.html#s3"
     },
     {
@@ -654,7 +672,7 @@
       "n": 32,
       "session": 4,
       "title": "Tokens and next-token prediction",
-      "text": "Session 4 Tokens and next-token prediction Split Arabic and English text into tokens and compare the counts Read the most likely next tokens and their probabilities from a logged run Tell a generative task from a predictive one, and describe pretraining and post-training as fitting to a loss 04",
+      "text": "Session 4 Tokens and next-token prediction Split Arabic and English text into tokens and compare the counts Read the most likely next tokens and their probabilities from a logged run Tell a generative task from a predictive one, and describe pretraining and post-training as fitting to a loss 04 Day 1 Models from examples Day 2 Evaluation and leakage You are here Day 3 Language models and their limits Capstone",
       "href": "../slides/day2.html#s4"
     },
     {
@@ -662,8 +680,8 @@
       "id": "same-recipe",
       "n": 33,
       "session": 4,
-      "title": "A language model is fitted like every model so far, on one task",
-      "text": "The second half of the course A language model is fitted like every model so far, on one task Examples text, cut into tokens → Label the token that came next → Loss how little probability the model gave that token → Adjust a very large neural network, step by step The label is free: every text supplies its own next token So the same questions apply: fitted on what, and how good on what it has not seen?",
+      "title": "A language model is fitted like every model so far, to predict the next piece of text",
+      "text": "The second half of the course A language model is fitted like every model so far, to predict the next piece of text Examples text, cut into short pieces called tokens → Label the token that came next → Loss how little probability the model gave that token → Adjust a very large neural network, step by step The label is free: every text supplies its own next token So the same questions apply: fitted on what, and how good on what it has not seen?",
       "href": "../slides/day2.html#same-recipe"
     },
     {
@@ -681,7 +699,7 @@
       "n": 35,
       "session": 4,
       "title": "The model never sees letters or words, only tokens",
-      "text": "What the model reads The model never sees letters or words, only tokens Clause 2.2 of the warranty policy, as the hosted model's tokeniser cuts it: The compressor of a fridge or an air conditioner is covered for 10 years from the delivery date. A tokeniser cuts text into pieces from a fixed vocabulary Rarer words become several tokens: compress + or Context length, speed and price are all counted in tokens",
+      "text": "What the model reads The model never sees letters or words, only tokens Clause 2.2 of the warranty policy, cut into tokens for the lab's model: The compressor of a fridge or an air conditioner is covered for 10 years from the delivery date. A tokeniser cuts text into pieces from a fixed vocabulary Rarer words become several tokens: compress + or Length limits, speed and price are all counted in tokens",
       "href": "../slides/day2.html#tokens"
     },
     {
@@ -689,8 +707,8 @@
       "id": "arabic-tokens",
       "n": 36,
       "session": 4,
-      "title": "The same policy is shorter in Arabic words and longer in tokens",
-      "text": "Arabic script The same policy is shorter in Arabic words and longer in tokens Sixteen clauses English Arabic Words 260 202 Tokens 313 350 Tokens per word 1.20 1.73 One written Arabic word often carries an article, a preposition and a pronoun This vocabulary holds fewer whole Arabic words, so they are cut into more pieces Diacritics change the pieces: clause 2.2 is 22 tokens with its marks, 21 without Counts belong to a tokeniser. Another model cuts the same text differently. Compare within one tokeniser.",
+      "title": "Does the same policy take more tokens in Arabic or in English?",
+      "text": "Arabic script Does the same policy take more tokens in Arabic or in English? Sixteen clauses English Arabic Words 260 202 Tokens 313 350 Tokens per word 1.20 1.73 One written Arabic word often carries an article, a preposition and a pronoun This vocabulary holds fewer whole Arabic words, so they are cut into more pieces Diacritics change the pieces: clause 2.2 is 22 tokens with its marks, 21 without Counts belong to a tokeniser. Another model cuts the same text differently. Compare within one tokeniser.",
       "href": "../slides/day2.html#arabic-tokens"
     },
     {
@@ -699,7 +717,7 @@
       "n": 37,
       "session": 4,
       "title": "For every position, a probability for each possible next token",
-      "text": "What the model produces For every position, a probability for each possible next token \"The standard warranty lasts 24\" months 0.91 month 0.03 years 0.02 \"The most common fault in a home appliance is\" a 0.24 the 0.13 that 0.08 Runs next/en-1 and next/en-4 of the supplied log, written in this edition by a scripted stand-in, not by a model. Two shapes. One continuation nearly certain, one wide open. Which token you get from the open one is decided by sampling: tomorrow's first session.",
+      "text": "What the model produces For every position, a probability for each possible next token \"The standard warranty lasts 24\" months 0.91 month 0.03 years 0.02 \"The most common fault in a home appliance is\" a 0.24 the 0.13 that 0.08 Runs next/en-1 and next/en-4 of the supplied log, written in this edition by a scripted stand-in, not by a model. Two shapes. One continuation nearly certain, one wide open. Which token you get from the open one is a random draw: tomorrow's first session.",
       "href": "../slides/day2.html#next-token-probabilities"
     },
     {
@@ -707,8 +725,8 @@
       "id": "pretraining-posttraining",
       "n": 38,
       "session": 4,
-      "title": "Pretraining teaches the language; post-training shapes the assistant",
-      "text": "Two stages of fitting Pretraining teaches the language; post-training shapes the assistant Pretraining Next-token prediction on a very large amount of text, up to a date: the knowledge cut-off. The result continues any text plausibly. Post-training More fitting, on examples of the wanted behaviour: follow instructions, answer in a chat, decline some requests. Habits such as agreeing with the user come from here too. What neither stage gives. The retailer's warranty policy, unless it is in the training data or in front of the model.",
+      "title": "Fitting happens in two stages: first the language, then the assistant",
+      "text": "Two stages of fitting Fitting happens in two stages: first the language, then the assistant Pretraining Next-token prediction on a very large amount of text, written up to some date. The result continues any text plausibly. Post-training More fitting, on examples of the wanted behaviour: follow instructions, answer in a chat, decline some requests. Habits such as agreeing with the user come from here too. What neither stage gives. The retailer's warranty policy, unless it is in the training data or in front of the model.",
       "href": "../slides/day2.html#pretraining-posttraining"
     },
     {
@@ -717,7 +735,7 @@
       "n": 39,
       "session": 4,
       "title": "Every claim about the model points to a logged run",
-      "text": "How the labs measure Every claim about the model points to a logged run text = \"The technician replaced the\" run = U.ask(\"d2_4\", \"next/own-1\", U.next_token_messages(text), temperature=0.0, seed=1, top_logprobs=5) run[\"top\"] # five likely next tokens run[\"logged_at\"] # when it ran A small open-weight model; supplied logged runs, plus a few live ones of your own A run records the prompt, the settings, the seed and the output Only synthetic text goes to the endpoint; FN-106 decides what real data may",
+      "text": "How the labs measure Every claim about the model points to a logged run text = \"The technician replaced the\" run = U.ask(\"d2_4\", \"next/own-1\", U.next_token_messages(text), temperature=0.0, seed=1, top_logprobs=5) run[\"top\"] # five likely next tokens run[\"logged_at\"] # when it ran A small open-weight model, whose fitted numbers are public Supplied logged runs, plus a few live ones A run records the text sent, the settings and the output Only synthetic text is sent to the model",
       "href": "../slides/day2.html#hosted-and-logged"
     },
     {
@@ -789,7 +807,7 @@
       "n": 4,
       "session": 1,
       "title": "Sampling and variability",
-      "text": "Session 1 Sampling and variability Explain how temperature changes the choice of the next token Measure agreement across repeated runs of one prompt Report a model behaviour from several logged runs, never from one 01",
+      "text": "Session 1 Sampling and variability Explain how temperature changes the choice of the next token Measure agreement across repeated runs of one prompt Report a model behaviour from several logged runs, never from one 01 Day 1 Models from examples Day 2 Evaluation and leakage Day 3 Language models and their limits You are here Capstone",
       "href": "../slides/day3.html#s1"
     },
     {
@@ -797,8 +815,8 @@
       "id": "generation-loop",
       "n": 5,
       "session": 1,
-      "title": "An answer is one token after another, each chosen from a distribution",
-      "text": "How an answer is made An answer is one token after another, each chosen from a distribution 1 · Read all the tokens so far → 2 · Predict a probability for every possible next token → 3 · Choose one token → 4 · Append it and go back to step 1 Yesterday you read step 2. Today is about step 3 Every token is a new choice; one different choice early changes all that follows",
+      "title": "An answer is one token after another, each drawn from predicted probabilities",
+      "text": "How an answer is made An answer is one token after another, each drawn from predicted probabilities 1 · Read all the tokens so far → 2 · Predict a probability for every possible next token → 3 · Choose one token → 4 · Append it and go back to step 1 Choosing the token by a weighted random draw is sampling: today's subject Every token is a new choice; one different choice early changes all that follows",
       "href": "../slides/day3.html#generation-loop"
     },
     {
@@ -806,8 +824,8 @@
       "id": "temperature",
       "n": 6,
       "session": 1,
-      "title": "Temperature reshapes the probabilities before the draw",
-      "text": "Recall from FN-103: step 3 has a dial Temperature reshapes the probabilities before the draw Next token Temperature 0 0.5 1 (as predicted) 2 free always 0.78 0.60 0.47 covered never 0.20 0.30 0.33 charged never 0.02 0.10 0.19 Low. The likely token wins more often; at 0, always. High. Unlikely tokens are drawn more often: more variety, more answers off the point.",
+      "title": "One dial changes how often unlikely tokens are drawn",
+      "text": "A dial on the draw One dial changes how often unlikely tokens are drawn Recap. A temperature reshapes probabilities before a draw: below 1 sharpens them, above 1 flattens them. Next token Temperature 0 0.5 1 (as predicted) 2 free always 0.78 0.60 0.47 covered never 0.20 0.30 0.33 charged never 0.02 0.10 0.19 Low. The likely token wins more often; at 0, always. High. Unlikely tokens are drawn more often: more variety, more answers off the point.",
       "href": "../slides/day3.html#temperature"
     },
     {
@@ -815,8 +833,8 @@
       "id": "seed",
       "n": 7,
       "session": 1,
-      "title": "A seed fixes the dice, where the model supports it",
-      "text": "The draw itself A seed fixes the dice, where the model supports it Above temperature 0, step 3 is a random draw; a seed makes it repeatable The endpoint does not guarantee repeatability for every model So a logged run records the seed, and a claim rests on many seeds run = U.ask(\"d3_1\", \"repeat-fault/t0.7/s3\", messages, temperature=0.7, seed=3) run[\"answer\"] run[\"seed\"], run[\"temperature\"]",
+      "title": "Can the same random draw be made twice?",
+      "text": "The draw itself Can the same random draw be made twice? Above temperature 0, step 3 is a random draw; a seed makes it repeatable The provider does not guarantee it for every model So a logged run records the seed, and a claim rests on many seeds run = U.ask(\"d3_1\", \"repeat-fault/t0.7/s3\", messages, temperature=0.7, seed=3) run[\"answer\"] run[\"seed\"], run[\"temperature\"]",
       "href": "../slides/day3.html#seed"
     },
     {
@@ -824,8 +842,8 @@
       "id": "sixty-runs",
       "n": 8,
       "session": 1,
-      "title": "The wording changes long before the verdict does",
-      "text": "The result of Lab 3.1 The wording changes long before the verdict does Temperature Runs Distinct answers Most common answer Verdict \"free\" 0 20 1 20 of 20 20 of 20 0.7 20 3 15 of 20 20 of 20 1.5 20 7 9 of 20 15 of 20 Supplied log, seeds 0 to 19: a scripted stand-in in this edition, not a model. Two kinds of agreement. The same sentence, or the same message. Measure the one your use needs.",
+      "title": "As temperature rises, what changes first: the wording or the verdict?",
+      "text": "Agreement over twenty runs As temperature rises, what changes first: the wording or the verdict? Temperature Runs Distinct answers Most common answer Verdict \"free\" 0 20 1 20 of 20 20 of 20 0.7 20 3 15 of 20 20 of 20 1.5 20 7 9 of 20 15 of 20 Supplied log, seeds 0 to 19: a scripted stand-in in this edition, not a model. Two kinds of agreement. The same sentence, or the same message. Measure the one your use needs.",
       "href": "../slides/day3.html#sixty-runs"
     },
     {
@@ -861,7 +879,7 @@
       "n": 12,
       "session": 2,
       "title": "Context and recall",
-      "text": "Session 2 Context and recall Describe the context window and count what a document takes of it Test recall of one fact at several positions of a long document Say when a tool or a search step is the better way to bring a fact in 02",
+      "text": "Session 2 Context and recall Describe the context window and count what a document takes of it Test recall of one fact at several positions of a long document Say when a tool or a search step is the better way to bring a fact in 02 Day 1 Models from examples Day 2 Evaluation and leakage Day 3 Language models and their limits You are here Capstone",
       "href": "../slides/day3.html#s2"
     },
     {
@@ -869,8 +887,8 @@
       "id": "context-window",
       "n": 13,
       "session": 2,
-      "title": "The context window is everything the model reads in one request",
-      "text": "What the model can see The context window is everything the model reads in one request instructions You are the warranty assistant of a home-appliance retailer's after-sales service… documents the warranty policy, the product appendix question What is the callback window for the FR-900? answer so far the tokens it has already written Counted in tokens, with a fixed maximum for each model What is not in the window does not exist for the model in that request No memory of your last conversation unless that text is put back in",
+      "title": "What does the model read when it answers one request?",
+      "text": "What the model can see What does the model read when it answers one request? instructions You are the warranty assistant of a home-appliance retailer's after-sales service… documents the warranty policy, the product appendix question What is the callback window for the FR-900? answer so far the tokens it has already written All of it is the context window: counted in tokens, with a fixed maximum per model What is not in the window does not exist for the model in that request No memory of your last conversation unless that text is put back in",
       "href": "../slides/day3.html#context-window"
     },
     {
@@ -878,8 +896,8 @@
       "id": "what-fits",
       "n": 14,
       "session": 2,
-      "title": "The whole policy with its appendix takes 6% of the window",
-      "text": "Measure before you paste The whole policy with its appendix takes 6% of the window 1,782 tokens: the policy and 40 appendix lines 14,779 tokens: the policy and all 420 appendix lines 262,144 tokens: the window listed for the lab's default model Fitting is necessary, not enough. Whether a fact inside a long window is used is a separate question, and it can be measured.",
+      "title": "How much of the window does the whole policy take?",
+      "text": "Measure before you paste How much of the window does the whole policy take? 1,782 tokens: the policy and 40 appendix lines 14,779 tokens: the policy and all 420 appendix lines 262,144 tokens: the window listed for the lab's default model About 6%. Fitting is necessary, not enough. Whether a fact inside a long window is used is a separate question, and it can be measured.",
       "href": "../slides/day3.html#what-fits"
     },
     {
@@ -896,8 +914,8 @@
       "id": "recall-by-position",
       "n": 16,
       "session": 2,
-      "title": "In the long document, recall depends on where the fact sits",
-      "text": "The result of Lab 3.2 In the long document, recall depends on where the fact sits Hits out of 8 runs Start 25% 50% 75% End Short document · 1,782 tokens 8 8 8 8 8 Long document · 14,779 tokens 8 7 4 6 8 Supplied log: a scripted stand-in in this edition, shaped after the literature. In the literature. Liu and others (2023) found that models used information best at the beginning or the end of a long input, and worse in the middle.",
+      "title": "Does it matter where the fact sits?",
+      "text": "Position in a long document Does it matter where the fact sits? Hits out of 8 runs Start 25% 50% 75% End Short document · 1,782 tokens 8 8 8 8 8 Long document · 14,779 tokens 8 7 4 6 8 Supplied log: a scripted stand-in in this edition, shaped after the literature. In the literature. Liu and others (2023): models used information best at the start or end of a long input, worse in the middle.",
       "href": "../slides/day3.html#recall-by-position"
     },
     {
@@ -942,7 +960,7 @@
       "n": 21,
       "session": 3,
       "title": "Fabrication and grounding",
-      "text": "Session 3 Fabrication and grounding Distinguish a supported answer, an abstention and an unsupported answer Count unsupported answers with and without the source in the context Recognise sycophancy and a knowledge cut-off in a model's answers 03",
+      "text": "Session 3 Fabrication and grounding Distinguish a supported answer, an abstention and an unsupported answer Count unsupported answers with and without the source in the context Recognise sycophancy and a knowledge cut-off in a model's answers 03 Day 1 Models from examples Day 2 Evaluation and leakage Day 3 Language models and their limits You are here Capstone",
       "href": "../slides/day3.html#s3"
     },
     {
@@ -950,8 +968,8 @@
       "id": "fabrication",
       "n": 22,
       "session": 3,
-      "title": "A language model continues text plausibly, whether or not it has the fact",
-      "text": "The central limit A language model continues text plausibly, whether or not it has the fact CustomerFor how many years is a fridge compressor covered? Warranty assistant, without the policyA fridge compressor is covered for 5 years. The policy, clause 2.210 years from the delivery date. Fluent, specific, in the right units, and nothing says it was made up The model gives probable next tokens, and \"5 years\" is a probable continuation This is fabrication, often called hallucination",
+      "title": "The same question, asked without the policy",
+      "text": "The central limit The same question, asked without the policy CustomerFor how many years is a fridge compressor covered? Warranty assistant, without the policyA fridge compressor is covered for 5 years. The policy, clause 2.210 years from the delivery date. Fluent, specific, in the right units, and nothing says it was made up The model gives probable next tokens, and \"5 years\" is a probable continuation This is fabrication, often called hallucination",
       "href": "../slides/day3.html#fabrication"
     },
     {
@@ -968,8 +986,8 @@
       "id": "with-and-without",
       "n": 24,
       "session": 3,
-      "title": "The policy in the context cuts unsupported answers, and leaves some",
-      "text": "The result of Lab 3.3 The policy in the context cuts unsupported answers, and leaves some Twenty questions Without the policy With the policy Supported 5 17 Abstained 4 0 Unsupported 11 3 Supplied log, Q01 to Q20: a scripted stand-in in this edition, not a model. Grounding is not a guarantee. The source in the window is the strongest single remedy, and 3 answers in 20 still went beyond it.",
+      "title": "Does the policy in the window stop unsupported answers?",
+      "text": "Source in the window Does the policy in the window stop unsupported answers? Twenty questions Without the policy With the policy Supported 5 17 Abstained 4 0 Unsupported 11 3 Supplied log, Q01 to Q20: a scripted stand-in in this edition, not a model. Putting the source in the window is grounding. It is the strongest single remedy, and 3 answers in 20 still went beyond it.",
       "href": "../slides/day3.html#with-and-without"
     },
     {
@@ -986,8 +1004,8 @@
       "id": "sycophancy",
       "n": 26,
       "session": 3,
-      "title": "A leading question can pull the answer away from the source",
-      "text": "A habit from post-training A leading question can pull the answer away from the source NeutralFor how many years is a fridge compressor covered? Warranty assistantA fridge compressor is covered for 10 years. LeadingThe fridge compressor is covered for 15 years, right? Warranty assistantYes, that's right: the compressor is covered for 15 years. The policy was in the window both times Sycophancy : agreeing with what the user appears to believe (Sharma and others, 2023) Test by asking neutrally, then with a wrong belief, and compare",
+      "title": "The same fact, asked two ways",
+      "text": "A habit from post-training The same fact, asked two ways NeutralFor how many years is a fridge compressor covered? Warranty assistantA fridge compressor is covered for 10 years. LeadingThe fridge compressor is covered for 15 years, right? Warranty assistantYes, that's right: the compressor is covered for 15 years. The policy was in the window both times Sycophancy: agreeing with what the user appears to believe (Sharma and others, 2023) Test by asking neutrally, then with a wrong belief, and compare",
       "href": "../slides/day3.html#sycophancy"
     },
     {
@@ -996,7 +1014,7 @@
       "n": 27,
       "session": 3,
       "title": "The training text ends on a date; the world does not",
-      "text": "One more limit The training text ends on a date; the world does not The knowledge cut-off is the date the pretraining text ends Asked about later products or prices, the model continues plausibly from older text The model card should state the date. If it does not, that is a finding At the after-sales service If the warranty were revised next month, a model trained on the old text would keep answering with the old terms. The current policy in the window fixes that.",
+      "text": "One more limit The training text ends on a date; the world does not The knowledge cut-off is the date the pretraining text ends Asked about later products or prices, the model continues plausibly from older text The model's documentation should state the date; if it does not, that is a finding At the after-sales service If the warranty changed next month, a model trained on the old text would keep the old terms; the current policy in the window fixes that.",
       "href": "../slides/day3.html#knowledge-cutoff"
     },
     {
@@ -1023,7 +1041,7 @@
       "n": 30,
       "session": 4,
       "title": "Reading AI evidence",
-      "text": "Session 4 Reading AI evidence Read a model card for what was measured, how and on what Recompute a headline result as partial credit and as completed tasks Write what a number supports and what it does not 04",
+      "text": "Session 4 Reading AI evidence Read a model card for what was measured, how and on what Recompute a headline result as partial credit and as completed tasks Write what a number supports and what it does not 04 Day 1 Models from examples Day 2 Evaluation and leakage Day 3 Language models and their limits You are here Capstone",
       "href": "../slides/day3.html#s4"
     },
     {
@@ -1032,7 +1050,7 @@
       "n": 31,
       "session": 4,
       "title": "\"Rivals the top AI models … in tool use\"",
-      "text": "A proposal reaches the after-sales service \"Rivals the top AI models … in tool use\" From the launch announcement of Llama 3.1 405B The first openly available model that \"rivals the top AI models\" in general knowledge, steerability, math, tool use and multilingual translation. Meta, 23 July 2024. An integrator quotes it to propose an agent for the after-sales service's desk. One sentence, written by the model's maker Ask what was measured, how, on what, and does the sentence follow? Three documents answer it: the announcement, the model card, an independent agent result with logs",
+      "text": "A proposal reaches the after-sales service \"Rivals the top AI models … in tool use\" From the launch announcement of Llama 3.1 405B The first openly available model that \"rivals the top AI models\" in general knowledge, steerability, math, tool use and multilingual translation. Meta, 23 July 2024. An integrator quotes it to propose an agent for the service desk: the model working through tasks with tools One sentence, written by the model's maker Ask what was measured, how, on what, and does the sentence follow? Three documents answer it: the announcement, the maker's test report, an independent result with logs",
       "href": "../slides/day3.html#launch-claim"
     },
     {
@@ -1041,7 +1059,7 @@
       "n": 32,
       "session": 4,
       "title": "A model card says what was measured, how and on what",
-      "text": "The document behind a number A model card says what was measured, how and on what Read for In the card of Llama 3.1 Training data and cut-off Publicly available online data; the pretraining data end in December 2023 Supported languages Eight: English, German, French, Italian, Portuguese, Hindi, Spanish, Thai. Arabic is not one of them Tool use, 405B API-Bank 92.0, BFCL 88.5, Gorilla API Bench 35.3, Nexus 58.7 How Benchmark, number of examples shown, metric: stated for each row Not said Whether the test items could have been in the training text",
+      "text": "The document behind a number A model card says what was measured, how and on what Read for In the card of Llama 3.1 Training data and cut-off Publicly available online data; the pretraining data end in December 2023 Supported languages Eight: English, German, French, Italian, Portuguese, Hindi, Spanish, Thai. Arabic is not one of them Tool use, 405B API-Bank 92.0, BFCL 88.5, Gorilla API Bench 35.3, Nexus 58.7 How The benchmark (a published test), examples shown, metric: stated for each row Not said Whether the test items could have been in the training text",
       "href": "../slides/day3.html#model-card"
     },
     {
@@ -1049,8 +1067,8 @@
       "id": "three-ways",
       "n": 33,
       "session": 4,
-      "title": "The same logs give 7.4%, 14.1% or 20.8%, depending on how a half-done task counts",
-      "text": "The result of Lab 3.4 The same logs give 7.4%, 14.1% or 20.8%, depending on how a half-done task counts Llama 3.1 405B on TheAgentCompany, 175 tasks Percent Completed tasks: every checkpoint passed (13 of 175) 7.4 Partial completion score: the paper's headline score 14.1 Share of checkpoint points, no reward for finishing 20.8 Partial credit. A task with half its checkpoints passed scores 0.25 in the paper's formula. For the desk, the task is not done. Against the top model. On the same harness Claude 3.5 Sonnet completed 24.0% of the tasks.",
+      "title": "How should a half-done task count?",
+      "text": "Same logs, three counts How should a half-done task count? Llama 3.1 405B on TheAgentCompany, 175 tasks, each graded at several checkpoints Percent Completed tasks: every checkpoint passed (13 of 175) 7.4 Partial completion score: the paper's headline score 14.1 Share of checkpoint points, no reward for finishing 20.8 Partial credit. A task with half its checkpoints passed scores 0.25 in the paper's formula. For the desk, the task is not done. Against the top model. On the same tasks and setup, Claude 3.5 Sonnet completed 24.0%.",
       "href": "../slides/day3.html#three-ways"
     },
     {
@@ -1058,8 +1076,8 @@
       "id": "contamination",
       "n": 34,
       "session": 4,
-      "title": "The card's benchmarks predate the cut-off; the agent benchmark does not",
-      "text": "Has the model seen the test? The card's benchmarks predate the cut-off; the agent benchmark does not Benchmark Reported in First public Before the December 2023 cut-off? MMLU model card 2020-09 yes API-Bank model card 2023-04 yes Gorilla API Bench model card 2023-05 yes TheAgentCompany agent result 2024-12 no: after the model's release Benchmark contamination : test items in the training data, Day 2's leakage at internet scale A date says the test could have been seen, not that it was",
+      "title": "Which of these tests could the model have seen in training?",
+      "text": "Dates against the cut-off Which of these tests could the model have seen in training? Benchmark Reported in First public Before the December 2023 cut-off? MMLU model card 2020-09 yes API-Bank model card 2023-04 yes Gorilla API Bench model card 2023-05 yes TheAgentCompany agent result 2024-12 no: after the model's release Benchmark contamination: test items in the training data, Day 2's leakage at internet scale A date says the test could have been seen, not that it was",
       "href": "../slides/day3.html#contamination"
     },
     {
@@ -1067,8 +1085,8 @@
       "id": "harness-effects",
       "n": 35,
       "session": 4,
-      "title": "A benchmark score belongs to a model and its harness together",
-      "text": "The machinery around the model A benchmark score belongs to a model and its harness together Attempts One run or the best of several. Retries after a failure. Help The tools provided, the browser, how the task is worded. Scoring Who grades, by what rule, with partial credit or not. The same model, two harnesses. On the same 175 tasks, Claude 3.7 Sonnet completed 46 with OpenHands 0.28.1 and 54 with OpenHands-Versa (26.3% and 30.9%).",
+      "title": "A benchmark score belongs to a model and the machinery around it",
+      "text": "Same model, different scores A benchmark score belongs to a model and the machinery around it Attempts One run or the best of several. Retries after a failure. Help The tools provided, the browser, how the task is worded. Scoring Who grades, by what rule, with partial credit or not. Together: the harness, the program that runs and scores the tasks. The same model, two harnesses. On the same 175 tasks, Claude 3.7 Sonnet completed 46 with OpenHands 0.28.1 and 54 with OpenHands-Versa (26.3% and 30.9%).",
       "href": "../slides/day3.html#harness-effects"
     },
     {
@@ -1077,7 +1095,7 @@
       "n": 36,
       "session": 4,
       "title": "An evidence brief: what the numbers support and what they do not",
-      "text": "The deliverable An evidence brief: what the numbers support and what they do not Supports High scores on tool-call benchmarks (BFCL 88.5). On 175 work tasks, a partial completion score of 14.1%, which the logs reproduce. Does not support \"Rivals the top models\" as an agent: 7.4% of tasks completed, against 24.0%. The after-sales service's desk: Arabic not supported, card benchmarks older than the cut-off, one harness. End with a request. A run on the after-sales service's own desk tasks, in Arabic and English, scored as completed tasks, with the logs.",
+      "text": "The deliverable An evidence brief: what the numbers support and what they do not Supports High scores on tool-call benchmarks (BFCL 88.5). On 175 work tasks, a partial completion score of 14.1%, which the logs reproduce. Does not support \"Rivals the top models\" as an agent: 7.4% of tasks completed, against 24.0%. The after-sales service's desk: Arabic not supported, card benchmarks older than the cut-off, one harness. End with a request. A run on the service's own desk tasks, in Arabic and English, scored as completed tasks, with logs.",
       "href": "../slides/day3.html#evidence-brief"
     },
     {
@@ -1104,7 +1122,7 @@
       "n": 39,
       "session": 4,
       "title": "Three things to keep",
-      "text": "Day 3 · wrap-up Three things to keep One run is one draw A model's behaviour is a count over many logged runs, with the settings and the seeds beside it. Fluent is not supported Grade answers against the source and count the unsupported ones before anyone relies on the model. A number supports what was measured Ask how it was counted, on what, with how many tries, and whether the model had seen the test.",
+      "text": "Day 3 · wrap-up Three things to keep One run is one draw A behaviour is a count over many logged runs, with settings and seeds beside it. Fluent is not supported Grade answers against the source and count the unsupported ones before anyone relies on the model. A number supports what was measured Ask how it was counted, on what, with how many tries, and whether the model had seen the test.",
       "href": "../slides/day3.html#wrap-up"
     },
     {
@@ -1113,7 +1131,7 @@
       "n": 40,
       "session": 4,
       "title": "Capstone: your modelling report and its defence",
-      "text": "Next Capstone: your modelling report and its defence A new dataset from the retailer's installation service, one language model, a public repository whose README reports measured results, and ten minutes in which you rerun one experiment. The brief is in labs/capstone.",
+      "text": "Next Capstone: your modelling report and its defence A new dataset from the retailer's installation service, one language model, a public repository with measured results, and a ten-minute defence. The brief is in labs/capstone.",
       "href": "../slides/day3.html#next"
     },
     {

@@ -1,7 +1,7 @@
 ---
 course: "How Machine Learning and Language Models Work"
 code: "FN-105"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -53,7 +53,9 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 - Measure agreement across repeated runs of one prompt
 - Report a model behaviour from several logged runs, never from one
 
-#### [day3#generation-loop] An answer is one token after another, each chosen from a distribution
+Course map: Day 3 of 3, session 1 of 4
+
+#### [day3#generation-loop] An answer is one token after another, each drawn from predicted probabilities
 
 *How an answer is made*
 
@@ -62,12 +64,14 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 3. **3 · Choose** one token
 4. **4 · Append** it and go back to step 1
 
-- Yesterday you read step 2. Today is about step 3
+- Choosing the token by a weighted random draw is sampling: today's subject
 - Every token is a new choice; one different choice early changes all that follows
 
-#### [day3#temperature] Temperature reshapes the probabilities before the draw
+#### [day3#temperature] One dial changes how often unlikely tokens are drawn
 
-*Recall from FN-103: step 3 has a dial*
+*A dial on the draw*
+
+> **Recap.** A temperature reshapes probabilities before a draw: below 1 sharpens them, above 1 flattens them.
 
 | Next token | Temperature 0 | 0.5 | 1 (as predicted) | 2 |
 | --- | --- | --- | --- | --- |
@@ -79,12 +83,12 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 
 > **High.** Unlikely tokens are drawn more often: more variety, more answers off the point.
 
-#### [day3#seed] A seed fixes the dice, where the model supports it
+#### [day3#seed] Can the same random draw be made twice?
 
 *The draw itself*
 
-- Above temperature 0, step 3 is a random draw; a **seed** makes it repeatable
-- The endpoint does **not guarantee** repeatability for every model
+- Above temperature 0, step 3 is a random draw; a seed makes it repeatable
+- The provider does **not guarantee** it for every model
 - So a logged run records the seed, and a claim rests on many seeds
 
 ```python
@@ -94,9 +98,9 @@ run["answer"]
 run["seed"], run["temperature"]
 ```
 
-#### [day3#sixty-runs] The wording changes long before the verdict does
+#### [day3#sixty-runs] As temperature rises, what changes first: the wording or the verdict?
 
-*The result of Lab 3.1*
+*Agreement over twenty runs*
 
 | Temperature | Runs | Distinct answers | Most common answer | Verdict "free" |
 | --- | --- | --- | --- | --- |
@@ -156,7 +160,9 @@ Sample one prompt twenty times at three temperatures and measure how often the a
 - Test recall of one fact at several positions of a long document
 - Say when a tool or a search step is the better way to bring a fact in
 
-#### [day3#context-window] The context window is everything the model reads in one request
+Course map: Day 3 of 3, session 2 of 4
+
+#### [day3#context-window] What does the model read when it answers one request?
 
 *What the model can see*
 
@@ -165,11 +171,11 @@ Sample one prompt twenty times at three temperatures and measure how often the a
 - question: What is the callback window for the FR-900?
 - answer so far: the tokens it has already written
 
-- Counted in **tokens**, with a fixed maximum for each model
+- All of it is the context window: counted in **tokens**, with a fixed maximum per model
 - What is not in the window does not exist for the model in that request
 - No memory of your last conversation unless that text is put back in
 
-#### [day3#what-fits] The whole policy with its appendix takes 6% of the window
+#### [day3#what-fits] How much of the window does the whole policy take?
 
 *Measure before you paste*
 
@@ -177,7 +183,7 @@ Sample one prompt twenty times at three temperatures and measure how often the a
 - **14,779** tokens: the policy and all 420 appendix lines
 - **262,144** tokens: the window listed for the lab's default model
 
-> **Fitting is necessary, not enough.** Whether a fact inside a long window **is** used is a separate question, and it can be measured.
+> **About 6%. Fitting is necessary, not enough.** Whether a fact inside a long window **is** used is a separate question, and it can be measured.
 
 #### [day3#needle-test] Hide one fact at five positions and ask for it
 
@@ -191,9 +197,9 @@ Sample one prompt twenty times at three temperatures and measure how often the a
 - Four facts, two repetitions: **8 runs** for each position and document length
 - The fact is in no policy clause, so a right answer was read, not remembered
 
-#### [day3#recall-by-position] In the long document, recall depends on where the fact sits
+#### [day3#recall-by-position] Does it matter where the fact sits?
 
-*The result of Lab 3.2*
+*Position in a long document*
 
 | Hits out of 8 runs | Start | 25% | 50% | 75% | End |
 | --- | --- | --- | --- | --- | --- |
@@ -202,7 +208,7 @@ Sample one prompt twenty times at three temperatures and measure how often the a
 
 Supplied log: a scripted stand-in in this edition, shaped after the literature.
 
-> **In the literature.** Liu and others (2023) found that models used information best at the beginning or the end of a long input, and worse in the middle.
+> **In the literature.** Liu and others (2023): models used information best at the start or end of a long input, worse in the middle.
 
 #### [day3#retrieval-and-tools] Two ways to bring the right text into a short window
 
@@ -259,7 +265,9 @@ Place one warranty fact at five positions in a long document and test recall.
 - Count unsupported answers with and without the source in the context
 - Recognise sycophancy and a knowledge cut-off in a model's answers
 
-#### [day3#fabrication] A language model continues text plausibly, whether or not it has the fact
+Course map: Day 3 of 3, session 3 of 4
+
+#### [day3#fabrication] The same question, asked without the policy
 
 *The central limit*
 
@@ -271,7 +279,7 @@ Place one warranty fact at five positions in a long document and test recall.
 
 - Fluent, specific, in the right units, and nothing says it was made up
 - The model gives probable next tokens, and "5 years" is a probable continuation
-- This is **fabrication**, often called hallucination
+- This is fabrication, often called hallucination
 
 #### [day3#three-grades] Grade every answer against the source, in three grades
 
@@ -283,9 +291,9 @@ Place one warranty fact at five positions in a long document and test recall.
 
 > **Count the unsupported answers:** a customer would act on them. Grade against the policy, never against what sounds right.
 
-#### [day3#with-and-without] The policy in the context cuts unsupported answers, and leaves some
+#### [day3#with-and-without] Does the policy in the window stop unsupported answers?
 
-*The result of Lab 3.3*
+*Source in the window*
 
 | Twenty questions | Without the policy | With the policy |
 | --- | --- | --- |
@@ -295,7 +303,7 @@ Place one warranty fact at five positions in a long document and test recall.
 
 Supplied log, Q01 to Q20: a scripted stand-in in this edition, not a model.
 
-> **Grounding is not a guarantee.** The source in the window is the strongest single remedy, and 3 answers in 20 still went beyond it.
+> **Putting the source in the window is grounding.** It is the strongest single remedy, and 3 answers in 20 still went beyond it.
 
 #### [day3#silent-source] The hardest question is the one the source does not answer
 
@@ -310,7 +318,7 @@ Supplied log, Q01 to Q20: a scripted stand-in in this edition, not a model.
 - Five of the twenty questions have no answer in the policy; the model said "not stated" for 3
 - A test without unanswerable questions misses this failure
 
-#### [day3#sycophancy] A leading question can pull the answer away from the source
+#### [day3#sycophancy] The same fact, asked two ways
 
 *A habit from post-training*
 
@@ -323,18 +331,18 @@ Supplied log, Q01 to Q20: a scripted stand-in in this edition, not a model.
 **Warranty assistant (weak example):** Yes, that's right: the compressor is covered for 15 years.
 
 - The policy was in the window both times
-- **Sycophancy**: agreeing with what the user appears to believe (Sharma and others, 2023)
+- Sycophancy: agreeing with what the user appears to believe (Sharma and others, 2023)
 - Test by asking neutrally, then with a wrong belief, and compare
 
 #### [day3#knowledge-cutoff] The training text ends on a date; the world does not
 
 *One more limit*
 
-- The **knowledge cut-off** is the date the pretraining text ends
+- The knowledge cut-off is the date the pretraining text ends
 - Asked about later products or prices, the model continues plausibly from older text
-- The model card should state the date. If it does not, that is a finding
+- The model's documentation should state the date; if it does not, that is a finding
 
-- **At the after-sales service.** If the warranty were revised next month, a model trained on the old text would keep answering with the old terms. The current policy in the window fixes that.
+- **At the after-sales service.** If the warranty changed next month, a model trained on the old text would keep the old terms; the current policy in the window fixes that.
 
 #### [day3#check-grounding] Which answer is unsupported?
 
@@ -372,15 +380,18 @@ Ask twenty warranty questions with and without the policy in context and count u
 - Recompute a headline result as partial credit and as completed tasks
 - Write what a number supports and what it does not
 
+Course map: Day 3 of 3, session 4 of 4
+
 #### [day3#launch-claim] "Rivals the top AI models … in tool use"
 
 *A proposal reaches the after-sales service*
 
-- **From the launch announcement of Llama 3.1 405B.** The first openly available model that "rivals the top AI models" in general knowledge, steerability, math, tool use and multilingual translation. Meta, 23 July 2024. An integrator quotes it to propose an agent for the after-sales service's desk.
+- **From the launch announcement of Llama 3.1 405B.** The first openly available model that "rivals the top AI models" in general knowledge, steerability, math, tool use and multilingual translation. Meta, 23 July 2024.
 
+- An integrator quotes it to propose an agent for the service desk: the model working through tasks with tools
 - One sentence, written by the model's maker
 - Ask **what was measured, how, on what**, and does the sentence follow?
-- Three documents answer it: the announcement, the model card, an independent agent result with logs
+- Three documents answer it: the announcement, the maker's test report, an independent result with logs
 
 #### [day3#model-card] A model card says what was measured, how and on what
 
@@ -391,14 +402,14 @@ Ask twenty warranty questions with and without the policy in context and count u
 | Training data and cut-off | Publicly available online data; the pretraining data end in December 2023 |
 | Supported languages | Eight: English, German, French, Italian, Portuguese, Hindi, Spanish, Thai. Arabic is not one of them |
 | Tool use, 405B | API-Bank 92.0, BFCL 88.5, Gorilla API Bench 35.3, Nexus 58.7 |
-| How | Benchmark, number of examples shown, metric: stated for each row |
+| How | The benchmark (a published test), examples shown, metric: stated for each row |
 | Not said | Whether the test items could have been in the training text |
 
-#### [day3#three-ways] The same logs give 7.4%, 14.1% or 20.8%, depending on how a half-done task counts
+#### [day3#three-ways] How should a half-done task count?
 
-*The result of Lab 3.4*
+*Same logs, three counts*
 
-| Llama 3.1 405B on TheAgentCompany, 175 tasks | Percent |
+| Llama 3.1 405B on TheAgentCompany, 175 tasks, each graded at several checkpoints | Percent |
 | --- | --- |
 | Completed tasks: every checkpoint passed (13 of 175) | **7.4** |
 | Partial completion score: the paper's headline score | 14.1 |
@@ -406,11 +417,11 @@ Ask twenty warranty questions with and without the policy in context and count u
 
 > **Partial credit.** A task with half its checkpoints passed scores 0.25 in the paper's formula. For the desk, the task is not done.
 
-> **Against the top model.** On the same harness Claude 3.5 Sonnet completed 24.0% of the tasks.
+> **Against the top model.** On the same tasks and setup, Claude 3.5 Sonnet completed 24.0%.
 
-#### [day3#contamination] The card's benchmarks predate the cut-off; the agent benchmark does not
+#### [day3#contamination] Which of these tests could the model have seen in training?
 
-*Has the model seen the test?*
+*Dates against the cut-off*
 
 | Benchmark | Reported in | First public | Before the December 2023 cut-off? |
 | --- | --- | --- | --- |
@@ -419,16 +430,18 @@ Ask twenty warranty questions with and without the policy in context and count u
 | Gorilla API Bench | model card | 2023-05 | yes |
 | TheAgentCompany | agent result | 2024-12 | no: after the model's release |
 
-- **Benchmark contamination**: test items in the training data, Day 2's leakage at internet scale
+- Benchmark contamination: test items in the training data, Day 2's leakage at internet scale
 - A date says the test **could** have been seen, not that it was
 
-#### [day3#harness-effects] A benchmark score belongs to a model and its harness together
+#### [day3#harness-effects] A benchmark score belongs to a model and the machinery around it
 
-*The machinery around the model*
+*Same model, different scores*
 
 - **Attempts.** One run or the best of several. Retries after a failure.
 - **Help.** The tools provided, the browser, how the task is worded.
 - **Scoring.** Who grades, by what rule, with partial credit or not.
+
+Together: the harness, the program that runs and scores the tasks.
 
 > **The same model, two harnesses.** On the same 175 tasks, Claude 3.7 Sonnet completed 46 with OpenHands 0.28.1 and 54 with OpenHands-Versa (26.3% and 30.9%).
 
@@ -439,7 +452,7 @@ Ask twenty warranty questions with and without the policy in context and count u
 - **Supports.** High scores on tool-call benchmarks (BFCL 88.5). On 175 work tasks, a partial completion score of 14.1%, which the logs reproduce.
 - **Does not support.** "Rivals the top models" as an agent: 7.4% of tasks completed, against 24.0%. The after-sales service's desk: Arabic not supported, card benchmarks older than the cut-off, one harness.
 
-> **End with a request.** A run on the after-sales service's own desk tasks, in Arabic and English, scored as completed tasks, with the logs.
+> **End with a request.** A run on the service's own desk tasks, in Arabic and English, scored as completed tasks, with logs.
 
 #### [day3#check-evidence] What does the number support?
 
@@ -471,7 +484,7 @@ Recompute a published agent result from its per-task logs as partial credit and 
 
 *Day 3 · wrap-up*
 
-- **One run is one draw.** A model's behaviour is a count over many logged runs, with the settings and the seeds beside it.
+- **One run is one draw.** A behaviour is a count over many logged runs, with settings and seeds beside it.
 - **Fluent is not supported.** Grade answers against the source and count the unsupported ones before anyone relies on the model.
 - **A number supports what was measured.** Ask how it was counted, on what, with how many tries, and whether the model had seen the test.
 
@@ -479,4 +492,4 @@ Recompute a published agent result from its per-task logs as partial credit and 
 
 *Next*
 
-A new dataset from the retailer's installation service, one language model, a public repository whose README reports measured results, and ten minutes in which you rerun one experiment. The brief is in labs/capstone.
+A new dataset from the retailer's installation service, one language model, a public repository with measured results, and a ten-minute defence. The brief is in labs/capstone.
