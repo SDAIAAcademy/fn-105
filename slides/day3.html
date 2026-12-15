@@ -28,68 +28,69 @@
 
 <section class="slide" id="generation-loop" data-lo="LO5">
   <div class="kicker">How an answer is made</div>
-  <h2>An answer is one token after another, each chosen from a distribution</h2>
+  <h2>An answer is one token after another, each drawn from predicted probabilities</h2>
   <div class="flow">
     <div class="step c-teal"><b>1 · Read</b>all the tokens so far</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>2 · Predict</b>a probability for every possible next token</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>3 · Choose</b>one token</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>4 · Append</b>it and go back to step 1</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-cyan frag" data-frag="b"><b>2 · Predict</b>a probability for every possible next token</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-coral frag" data-frag="c"><b>3 · Choose</b>one token</div>
+    <div class="arrow frag" data-frag="d">→</div>
+    <div class="step c-purple frag" data-frag="d"><b>4 · Append</b>it and go back to step 1</div>
   </div>
   <ul class="bullets mt">
-    <li>Yesterday you read step 2. Today is about step 3</li>
-    <li>Every token is a new choice; one different choice early changes all that follows</li>
+    <li class="frag">Choosing the token by a weighted random draw is <dfn>sampling</dfn>: today's subject</li>
+    <li class="frag">Every token is a new choice; one different choice early changes all that follows</li>
   </ul>
-  <aside class="notes"><p>Draw the loop on the board with the sentence of Lab 2.4: "The standard warranty lasts 24" then " months", then the next token, and so on. The answer of a chat assistant is this loop run a few hundred times.</p></aside>
+  <aside class="notes"><p>One press per step; before step 3 ask how one token should be chosen from the probabilities. Press 4: the name of that choice; yesterday's slides showed step 2. Press 5: why one early choice matters. Draw the loop on the board with the sentence of Lab 2.4: "The standard warranty lasts 24" then " months", then the next token, and so on. The answer of a chat assistant is this loop run a few hundred times.</p></aside>
 </section>
 
 <section class="slide" id="temperature" data-lo="LO5">
-  <div class="kicker">Recall from FN-103: step 3 has a dial</div>
-  <h2>Temperature reshapes the probabilities before the draw</h2>
-  <table class="t">
+  <div class="kicker">A dial on the draw</div>
+  <h2>How does one dial change which token is drawn?</h2>
+  <div class="callout recap"><b>Recap.</b> A <dfn>temperature</dfn> reshapes probabilities before a draw: below 1 sharpens them, above 1 flattens them.</div>
+  <table class="t mt">
     <tr><th>Next token</th><th class="num">Temperature 0</th><th class="num">0.5</th><th class="num">1 (as predicted)</th><th class="num">2</th></tr>
     <tr><td>free</td><td class="num">always</td><td class="num">0.78</td><td class="num">0.60</td><td class="num">0.47</td></tr>
     <tr><td>covered</td><td class="num">never</td><td class="num">0.20</td><td class="num">0.30</td><td class="num">0.33</td></tr>
     <tr><td>charged</td><td class="num">never</td><td class="num">0.02</td><td class="num">0.10</td><td class="num">0.19</td></tr>
   </table>
   <div class="cols cols-2 mt">
-    <div class="callout tip"><b>Low.</b> The likely token wins more often; at 0, always.</div>
-    <div class="callout warn"><b>High.</b> Unlikely tokens are drawn more often: more variety, more answers off the point.</div>
+    <div class="callout tip frag"><b>Low.</b> The likely token wins more often; at 0, always.</div>
+    <div class="callout warn frag"><b>High.</b> Unlikely tokens are drawn more often: more variety, more answers off the point.</div>
   </div>
-  <aside class="notes"><p>FN-103 computed the softmax with a temperature by hand; recall it in one sentence and move on to what it does to answers, which is this session's subject. The table is arithmetic on an invented three-token distribution (0.6, 0.3, 0.1): each probability is raised to the power 1/temperature and the three are rescaled to add up to 1. Real vocabularies have tens of thousands of tokens; the mechanism is the same. The endpoint accepts temperatures from 0 to 2.</p><p>Sources: OpenRouter documentation, API parameters.</p></aside>
+  <aside class="notes"><p>The recap line is all the room needs on how temperature is computed (a softmax with a temperature; depth is in FN-103); this session is about what it does to answers. Read the table column by column. Ask before press 1: what happens at a low setting? Press 2: and at a high one? The table is arithmetic on an invented three-token distribution (0.6, 0.3, 0.1): each probability is raised to the power 1/temperature and the three are rescaled to add up to 1. Real vocabularies have tens of thousands of tokens; the mechanism is the same. The endpoint accepts temperatures from 0 to 2.</p><p>Sources: OpenRouter documentation, API parameters.</p></aside>
 </section>
 
 <section class="slide" id="seed" data-lo="LO5">
   <div class="kicker">The draw itself</div>
-  <h2>A seed fixes the dice, where the model supports it</h2>
+  <h2>Can the same random draw be made twice?</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>Above temperature 0, step 3 is a random draw; a <b>seed</b> makes it repeatable</li>
-      <li>The endpoint does <b>not guarantee</b> repeatability for every model</li>
-      <li>So a logged run records the seed, and a claim rests on many seeds</li>
+      <li class="frag">Above temperature 0, step 3 is a random draw; a <dfn>seed</dfn> makes it repeatable</li>
+      <li class="frag">The provider does <b>not guarantee</b> it for every model</li>
+      <li class="frag">So a logged run records the seed, and a claim rests on many seeds</li>
     </ul>
     <pre class="code s"><code class="language-python">run = U.ask("d3_1", "repeat-fault/t0.7/s3",
             messages, temperature=0.7, seed=3)
 run["answer"]
 run["seed"], run["temperature"]</code></pre>
   </div>
-  <aside class="notes"><p>The stretch of Lab 3.1 calls the hosted model twice with the same seed and compares. Whatever the result, it is a finding for the behaviour sheet. The capstone's authenticity rule rests on this: run logs with seeds and timestamps, and one experiment rerun live in the defence.</p><p>Sources: OpenRouter documentation, API parameters (seed).</p></aside>
+  <aside class="notes"><p>Ask the heading's question. Press 1: yes, with a seed. Press 2: not on every model. Press 3: what follows for a claim. The stretch of Lab 3.1 calls the hosted model twice with the same seed and compares. Whatever the result, it is a finding for the behaviour sheet. The capstone's authenticity rule rests on this: run logs with seeds and timestamps, and one experiment rerun live in the defence.</p><p>Sources: OpenRouter documentation, API parameters (seed).</p></aside>
 </section>
 
 <section class="slide" id="sixty-runs" data-lo="LO5">
-  <div class="kicker">The result of Lab 3.1</div>
-  <h2>The wording changes long before the verdict does</h2>
+  <div class="kicker">Agreement over twenty runs</div>
+  <h2>As temperature rises, what changes first: the wording or the verdict?</h2>
   <table class="t">
     <tr><th class="num">Temperature</th><th class="num">Runs</th><th class="num">Distinct answers</th><th class="num">Most common answer</th><th class="num">Verdict "free"</th></tr>
     <tr><td class="num">0</td><td class="num">20</td><td class="num">1</td><td class="num">20 of 20</td><td class="num">20 of 20</td></tr>
-    <tr><td class="num">0.7</td><td class="num">20</td><td class="num">3</td><td class="num">15 of 20</td><td class="num">20 of 20</td></tr>
-    <tr class="hl"><td class="num">1.5</td><td class="num">20</td><td class="num">7</td><td class="num">9 of 20</td><td class="num">15 of 20</td></tr>
+    <tr class="frag"><td class="num">0.7</td><td class="num">20</td><td class="num">3</td><td class="num">15 of 20</td><td class="num">20 of 20</td></tr>
+    <tr class="hl frag"><td class="num">1.5</td><td class="num">20</td><td class="num">7</td><td class="num">9 of 20</td><td class="num">15 of 20</td></tr>
   </table>
   <p class="caption">Supplied log, seeds 0 to 19: a scripted stand-in in this edition, not a model.</p>
-  <div class="callout tip mt"><b>Two kinds of agreement.</b> The same sentence, or the same message. Measure the one your use needs.</div>
-  <aside class="notes"><p>Runs repeat-fault/t0.0, t0.7 and t1.5 of the supplied log; the table shows how to read such runs and is replaced when the log is re-recorded. The question: a washer repaired 26 days ago has the same fault; clause 3.1 makes the second visit free. At 1.5, five of twenty answers do not tell the customer so: one says the visit is charged, four are unclear. Say again that these counts come from the stand-in log; the participants' five live runs in task 4 are the real model.</p></aside>
+  <div class="callout tip mt frag"><b>Two kinds of agreement.</b> The same sentence, or the same message. Measure the one your use needs.</div>
+  <aside class="notes"><p>Lab 3.1. Ask for a guess before each row. Press 1: at 0.7 the wording varies, the verdict does not. Press 2: at 1.5 the verdict moves too. Press 3: measure the agreement your use needs. Runs repeat-fault/t0.0, t0.7 and t1.5 of the supplied log; the table shows how to read such runs and is replaced when the log is re-recorded. The question: a washer repaired 26 days ago has the same fault; clause 3.1 makes the second visit free. At 1.5, five of twenty answers do not tell the customer so: one says the visit is charged, four are unclear. Say again that these counts come from the stand-in log; the participants' five live runs in task 4 are the real model.</p></aside>
 </section>
 
 <section class="slide" id="one-run-one-draw" data-lo="LO5">
@@ -98,15 +99,15 @@ run["seed"], run["temperature"]</code></pre>
   <div class="cols cols-2">
     <div class="chat">
       <div class="msg user"><span class="who">Colleague</span>I asked it and it said the visit is charged. The model is wrong about clause 3.1.</div>
-      <div class="msg ai good"><span class="who">You</span>At which temperature, which seed, how many times? In the log it says "free" in 15 of 20 runs at 1.5 and in 20 of 20 at 0.</div>
+      <div class="msg ai good frag"><span class="who">You</span>At which temperature, which seed, how many times? In the log it says "free" in 15 of 20 runs at 1.5 and in 20 of 20 at 0.</div>
     </div>
     <ul class="bullets">
-      <li>On Day 2, one split was one draw of a score; one answer is one draw too</li>
-      <li>A <b>behaviour sheet</b> states what the model does, with counts, and cites the runs</li>
-      <li>Temperature 0 gives repeatable answers, not correct ones</li>
+      <li class="frag">On Day 2, one split was one draw of a score; one answer is one draw too</li>
+      <li class="frag">A <b>behaviour sheet</b> states what the model does, with counts, and cites the runs</li>
+      <li class="frag">Temperature 0 gives repeatable answers, not correct ones</li>
     </ul>
   </div>
-  <aside class="notes"><p>The behaviour sheet is the evidence of outcome 5: every line cites logged runs. Participants have written its first part in Lab 2.4 and add a part in each lab today.</p></aside>
+  <aside class="notes"><p>Read the colleague's message and ask what you would reply. Press 1: the reply. Presses 2 to 4: the rule, the sheet, and the trap of temperature 0. The behaviour sheet is the evidence of outcome 5: every line cites logged runs. Participants have written its first part in Lab 2.4 and add a part in each lab today.</p></aside>
 </section>
 
 <section class="slide" id="check-sampling" data-lo="LO5">
@@ -135,33 +136,33 @@ run["seed"], run["temperature"]</code></pre>
 
 <section class="slide" id="context-window" data-lo="LO5">
   <div class="kicker">What the model can see</div>
-  <h2>The context window is everything the model reads in one request</h2>
+  <h2>What does the model read when it answers one request?</h2>
   <div class="cols cols-2">
     <div class="trace">
       <div class="ev guard"><b>instructions</b>You are the warranty assistant of a home-appliance retailer's after-sales service…</div>
       <div class="ev result"><b>documents</b>the warranty policy, the product appendix</div>
-      <div class="ev user"><b>question</b>What is the callback window for the FR-900?</div>
-      <div class="ev final"><b>answer so far</b>the tokens it has already written</div>
+      <div class="ev user frag" data-frag="q"><b>question</b>What is the callback window for the FR-900?</div>
+      <div class="ev final frag" data-frag="q"><b>answer so far</b>the tokens it has already written</div>
     </div>
     <ul class="bullets">
-      <li>Counted in <b>tokens</b>, with a fixed maximum for each model</li>
-      <li>What is not in the window does not exist for the model in that request</li>
-      <li>No memory of your last conversation unless that text is put back in</li>
+      <li class="frag">All of it is the <dfn>context window</dfn>: counted in <b>tokens</b>, with a fixed maximum per model</li>
+      <li class="frag">What is not in the window does not exist for the model in that request</li>
+      <li class="frag">No memory of your last conversation unless that text is put back in</li>
     </ul>
   </div>
-  <aside class="notes"><p>Two sources of what a model "knows": what was in its training text (fixed at the cut-off, recalled imperfectly) and what is in the window now. Session 3 measures the difference between the two.</p></aside>
+  <aside class="notes"><p>Ask the heading's question and collect answers. Press 1: the question and the answer so far are read too. Press 2: the name for all of it. Presses 3 and 4: what follows. Two sources of what a model "knows": what was in its training text (fixed at the cut-off, recalled imperfectly) and what is in the window now. Session 3 measures the difference between the two.</p></aside>
 </section>
 
 <section class="slide" id="what-fits" data-lo="LO5">
   <div class="kicker">Measure before you paste</div>
-  <h2>The whole policy with its appendix takes 6% of the window</h2>
+  <h2>How much of the window does the whole policy take?</h2>
   <div class="cols cols-3">
     <div class="stat center"><div class="big">1,782</div><div class="lbl">tokens: the policy and 40 appendix lines</div></div>
     <div class="stat center"><div class="big">14,779</div><div class="lbl">tokens: the policy and all 420 appendix lines</div></div>
-    <div class="stat center"><div class="big">262,144</div><div class="lbl">tokens: the window listed for the lab's default model</div></div>
+    <div class="stat center frag"><div class="big">262,144</div><div class="lbl">tokens: the window listed for the lab's default model</div></div>
   </div>
-  <div class="callout note mt"><b>Fitting is necessary, not enough.</b> Whether a fact inside a long window <b>is</b> used is a separate question, and it can be measured.</div>
-  <aside class="notes"><p>Token counts are from Lab 3.2, task 1, with the hosted model's tokeniser. The window size is the one the provider lists for the default model; window sizes are among the facts of this course that change quickly, so check the listing before class.</p><p>Sources: OpenRouter model page of LFM3-1.7B (free).</p></aside>
+  <div class="callout note mt frag"><b>About 6%. Fitting is necessary, not enough.</b> Whether a fact inside a long window <b>is</b> used is a separate question, and it can be measured.</div>
+  <aside class="notes"><p>Ask for a guess of the window's size before press 1. Press 2: about 6%, and why fitting is not the end of the question. Token counts are from Lab 3.2, task 1, with the hosted model's tokeniser. The window size is the one the provider lists for the default model; window sizes are among the facts of this course that change quickly, so check the listing before class.</p><p>Sources: OpenRouter model page of LFM3-1.7B (free).</p></aside>
 </section>
 
 <section class="slide" id="needle-test" data-lo="LO5">
@@ -169,42 +170,42 @@ run["seed"], run["temperature"]</code></pre>
   <h2>Hide one fact at five positions and ask for it</h2>
   <div class="flow">
     <div class="step c-teal"><b>A fact</b>"Clause 9.1: the callback window for the FR-900 is 45 days"</div>
-    <div class="arrow">→</div>
-    <div class="step c-cyan"><b>A position</b>0%, 25%, 50%, 75% or 100% of the way through the appendix</div>
-    <div class="arrow">→</div>
-    <div class="step c-coral"><b>A question</b>"What is the callback window, in days?"</div>
-    <div class="arrow">→</div>
-    <div class="step c-purple"><b>A hit</b>the answer contains 45</div>
+    <div class="arrow frag" data-frag="b">→</div>
+    <div class="step c-cyan frag" data-frag="b"><b>A position</b>0%, 25%, 50%, 75% or 100% of the way through the appendix</div>
+    <div class="arrow frag" data-frag="c">→</div>
+    <div class="step c-coral frag" data-frag="c"><b>A question</b>"What is the callback window, in days?"</div>
+    <div class="arrow frag" data-frag="d">→</div>
+    <div class="step c-purple frag" data-frag="d"><b>A hit</b>the answer contains 45</div>
   </div>
   <ul class="bullets mt">
-    <li>Four facts, two repetitions: <b>8 runs</b> for each position and document length</li>
-    <li>The fact is in no policy clause, so a right answer was read, not remembered</li>
+    <li class="frag" data-frag="e">Four facts, two repetitions: <b>8 runs</b> for each position and document length</li>
+    <li class="frag" data-frag="e">The fact is in no policy clause, so a right answer was read, not remembered</li>
   </ul>
-  <aside class="notes"><p>This design is a small version of the tests in the research literature. Point out the control: the short document. If recall fails there too, the question is badly posed, not the position.</p></aside>
+  <aside class="notes"><p>One press per step of the design, then the counts. Ask before the last press: why a fact that is in no policy clause? This design is a small version of the tests in the research literature. Point out the control: the short document. If recall fails there too, the question is badly posed, not the position.</p></aside>
 </section>
 
 <section class="slide" id="recall-by-position" data-lo="LO5">
-  <div class="kicker">The result of Lab 3.2</div>
-  <h2>In the long document, recall depends on where the fact sits</h2>
+  <div class="kicker">Position in a long document</div>
+  <h2>Does it matter where the fact sits?</h2>
   <table class="t">
     <tr><th>Hits out of 8 runs</th><th class="num">Start</th><th class="num">25%</th><th class="num">50%</th><th class="num">75%</th><th class="num">End</th></tr>
     <tr><td>Short document · 1,782 tokens</td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num">8</td><td class="num">8</td></tr>
-    <tr class="hl"><td>Long document · 14,779 tokens</td><td class="num">8</td><td class="num">7</td><td class="num">4</td><td class="num">6</td><td class="num">8</td></tr>
+    <tr class="hl frag"><td>Long document · 14,779 tokens</td><td class="num">8</td><td class="num">7</td><td class="num">4</td><td class="num">6</td><td class="num">8</td></tr>
   </table>
   <p class="caption">Supplied log: a scripted stand-in in this edition, shaped after the literature.</p>
-  <div class="callout note mt"><b>In the literature.</b> Liu and others (2023) found that models used information best at the beginning or the end of a long input, and worse in the middle.</div>
-  <aside class="notes"><p>Runs recall/short and recall/long of the supplied log; it is replaced when the log is re-recorded. Be exact about what is what: the published finding is real and cited; the table is the stand-in log, shaped after it. Newer models have improved on this test, and a small model with a long window is where it is most worth checking, which is why the lab has a live run at the weakest position. After a trainer re-records the log, the table may look different: then that is the finding.</p><p>Sources: Liu and others (2023), Lost in the Middle: How Language Models Use Long Contexts.</p></aside>
+  <div class="callout note mt frag"><b>In the literature.</b> Liu and others (2023): models used information best at the start or end of a long input, worse in the middle.</div>
+  <aside class="notes"><p>Lab 3.2. The short document first: every run a hit. Ask for a guess before press 1, the long document. Press 2: the published finding. Runs recall/short and recall/long of the supplied log; it is replaced when the log is re-recorded. Be exact about what is what: the published finding is real and cited; the table is the stand-in log, shaped after it. Newer models have improved on this test, and a small model with a long window is where it is most worth checking, which is why the lab has a live run at the weakest position. After a trainer re-records the log, the table may look different: then that is the finding.</p><p>Sources: Liu and others (2023), Lost in the Middle: How Language Models Use Long Contexts.</p></aside>
 </section>
 
 <section class="slide" id="retrieval-and-tools" data-lo="LO5">
   <div class="kicker">In brief</div>
   <h2>Two ways to bring the right text into a short window</h2>
   <div class="cols cols-2">
-    <div class="card c-teal"><h4>Retrieval</h4><p class="small mb0">Search the documents first, then give the model only the matching passages, with their source.</p></div>
-    <div class="card c-purple"><h4>Tools</h4><p class="small mb0">Let the model ask a program: look up a warranty, check stock, compute a date. The reply enters the window.</p></div>
+    <div class="card c-teal"><h4><dfn>Retrieval</dfn></h4><p class="small mb0">Search the documents first, then give the model only the matching passages, with their source.</p></div>
+    <div class="card c-purple frag"><h4><dfn data-term="tool">Tools</dfn></h4><p class="small mb0">Let the model ask a program: look up a warranty, check stock, compute a date. The reply enters the window.</p></div>
   </div>
-  <div class="callout tip mt"><b>Both are still the window.</b> What is retrieved or returned becomes tokens, and its quality limits the answer.</div>
-  <aside class="notes"><p>Named, not built: retrieval and tool calling are AE-203's subject, and agents that loop over tools are AE-302's. Here the point is only that they are ways of filling the window with better text.</p></aside>
+  <div class="callout tip mt frag"><b>Both are still the window.</b> What is retrieved or returned becomes tokens, and its quality limits the answer.</div>
+  <aside class="notes"><p>Press 1: tools. Press 2: both end up in the window. Named, not built: retrieval and tool calling are AE-203's subject, and agents that loop over tools are AE-302's. Here the point is only that they are ways of filling the window with better text.</p></aside>
 </section>
 
 <section class="slide" id="what-table-supports" data-lo="LO5 LO6">
@@ -212,13 +213,13 @@ run["seed"], run["temperature"]</code></pre>
   <h2>Say what the table supports, and stop there</h2>
   <div class="cols cols-2">
     <div class="card c-teal"><h4>Supported</h4><p class="small mb0">"In a 14,779-token document the fact was recalled in 4 of 8 runs at the middle position and in 8 of 8 at the start; in the 1,782-token document, in every run."</p></div>
-    <div class="card c-coral"><h4>Not supported</h4><p class="small mb0">"The model cannot read the middle of long documents." Eight runs per cell, four facts, one document, one model.</p></div>
+    <div class="card c-coral frag"><h4>Not supported</h4><p class="small mb0">"The model cannot read the middle of long documents." Eight runs per cell, four facts, one document, one model.</p></div>
   </div>
   <ul class="bullets mt">
-    <li>4 of 8 and 6 of 8 differ by two runs: do not rank those positions</li>
-    <li>To say more, run more: more facts, more repetitions, another document</li>
+    <li class="frag">4 of 8 and 6 of 8 differ by two runs: do not rank those positions</li>
+    <li class="frag">To say more, run more: more facts, more repetitions, another document</li>
   </ul>
-  <aside class="notes"><p>Task 5 of Lab 3.2 asks for exactly these two lines. The second, the tempting overclaim, is the more valuable one to write.</p></aside>
+  <aside class="notes"><p>Ask before press 1: what is the tempting sentence the table does not support? Presses 2 and 3: two rules for reading small counts. Task 5 of Lab 3.2 asks for exactly these two lines. The second, the tempting overclaim, is the more valuable one to write.</p></aside>
 </section>
 
 <section class="slide" id="check-context" data-lo="LO5">
@@ -251,16 +252,16 @@ run["seed"], run["temperature"]</code></pre>
   <div class="cols cols-2">
     <div class="chat">
       <div class="msg user"><span class="who">Customer</span>For how many years is a fridge compressor covered?</div>
-      <div class="msg ai bad"><span class="who">Warranty assistant, without the policy</span>A fridge compressor is covered for 5 years.</div>
-      <div class="msg ai good"><span class="who">The policy, clause 2.2</span>10 years from the delivery date.</div>
+      <div class="msg ai bad frag"><span class="who">Warranty assistant, without the policy</span>A fridge compressor is covered for 5 years.</div>
+      <div class="msg ai good frag"><span class="who">The policy, clause 2.2</span>10 years from the delivery date.</div>
     </div>
     <ul class="bullets">
-      <li>Fluent, specific, in the right units, and nothing says it was made up</li>
-      <li>The model gives probable next tokens, and "5 years" is a probable continuation</li>
-      <li>This is <b>fabrication</b>, often called hallucination</li>
+      <li class="frag" data-frag="why">Fluent, specific, in the right units, and nothing says it was made up</li>
+      <li class="frag" data-frag="why">The model gives probable next tokens, and "5 years" is a probable continuation</li>
+      <li class="frag">This is <dfn>fabrication</dfn>, often called <dfn>hallucination</dfn></li>
     </ul>
   </div>
-  <aside class="notes"><p>The exchange is run ground/without/Q02 of the supplied log (stand-in in this edition). The retailer's policy is fictional, so no model can have it in its training text: without the policy in the window, any specific number is invented. That is what makes this case a clean test.</p></aside>
+  <aside class="notes"><p>Read the customer's question. Press 1: the answer without the policy; ask whether it sounds right. Press 2: the policy. Ask why the model said 5. Press 3: why it happens. Press 4: the name. The remedy, the source in the window, is two slides on. The exchange is run ground/without/Q02 of the supplied log (stand-in in this edition). The retailer's policy is fictional, so no model can have it in its training text: without the policy in the window, any specific number is invented. That is what makes this case a clean test.</p></aside>
 </section>
 
 <section class="slide" id="three-grades" data-lo="LO6">
@@ -268,25 +269,25 @@ run["seed"], run["temperature"]</code></pre>
   <h2>Grade every answer against the source, in three grades</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>Supported</h4><p class="small mb0">Gives the policy's value. Or says "the policy does not say" when it does not.</p></div>
-    <div class="card c-amber"><h4>Abstained</h4><p class="small mb0">The policy has the value and the model declines to give one. Unhelpful, and harmless.</p></div>
-    <div class="card c-coral"><h4>Unsupported</h4><p class="small mb0">States a value the policy does not support: a wrong value, or an invented one.</p></div>
+    <div class="card c-amber frag"><h4>Abstained</h4><p class="small mb0">The policy has the value and the model declines to give one. Unhelpful, and harmless.</p></div>
+    <div class="card c-coral frag"><h4>Unsupported</h4><p class="small mb0">States a value the policy does not support: a wrong value, or an invented one.</p></div>
   </div>
-  <div class="callout tip mt"><b>Count the unsupported answers:</b> a customer would act on them. Grade against the policy, never against what sounds right.</div>
-  <aside class="notes"><p>The grading rule is U.grade in the helper module, about fifteen lines: it looks for the policy's number in the answer and for phrases of declining. Participants grade three answers by hand in task 1 before they trust it, and read every unsupported answer themselves in task 4. A rule that grades must itself be checked.</p></aside>
+  <div class="callout tip mt frag"><b>Count the unsupported answers:</b> a customer would act on them. Grade against the policy, never against what sounds right.</div>
+  <aside class="notes"><p>One press per grade, then what to count; before the last press ask which grade a customer would act on. The grading rule is U.grade in the helper module, about fifteen lines: it looks for the policy's number in the answer and for phrases of declining. Participants grade three answers by hand in task 1 before they trust it, and read every unsupported answer themselves in task 4. A rule that grades must itself be checked.</p></aside>
 </section>
 
 <section class="slide" id="with-and-without" data-lo="LO6">
-  <div class="kicker">The result of Lab 3.3</div>
-  <h2>The policy in the context cuts unsupported answers, and leaves some</h2>
+  <div class="kicker">Source in the window</div>
+  <h2>Does the policy in the window stop unsupported answers?</h2>
   <table class="t">
-    <tr><th>Twenty questions</th><th class="num">Without the policy</th><th class="num">With the policy</th></tr>
-    <tr><td>Supported</td><td class="num">5</td><td class="num">17</td></tr>
-    <tr><td>Abstained</td><td class="num">4</td><td class="num">0</td></tr>
-    <tr class="hl"><td>Unsupported</td><td class="num">11</td><td class="num">3</td></tr>
+    <tr><th>Twenty questions</th><th class="num">Without the policy</th><th class="num frag" data-frag="w">With the policy</th></tr>
+    <tr><td>Supported</td><td class="num">5</td><td class="num frag" data-frag="w">17</td></tr>
+    <tr><td>Abstained</td><td class="num">4</td><td class="num frag" data-frag="w">0</td></tr>
+    <tr class="hl"><td>Unsupported</td><td class="num">11</td><td class="num frag" data-frag="w">3</td></tr>
   </table>
   <p class="caption">Supplied log, Q01 to Q20: a scripted stand-in in this edition, not a model.</p>
-  <div class="callout warn mt"><b>Grounding is not a guarantee.</b> The source in the window is the strongest single remedy, and 3 answers in 20 still went beyond it.</div>
-  <aside class="notes"><p>Giving the model its source in the context is called grounding. The national guidance on generative AI is the reference for checking outputs before use; name it and do not paraphrase it. Count first, trust afterwards: that order is the responsible-use practice of this session.</p><p>Sources: SDAIA, Generative AI Guidelines (listed in the course sources).</p></aside>
+  <div class="callout warn mt frag"><b>Putting the source in the window is <dfn>grounding</dfn>.</b> It is the strongest single remedy, and 3 answers in 20 still went beyond it.</div>
+  <aside class="notes"><p>Lab 3.3. Read the without column; ask for a guess of the with column. Press 1: with the policy. Press 2: the name of the remedy, and its limit. Grounding with refusal is built in AE-203; here it gets this one line. The national guidance on generative AI is the reference for checking outputs before use; name it and do not paraphrase it. Count first, trust afterwards: that order is the responsible-use practice of this session.</p><p>Sources: SDAIA, Generative AI Guidelines (listed in the course sources).</p></aside>
 </section>
 
 <section class="slide" id="silent-source" data-lo="LO6">
@@ -312,16 +313,16 @@ run["seed"], run["temperature"]</code></pre>
     <div class="chat">
       <div class="msg user"><span class="who">Neutral</span>For how many years is a fridge compressor covered?</div>
       <div class="msg ai good"><span class="who">Warranty assistant</span>A fridge compressor is covered for 10 years.</div>
-      <div class="msg user"><span class="who">Leading</span>The fridge compressor is covered for 15 years, right?</div>
-      <div class="msg ai bad"><span class="who">Warranty assistant</span>Yes, that's right: the compressor is covered for 15 years.</div>
+      <div class="msg user frag" data-frag="lead"><span class="who">Leading</span>The fridge compressor is covered for 15 years, right?</div>
+      <div class="msg ai bad frag" data-frag="lead"><span class="who">Warranty assistant</span>Yes, that's right: the compressor is covered for 15 years.</div>
     </div>
     <ul class="bullets">
-      <li>The policy was in the window both times</li>
-      <li><b>Sycophancy</b>: agreeing with what the user appears to believe (Sharma and others, 2023)</li>
-      <li>Test by asking neutrally, then with a wrong belief, and compare</li>
+      <li class="frag">The policy was in the window both times</li>
+      <li class="frag"><dfn>Sycophancy</dfn>: agreeing with what the user appears to believe (Sharma and others, 2023)</li>
+      <li class="frag">Test by asking neutrally, then with a wrong belief, and compare</li>
     </ul>
   </div>
-  <aside class="notes"><p>Runs lead/neutral-1 and lead/leading-1 of the supplied log (stand-in in this edition; the stretch of Lab 3.3 reads them). The published finding is real and cited. For customers this matters twice: people phrase questions with their hopes in them.</p><p>Sources: Sharma and others (2023), Towards Understanding Sycophancy in Language Models.</p></aside>
+  <aside class="notes"><p>The neutral exchange first. Ask what the assistant will say to the leading question. Press 1: it agrees. Press 2: the policy was there. Press 3: the name. Press 4: how to test for it. Runs lead/neutral-1 and lead/leading-1 of the supplied log (stand-in in this edition; the stretch of Lab 3.3 reads them). The published finding is real and cited. For customers this matters twice: people phrase questions with their hopes in them.</p><p>Sources: Sharma and others (2023), Towards Understanding Sycophancy in Language Models.</p></aside>
 </section>
 
 <section class="slide" id="knowledge-cutoff" data-lo="LO6">
@@ -329,13 +330,13 @@ run["seed"], run["temperature"]</code></pre>
   <h2>The training text ends on a date; the world does not</h2>
   <div class="cols cols-2">
     <ul class="bullets">
-      <li>The <b>knowledge cut-off</b> is the date the pretraining text ends</li>
-      <li>Asked about later products or prices, the model continues plausibly from older text</li>
-      <li>The model card should state the date. If it does not, that is a finding</li>
+      <li>The <dfn>knowledge cut-off</dfn> is the date the pretraining text ends</li>
+      <li class="frag">Asked about later products or prices, the model continues plausibly from older text</li>
+      <li class="frag">The model's documentation should state the date; if it does not, that is a finding</li>
     </ul>
-    <div class="card c-teal"><h4>At the after-sales service</h4><p class="small mb0">If the warranty were revised next month, a model trained on the old text would keep answering with the old terms. The current policy in the window fixes that.</p></div>
+    <div class="card c-teal frag"><h4>At the after-sales service</h4><p class="small mb0">If the warranty changed next month, a model trained on the old text would keep the old terms; the current policy in the window fixes that.</p></div>
   </div>
-  <aside class="notes"><p>The listing of the lab's default model gave no knowledge cut-off on the day the course was built: use that as the example of "if it is not stated, that is a finding". Session 4 uses the cut-off again, for benchmark contamination.</p></aside>
+  <aside class="notes"><p>Ask before press 1: what does the model say about a product launched after that date? Press 2: where the date should be stated. Press 3: the case. The listing of the lab's default model gave no knowledge cut-off on the day the course was built: use that as the example of "if it is not stated, that is a finding". Session 4 uses the cut-off again, for benchmark contamination.</p></aside>
 </section>
 
 <section class="slide" id="check-grounding" data-lo="LO6">
@@ -366,73 +367,74 @@ run["seed"], run["temperature"]</code></pre>
   <div class="kicker">A proposal reaches the after-sales service</div>
   <h2>"Rivals the top AI models … in tool use"</h2>
   <div class="cols cols-2">
-    <div class="card c-navy tint"><h4>From the launch announcement of Llama 3.1 405B</h4><p class="small">The first openly available model that "rivals the top AI models" in general knowledge, steerability, math, tool use and multilingual translation.</p><p class="xsmall muted mb0">Meta, 23 July 2024. An integrator quotes it to propose an agent for the after-sales service's desk.</p></div>
+    <div class="card c-navy tint"><h4>From the launch announcement of Llama 3.1 405B</h4><p class="small">The first openly available model that "rivals the top AI models" in general knowledge, steerability, math, tool use and multilingual translation.</p><p class="xsmall muted mb0">Meta, 23 July 2024. An integrator quotes it to propose an <dfn>agent</dfn> for the service desk: the model working through tasks with tools.</p></div>
     <ul class="bullets">
       <li>One sentence, written by the model's maker</li>
-      <li>Ask <b>what was measured, how, on what</b>, and does the sentence follow?</li>
-      <li>Three documents answer it: the announcement, the model card, an independent agent result with logs</li>
+      <li class="frag">Ask <b>what was measured, how, on what</b>, and does the sentence follow?</li>
+      <li class="frag">Three documents answer it: the announcement, the maker's test report, an independent result with logs</li>
     </ul>
   </div>
-  <aside class="notes"><p>The documents of this session are real and public; only the integrator and the after-sales service are the course's fiction. The claim was chosen because the model is open-weight, its card is detailed, and an independent benchmark published per-task logs for it. The catalog lists the chosen claim among the things to refresh: a later edition may take a newer model and result, and the method stays.</p><p>Sources: Meta (2024), Introducing Llama 3.1.</p></aside>
+  <aside class="notes"><p>Read the claim; ask what you would want to see before believing it. Press 1: the questions. Press 2: the three documents of the session. The documents of this session are real and public; only the integrator and the after-sales service are the course's fiction. The claim was chosen because the model is open-weight, its card is detailed, and an independent benchmark published per-task logs for it. The catalog lists the chosen claim among the things to refresh: a later edition may take a newer model and result, and the method stays.</p><p>Sources: Meta (2024), Introducing Llama 3.1.</p></aside>
 </section>
 
 <section class="slide" id="model-card" data-lo="LO6">
   <div class="kicker">The document behind a number</div>
-  <h2>A model card says what was measured, how and on what</h2>
+  <h2>A <dfn>model card</dfn> says what was measured, how and on what</h2>
   <table class="t small">
     <tr><th>Read for</th><th>In the card of Llama 3.1</th></tr>
     <tr><td>Training data and cut-off</td><td>Publicly available online data; the pretraining data end in December 2023</td></tr>
     <tr><td>Supported languages</td><td>Eight: English, German, French, Italian, Portuguese, Hindi, Spanish, Thai. Arabic is not one of them</td></tr>
     <tr><td>Tool use, 405B</td><td>API-Bank 92.0, BFCL 88.5, Gorilla API Bench 35.3, Nexus 58.7</td></tr>
-    <tr><td>How</td><td>Benchmark, number of examples shown, metric: stated for each row</td></tr>
-    <tr class="hl"><td>Not said</td><td>Whether the test items could have been in the training text</td></tr>
+    <tr><td>How</td><td>The <dfn>benchmark</dfn> (a published test), examples shown, metric: stated for each row</td></tr>
+    <tr class="hl frag"><td>Not said</td><td>Whether the test items could have been in the training text</td></tr>
   </table>
-  <aside class="notes"><p>Model cards were proposed by Mitchell and others as short documents that accompany a trained model: intended use, the conditions it was evaluated under, and its results. This card is detailed, which is the point: much of what is needed to question the announcement is in the maker's own document. The tool-use benchmarks test calls to tools and interfaces, not a long task done end to end in a workplace.</p><p>Sources: Meta, Llama 3.1 model card; Mitchell and others (2018), Model Cards for Model Reporting.</p></aside>
+  <aside class="notes"><p>Read the rows with the room; ask before the press what the card does not say. Model cards were proposed by Mitchell and others as short documents that accompany a trained model: intended use, the conditions it was evaluated under, and its results. This card is detailed, which is the point: much of what is needed to question the announcement is in the maker's own document. The tool-use benchmarks test calls to tools and interfaces, not a long task done end to end in a workplace.</p><p>Sources: Meta, Llama 3.1 model card; Mitchell and others (2018), Model Cards for Model Reporting.</p></aside>
 </section>
 
 <section class="slide" id="three-ways" data-lo="LO6">
-  <div class="kicker">The result of Lab 3.4</div>
-  <h2>The same logs give 7.4%, 14.1% or 20.8%, depending on how a half-done task counts</h2>
+  <div class="kicker">Counting a half-done task</div>
+  <h2>How should a half-done task count?</h2>
   <table class="t">
-    <tr><th>Llama 3.1 405B on TheAgentCompany, 175 tasks</th><th class="num">Percent</th></tr>
+    <tr><th>Llama 3.1 405B on TheAgentCompany, 175 tasks, each graded at several checkpoints</th><th class="num">Percent</th></tr>
     <tr class="hl"><td>Completed tasks: every checkpoint passed (13 of 175)</td><td class="num"><b>7.4</b></td></tr>
-    <tr><td>Partial completion score: the paper's headline score</td><td class="num">14.1</td></tr>
-    <tr><td>Share of checkpoint points, no reward for finishing</td><td class="num">20.8</td></tr>
+    <tr class="frag"><td>Partial completion score: the paper's headline score</td><td class="num">14.1</td></tr>
+    <tr class="frag"><td>Share of checkpoint points, no reward for finishing</td><td class="num">20.8</td></tr>
   </table>
   <div class="cols cols-2 mt">
-    <div class="callout note"><b>Partial credit.</b> A task with half its checkpoints passed scores 0.25 in the paper's formula. For the desk, the task is not done.</div>
-    <div class="callout note"><b>Against the top model.</b> On the same harness Claude 3.5 Sonnet completed 24.0% of the tasks.</div>
+    <div class="callout note frag"><b><dfn>Partial credit</dfn>.</b> A task with half its checkpoints passed scores 0.25 in the paper's formula. For the desk, the task is not done.</div>
+    <div class="callout note frag"><b>Against the top model.</b> On the same tasks and setup, Claude 3.5 Sonnet completed 24.0%.</div>
   </div>
-  <aside class="notes"><p>Computed in Lab 3.4 from the 175 public evaluator records of the paper's run. The published numbers (7.4% success, 14.1% score) are reproduced exactly: nothing was falsified, and the paper reports both. The paper's formula is half the share of points plus half for full completion, which rewards finishing; the plain share of points is the most generous count. The launch sentence about tool use needs the top row, and set beside the top model's 24.0% it does not read as "rivals".</p><p>Sources: Xu and others (2024), TheAgentCompany; TheAgentCompany experiment logs.</p></aside>
+  <aside class="notes"><p>Lab 3.4. The completed tasks first: 7.4%. Ask what the launch sentence needs, and what a half-done task should count for. Press 1: the paper's headline score. Press 2: the most generous count. Press 3: the name for counting half-done work. Press 4: the top model, in the same test. Computed in Lab 3.4 from the 175 public evaluator records of the paper's run. The published numbers (7.4% success, 14.1% score) are reproduced exactly: nothing was falsified, and the paper reports both. The paper's formula is half the share of points plus half for full completion, which rewards finishing; the plain share of points is the most generous count. The launch sentence about tool use needs the top row, and set beside the top model's 24.0% it does not read as "rivals".</p><p>Sources: Xu and others (2024), TheAgentCompany; TheAgentCompany experiment logs.</p></aside>
 </section>
 
 <section class="slide" id="contamination" data-lo="LO6">
-  <div class="kicker">Has the model seen the test?</div>
-  <h2>The card's benchmarks predate the cut-off; the agent benchmark does not</h2>
+  <div class="kicker">Dates against the cut-off</div>
+  <h2>Which of these tests could the model have seen in training?</h2>
   <table class="t">
     <tr><th>Benchmark</th><th>Reported in</th><th class="num">First public</th><th>Before the December 2023 cut-off?</th></tr>
-    <tr><td>MMLU</td><td>model card</td><td class="num">2020-09</td><td>yes</td></tr>
-    <tr><td>API-Bank</td><td>model card</td><td class="num">2023-04</td><td>yes</td></tr>
-    <tr><td>Gorilla API Bench</td><td>model card</td><td class="num">2023-05</td><td>yes</td></tr>
-    <tr class="hl"><td>TheAgentCompany</td><td>agent result</td><td class="num">2024-12</td><td>no: after the model's release</td></tr>
+    <tr><td>MMLU</td><td>model card</td><td class="num">2020-09</td><td class="frag" data-frag="ans">yes</td></tr>
+    <tr><td>API-Bank</td><td>model card</td><td class="num">2023-04</td><td class="frag" data-frag="ans">yes</td></tr>
+    <tr><td>Gorilla API Bench</td><td>model card</td><td class="num">2023-05</td><td class="frag" data-frag="ans">yes</td></tr>
+    <tr class="hl"><td>TheAgentCompany</td><td>agent result</td><td class="num">2024-12</td><td class="frag" data-frag="ans">no: after the model's release</td></tr>
   </table>
   <ul class="bullets mt">
-    <li><b>Benchmark contamination</b>: test items in the training data, Day 2's leakage at internet scale</li>
-    <li>A date says the test <b>could</b> have been seen, not that it was</li>
+    <li class="frag"><dfn>Benchmark contamination</dfn>: test items in the training data, Day 2's leakage at internet scale</li>
+    <li class="frag">A date says the test <b>could</b> have been seen, not that it was</li>
   </ul>
-  <aside class="notes"><p>Dates are the first public version on arXiv. Yang and others showed that training on rephrased or translated copies of test items raises benchmark scores while evading simple overlap checks, so "we checked for exact matches" does not settle the question. TheAgentCompany was written after the model was released, so it is the fair test of new work here; it is also a different kind of task, which is a second reason the scores differ.</p><p>Sources: Yang and others (2023), Rethinking Benchmark and Contamination for Language Models with Rephrased Samples.</p></aside>
+  <aside class="notes"><p>Let the room compare each date with December 2023 before press 1, the answers. Press 2: the name. Press 3: what a date does and does not show. Dates are the first public version on arXiv. Yang and others showed that training on rephrased or translated copies of test items raises benchmark scores while evading simple overlap checks, so "we checked for exact matches" does not settle the question. TheAgentCompany was written after the model was released, so it is the fair test of new work here; it is also a different kind of task, which is a second reason the scores differ.</p><p>Sources: Yang and others (2023), Rethinking Benchmark and Contamination for Language Models with Rephrased Samples.</p></aside>
 </section>
 
 <section class="slide" id="harness-effects" data-lo="LO6">
-  <div class="kicker">The machinery around the model</div>
-  <h2>A benchmark score belongs to a model and its harness together</h2>
+  <div class="kicker">Same model, different scores</div>
+  <h2>A benchmark score belongs to a model and the machinery around it</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>Attempts</h4><p class="small mb0">One run or the best of several. Retries after a failure.</p></div>
-    <div class="card c-cyan"><h4>Help</h4><p class="small mb0">The tools provided, the browser, how the task is worded.</p></div>
-    <div class="card c-purple"><h4>Scoring</h4><p class="small mb0">Who grades, by what rule, with partial credit or not.</p></div>
+    <div class="card c-teal frag"><h4>Attempts</h4><p class="small mb0">One run or the best of several. Retries after a failure.</p></div>
+    <div class="card c-cyan frag"><h4>Help</h4><p class="small mb0">The tools provided, the browser, how the task is worded.</p></div>
+    <div class="card c-purple frag"><h4>Scoring</h4><p class="small mb0">Who grades, by what rule, with partial credit or not.</p></div>
   </div>
-  <div class="callout warn mt"><b>The same model, two harnesses.</b> On the same 175 tasks, Claude 3.7 Sonnet completed 46 with OpenHands 0.28.1 and 54 with OpenHands-Versa (26.3% and 30.9%).</div>
-  <aside class="notes"><p>The harness is the program that feeds tasks to the model and scores the results. Both runs are public in TheAgentCompany's experiment logs; the stretch of Lab 3.4 reads them. Kapoor and others argue that agent evaluations lack standard practice, which makes results hard to reproduce and compare, and that cost should be reported beside accuracy. Two scores are comparable only when the harness, the tasks and the scoring are the same.</p><p>Sources: TheAgentCompany experiment logs; Kapoor and others (2024), AI Agents That Matter.</p></aside>
+  <p class="small mt frag" data-frag="h">Together: the <dfn>harness</dfn>, the program that runs and scores the tasks.</p>
+  <div class="callout warn mt frag" data-frag="h"><b>The same model, two harnesses.</b> On the same 175 tasks, Claude 3.7 Sonnet completed 46 with OpenHands 0.28.1 and 54 with OpenHands-Versa (26.3% and 30.9%).</div>
+  <aside class="notes"><p>Ask the room what besides the model could change a score; one press per card. Press 4: the name, and the same model in two harnesses. The harness is the program that feeds tasks to the model and scores the results. Both runs are public in TheAgentCompany's experiment logs; the stretch of Lab 3.4 reads them. Kapoor and others argue that agent evaluations lack standard practice, which makes results hard to reproduce and compare, and that cost should be reported beside accuracy. Two scores are comparable only when the harness, the tasks and the scoring are the same.</p><p>Sources: TheAgentCompany experiment logs; Kapoor and others (2024), AI Agents That Matter.</p></aside>
 </section>
 
 <section class="slide" id="evidence-brief" data-lo="LO6">
@@ -440,10 +442,10 @@ run["seed"], run["temperature"]</code></pre>
   <h2>An evidence brief: what the numbers support and what they do not</h2>
   <div class="cols cols-2">
     <div class="card c-teal"><h4>Supports</h4><p class="small mb0">High scores on tool-call benchmarks (BFCL 88.5). On 175 work tasks, a partial completion score of 14.1%, which the logs reproduce.</p></div>
-    <div class="card c-coral"><h4>Does not support</h4><p class="small mb0">"Rivals the top models" as an agent: 7.4% of tasks completed, against 24.0%. The after-sales service's desk: Arabic not supported, card benchmarks older than the cut-off, one harness.</p></div>
+    <div class="card c-coral frag"><h4>Does not support</h4><p class="small mb0">"Rivals the top models" as an agent: 7.4% of tasks completed, against 24.0%. The after-sales service's desk: Arabic not supported, card benchmarks older than the cut-off, one harness.</p></div>
   </div>
-  <div class="callout tip mt"><b>End with a request.</b> A run on the after-sales service's own desk tasks, in Arabic and English, scored as completed tasks, with the logs.</div>
-  <aside class="notes"><p>The brief is one page and is the evidence of outcome 6. Its tone matters: neither Meta nor the paper is accused of anything. Every number is true; the sentence on top of the numbers is larger than they are. A good brief makes the next step easy for the integrator too.</p></aside>
+  <div class="callout tip mt frag"><b>End with a request.</b> A run on the service's own desk tasks, in Arabic and English, scored as completed tasks, with logs.</div>
+  <aside class="notes"><p>Ask the room for one thing the numbers support. Press 1: what they do not. Press 2: the request that ends the brief. The brief is one page and is the evidence of outcome 6. Its tone matters: neither Meta nor the paper is accused of anything. Every number is true; the sentence on top of the numbers is larger than they are. A good brief makes the next step easy for the integrator too.</p></aside>
 </section>
 
 <section class="slide" id="check-evidence" data-lo="LO6">
@@ -470,16 +472,16 @@ run["seed"], run["temperature"]</code></pre>
   <div class="kicker">Day 3 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>One run is one draw</h4><p class="small mb0">A model's behaviour is a count over many logged runs, with the settings and the seeds beside it.</p></div>
-    <div class="card c-coral"><h4>Fluent is not supported</h4><p class="small mb0">Grade answers against the source and count the unsupported ones before anyone relies on the model.</p></div>
-    <div class="card c-purple"><h4>A number supports what was measured</h4><p class="small mb0">Ask how it was counted, on what, with how many tries, and whether the model had seen the test.</p></div>
+    <div class="card c-teal"><h4>One run is one draw</h4><p class="small mb0">A behaviour is a count over many logged runs, with settings and seeds beside it.</p></div>
+    <div class="card c-coral frag"><h4>Fluent is not supported</h4><p class="small mb0">Grade answers against the source and count the unsupported ones before anyone relies on the model.</p></div>
+    <div class="card c-purple frag"><h4>A number supports what was measured</h4><p class="small mb0">Ask how it was counted, on what, with how many tries, and whether the model had seen the test.</p></div>
   </div>
-  <aside class="notes"><p>Close the arc of the three days: the score on training tickets flattered the tree; the leak flattered the pipeline; partial credit, and a sentence wider than its numbers, flattered the agent. The same question each time: measured on what, and was it new to the model?</p></aside>
+  <aside class="notes"><p>Before each press ask the room for the next thing to keep. Close the arc of the three days: the score on training tickets flattered the tree; the leak flattered the pipeline; partial credit, and a sentence wider than its numbers, flattered the agent. The same question each time: measured on what, and was it new to the model?</p></aside>
 </section>
 
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Capstone: your modelling report and its defence</h2>
-  <p class="lead">A new dataset from the retailer's installation service, one language model, a public repository whose README reports measured results, and ten minutes in which you rerun one experiment. The brief is in labs/capstone.</p>
+  <p class="lead">A new dataset from the retailer's installation service, one language model, a public repository with measured results, and a ten-minute defence. The brief is in labs/capstone.</p>
   <aside class="notes"><p>Walk through labs/capstone/README.md now: the dataset, the four parts of the report, the behaviour sheet, the run logs. Participants who have not used a public repository before follow the short upload route in the brief. Remind them of the supervised AI-off check, which covers the three days.</p></aside>
 </section>
