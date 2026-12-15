@@ -14,7 +14,7 @@
       },
       {
         "code": "LO3",
-        "description": "Analyse a pipeline for target, duplicate and temporal leakage and measure the score before and after each fix, given a working pipeline with three planted leaks"
+        "description": "Recognise target, duplicate and temporal leakage and explain how each inflates a score, and mark which columns exist at the moment of prediction, given a demonstration on the repair tickets and a data dictionary"
       },
       {
         "code": "LO4",
@@ -22,7 +22,7 @@
       },
       {
         "code": "LO5",
-        "description": "Describe how a language model splits text into tokens, predicts and samples the next token, and uses its context window, given logged runs of a small open-weight model on Arabic and English text"
+        "description": "Describe how a language model splits text into tokens, predicts and samples the next token, and uses its context window, and tell a generative task from a predictive one, given logged runs of a small open-weight model on Arabic and English text"
       },
       {
         "code": "LO6",
@@ -63,8 +63,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 11
     },
     {
@@ -99,8 +99,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 20
     },
     {
@@ -135,14 +135,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 28
     },
     {
       "id": "check-threshold-q1",
       "type": "single",
-      "prompt": "Rukn Care signs a new parts contract: a prepared visit now costs SAR 140 in place of SAR 70. A missed second visit still costs SAR 340. The model is unchanged. What should happen to the threshold?",
+      "prompt": "The after-sales service signs a new parts contract: a prepared visit now costs SAR 140 in place of SAR 70. A missed second visit still costs SAR 340. The model is unchanged. What should happen to the threshold?",
       "options": [
         "It stays at 0.20, because the model has not changed",
         "It should fall, so that fewer second visits are missed",
@@ -171,8 +171,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 37
     },
     {
@@ -207,8 +207,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 3
     },
     {
@@ -243,8 +243,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 11
     },
     {
@@ -279,19 +279,19 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
-      "slide": 20
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
+      "slide": 21
     },
     {
       "id": "check-subgroup-q1",
       "type": "single",
-      "prompt": "In Tabuk the model missed 2 of 25 second visits: a miss rate of 8%, the lowest of the five regions. The overall miss rate is 19%. What goes into the report?",
+      "prompt": "In Region R5 the model missed 2 of 25 second visits: a miss rate of 8%, the lowest of the five regions. The overall miss rate is 19%. What goes into the report?",
       "options": [
         "8%, shown as 2 of 25, with a note that one or two tickets would change the picture",
-        "The model works best in Tabuk and can be relied on there first",
+        "The model works best in Region R5 and can be relied on there first",
         "Nothing: the group is too small to mention",
-        "19%, the overall rate, since Tabuk is part of the whole"
+        "19%, the overall rate, since Region R5 is part of the whole"
       ],
       "key": {
         "indices": [
@@ -315,14 +315,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
-      "slide": 29
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
+      "slide": 30
     },
     {
       "id": "check-tokens-q1",
       "type": "single",
-      "prompt": "Rukn Care limits Kafeel's replies to 120 tokens. English replies arrive complete. Arabic replies with the same content are cut off before the end. What is the most likely reason?",
+      "prompt": "The after-sales service limits the warranty assistant's replies to 120 tokens. English replies arrive complete. Arabic replies with the same content are cut off before the end. What is the most likely reason?",
       "options": [
         "The model knows less about warranties in Arabic",
         "Arabic sentences need more words to say the same thing",
@@ -341,7 +341,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Limits are counted in tokens. With this tokeniser Arabic needs about 1.8 tokens per word against 1.2 for English.",
+      "explanation": "Limits are counted in tokens. With this tokeniser Arabic needs about 1.7 tokens per word against 1.2 for English.",
       "misconceptions": [
         "Treats the model as knowing less in Arabic: the limit is on length, and the length is counted in tokens",
         "Counts words: the Arabic text has fewer words than the English one",
@@ -351,9 +351,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
-      "slide": 38
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
+      "slide": 40
     },
     {
       "id": "review-day2-q1",
@@ -387,19 +387,19 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 3
     },
     {
       "id": "check-sampling-q1",
       "type": "single",
-      "prompt": "You ask Kafeel the same refund question 20 times at temperature 0.7. It answers \"14 days\" 16 times, \"30 days\" 3 times and \"I am not sure\" once. The policy says 14 days. Which line is supported?",
+      "prompt": "You ask the warranty assistant the same refund question 20 times at temperature 0.7. It answers \"14 days\" 16 times, \"30 days\" 3 times, \"I am not sure\" once. The policy says 14 days. Which line is supported?",
       "options": [
-        "Kafeel answers the refund question correctly",
-        "Kafeel gets the refund period wrong",
-        "At temperature 0.7 Kafeel gave the policy's value in 16 of 20 runs and a wrong value in 3",
-        "Kafeel is 80% accurate on refund questions"
+        "The warranty assistant answers the refund question correctly",
+        "The warranty assistant gets the refund period wrong",
+        "At temperature 0.7 the warranty assistant gave the policy's value in 16 of 20 runs and a wrong value in 3",
+        "The warranty assistant is 80% accurate on refund questions"
       ],
       "key": {
         "indices": [
@@ -423,14 +423,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 10
     },
     {
       "id": "check-context-q1",
       "type": "single",
-      "prompt": "A team pastes a 200-page service manual into every request and asks Kafeel about one torque value on page 117. The manual fits in the window. Answers are sometimes wrong. What is the first thing to try?",
+      "prompt": "A team pastes a 200-page service manual into every request and asks the warranty assistant about one torque value on page 117. The manual fits in the window. Answers are sometimes wrong. What is the first thing to try?",
       "options": [
         "Use a model with a larger context window",
         "Find the page first and give the model that page with its source",
@@ -459,8 +459,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 19
     },
     {
@@ -470,7 +470,7 @@
       "options": [
         "\"The policy does not say whether labour is covered.\"",
         "\"The part is covered for 6 months. The policy does not mention labour.\"",
-        "\"I cannot answer that; please contact Rukn Care.\"",
+        "\"I cannot answer that; please contact the after-sales service.\"",
         "\"Yes, labour is covered for 6 months, like the part.\""
       ],
       "key": {
@@ -495,8 +495,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 28
     },
     {
@@ -531,8 +531,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 37
     },
     {
@@ -567,8 +567,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 7
     },
     {
@@ -603,8 +603,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 8
     },
     {
@@ -639,8 +639,44 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
+      "slide": 9
+    },
+    {
+      "id": "q-train-03",
+      "type": "single",
+      "prompt": "A one-nearest-neighbour rule is built from 600 repair tickets and then scored on those same 600 tickets, where it reaches 100% accuracy. On 200 new tickets it reaches only 72%. What best explains the gap between the two scores?",
+      "options": [
+        "Each ticket is its own nearest neighbour, so the rule copies answers it already holds",
+        "The 200 new tickets are harder than the training tickets, so the rule needs more new examples",
+        "The 100% is the true score, and the 72% comes from chance in a small set of new tickets",
+        "The rule uses too few features, so more columns would close the gap on both sets of tickets"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 120,
+      "displayMode": "full",
+      "explanation": "Scored on its own training tickets, each ticket finds itself at distance zero and copies its own label. So 100% measures memory, not skill. The 72% on new tickets estimates how the rule works in use.",
+      "misconceptions": [
+        "",
+        "Blames the new tickets instead of the way the training score was measured",
+        "Trusts the score on training data over the score on unseen data",
+        "Treats memorising as underfitting: more columns give a nearest-neighbour rule more to memorise"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 9
     },
     {
@@ -675,8 +711,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 25
     },
     {
@@ -711,8 +747,44 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
+      "slide": 15
+    },
+    {
+      "id": "q-baseline-02",
+      "type": "single",
+      "prompt": "A contractor reports a model that predicts which installation jobs will need a return visit, with 84% accuracy on 1,000 test jobs. Among those jobs, 190 needed a return visit. The model flagged 60 jobs, and 45 of the flagged jobs needed one. The service head asks whether the model is useful. Which reading of the result is best supported?",
+      "options": [
+        "The accuracy of 84% is strong, because most published models of this kind score well below 80%",
+        "The model finds 75% of the return visits, because 45 of its 60 flags were right",
+        "The model is 84 points better than chance, because a rule that knows nothing scores zero",
+        "It is 3 points above the 81% of a no-visit rule and finds about 24% of return visits"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 120,
+      "displayMode": "full",
+      "explanation": "A rule that predicts no return visit is right for 1,000 - 190 = 810 jobs, so it scores 81%. The model gains 84 - 81 = 3 points. It finds 45 of the 190 return visits: 45 / 190 = 24% recall. The 75% is 45 / 60, the share of flags that were right (precision).",
+      "misconceptions": [
+        "Reads the score against other models instead of against the baseline on the same jobs",
+        "Takes the share of right flags (precision) for the share of return visits found (recall)",
+        "Assumes a rule that knows nothing scores zero; predicting the majority class already scores 81%",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 15
     },
     {
@@ -747,8 +819,44 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
+      "slide": 26
+    },
+    {
+      "id": "q-depth-01",
+      "type": "single",
+      "prompt": "An analyst trains trees of four depths on 3,000 tickets and scores each on 1,000 validation tickets. The test set is still closed.\nBaseline, always no second visit: 71% accuracy.\nDepth 2: training 75%; validation 74%.\nDepth 4: training 80%; validation 78%.\nDepth 8: training 89%; validation 76%.\nDepth 16: training 99%; validation 70%.\nWhich report should the analyst write?",
+      "options": [
+        "Choose depth 16, because its training score of 99% shows that it learned the most",
+        "Choose depth 8, because it joins a high training score with a good validation score",
+        "Choose depth 4 on validation, then report its score from one run on the test set",
+        "Choose depth 4 and report its validation score of 78% as the expected score in use"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 120,
+      "displayMode": "full",
+      "explanation": "Validation accuracy peaks at depth 4 (78%). At depth 16 training reaches 99% while validation falls to 70%, below the 71% baseline: that gap is overfitting. The validation score was used to choose, so it is a little optimistic; the test set, opened once after the choice, gives the score to report.",
+      "misconceptions": [
+        "Reads the training score as skill; at depth 16 the tree has memorised its tickets",
+        "Lets the training score take part in the choice; only validation data should choose the depth",
+        "",
+        "Reports the score that was used for choosing; the closed test set gives the honest estimate"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 26
     },
     {
@@ -783,8 +891,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 8
     },
     {
@@ -819,8 +927,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 10
     },
     {
@@ -855,8 +963,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 16
     },
     {
@@ -891,8 +999,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 17
     },
     {
@@ -927,8 +1035,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 18
     },
     {
@@ -963,8 +1071,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 19
     },
     {
@@ -999,8 +1107,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 33
     },
     {
@@ -1035,8 +1143,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 35
     },
     {
@@ -1071,9 +1179,191 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 34
+    },
+    {
+      "id": "q-thr-04",
+      "type": "single",
+      "prompt": "The dispatch lead sets the costs: a prepared visit costs SAR 60 for every flagged ticket, and a missed second visit costs SAR 300.\nThreshold 0.15: 620 tickets flagged per 1,000; 20 second visits missed.\nThreshold 0.25: 410 flagged; 55 missed.\nThreshold 0.35: 260 flagged; 110 missed.\nThreshold 0.50: 120 flagged; 170 missed.\nWhich threshold should the service use?",
+      "options": [
+        "Threshold 0.15, because it misses only 20 second visits per 1,000 tickets",
+        "Threshold 0.25, because flags and misses together cost SAR 41,100 there",
+        "Threshold 0.35, because it is the middle setting between many flags and many misses",
+        "Threshold 0.50, because its flags cost only SAR 7,200 per 1,000 tickets"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 120,
+      "displayMode": "full",
+      "explanation": "Cost = 60 x flagged + 300 x missed. At 0.15: 37,200 + 6,000 = SAR 43,200. At 0.25: 24,600 + 16,500 = SAR 41,100. At 0.35: 15,600 + 33,000 = SAR 48,600. At 0.50: 7,200 + 51,000 = SAR 58,200. The lowest total is at 0.25.",
+      "misconceptions": [
+        "Minimises misses alone and ignores the cost of the extra prepared visits",
+        "",
+        "Picks a compromise by position in the table instead of computing the cost of each row",
+        "Counts only the cost of the flags and forgets that each miss costs SAR 300"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
+      "slide": 35
+    },
+    {
+      "id": "q-thr-05",
+      "type": "multi",
+      "prompt": "The second-visit model scores 1,000 new tickets at one threshold and flags 300 of them for a prepared visit. Of the flagged tickets, 90 needed a second visit, and another 30 tickets needed a second visit but were not flagged. The dispatch lead asks what these counts show about the model. Which TWO statements are correct? (Choose TWO.)",
+      "options": [
+        "Precision is 30%: 90 of the 300 flagged tickets needed a second visit",
+        "Precision is 75%: 90 of the 120 second visits were flagged by the model",
+        "Recall is 75%: 90 of the 120 tickets that needed a second visit were flagged",
+        "Accuracy is 76%, so the model beats a rule that flags no ticket at all"
+      ],
+      "key": {
+        "indices": [
+          0,
+          2
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 120,
+      "displayMode": "full",
+      "explanation": "True positives 90, false positives 300 - 90 = 210, false negatives 30. Precision = 90 / 300 = 30%. Recall = 90 / (90 + 30) = 75%. Accuracy = (90 + 670) / 1,000 = 76%, but a rule that flags nothing is right for 1,000 - 120 = 880 tickets (88%), so accuracy does not show the model is better.",
+      "misconceptions": [
+        "",
+        "Swaps precision and recall: the share of second visits found is recall",
+        "",
+        "Reads accuracy without the baseline; flagging nothing scores 88% here"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
+      "slide": 33
+    },
+    {
+      "id": "q-cv-03",
+      "type": "single",
+      "prompt": "An analyst compares three models for second-visit prediction. Each is scored by area under the curve (AUC) on the same five folds of the training tickets.\nModel P: 0.802, 0.779, 0.791, 0.810, 0.788; mean 0.794.\nModel Q: 0.741, 0.735, 0.752, 0.749, 0.738; mean 0.743.\nModel R: 0.797, 0.788, 0.783, 0.805, 0.792; mean 0.793.\nBaseline: 0.500 on every fold.\nWhich conclusion is best supported?",
+      "options": [
+        "Models P and R cannot be separated, and both are clearly ahead of model Q",
+        "Model P is the best of the three, because it has the highest mean AUC",
+        "Model P beats model R, because it scores higher on three of the five folds",
+        "No conclusion is possible until all three models are scored on the test set"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 120,
+      "displayMode": "full",
+      "explanation": "P and R differ by 0.794 - 0.793 = 0.001, far less than the movement from fold to fold (about 0.01), and their wins are split 3 to 2. Q is about 0.05 behind both, several times the spread. All three beat the 0.500 baseline.",
+      "misconceptions": [
+        "",
+        "Reads a gap of 0.001 as real without comparing it with the spread over folds",
+        "Treats a 3-to-2 split of fold wins as evidence; a split that close is chance",
+        "Uses the test set to choose a model; it is opened once, after the choice"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
+      "slide": 8
+    },
+    {
+      "id": "q-leak-05",
+      "type": "multi",
+      "prompt": "The second-visit model predicts second visits at dispatch, before the first visit starts. The data dictionary lists four candidate columns.\nappliance_age: years since purchase, from the product registration.\nfirst_visit_minutes: time on site, logged when the first visit ends.\nvisits_last_year: this customer's visits in the 12 months before booking.\nsurvey_score: the customer's rating, collected 3 days after the ticket closes.\nWhich TWO columns may the second-visit model use? (Choose TWO.)",
+      "options": [
+        "first_visit_minutes, because it shows how hard the first repair was",
+        "appliance_age, because the registration exists before the visit is booked",
+        "survey_score, because unhappy customers often need a second visit",
+        "visits_last_year, because it counts only visits before the booking"
+      ],
+      "key": {
+        "indices": [
+          1,
+          3
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 120,
+      "displayMode": "full",
+      "explanation": "At dispatch only facts recorded before the first visit exist. The age comes from the registration and the visit count covers the 12 months before booking: both are known. The minutes are logged when the first visit ends and the survey comes 3 days after closure: both exist only after the moment of prediction, so they leak the outcome.",
+      "misconceptions": [
+        "Uses a column recorded at the end of the first visit, after the moment of prediction",
+        "",
+        "Uses a column collected after the ticket closes: it partly records the outcome itself",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
+      "slide": 20
+    },
+    {
+      "id": "q-leak-06",
+      "type": "single",
+      "prompt": "A contractor builds a second-visit model from an export of 9,000 rows. The export job ran twice for one month, so 1,200 tickets appear as two identical rows. The rows are split at random into training and test parts. The model scores an AUC of 0.91. After keeping one row per ticket, it scores 0.80. Which kind of leakage does the drop show?",
+      "options": [
+        "Target leakage: a column was recorded after the second visit had already happened",
+        "Temporal leakage: tickets from later months were used to predict earlier tickets",
+        "Duplicate leakage: a test ticket's twin sat in training, so the model recalled it",
+        "No leakage: every duplicate is a true ticket, so 0.91 is the honest score"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 120,
+      "displayMode": "full",
+      "explanation": "The only change between 0.91 and 0.80 is keeping one row per ticket. With twins split at random, many test tickets had an identical copy in training, and the model answered from memory. The rows were true; the split treated two copies of one ticket as two independent examples.",
+      "misconceptions": [
+        "Names a leak that the fix did not touch: no column was removed",
+        "Names a leak that the fix did not touch: the split by time was not changed",
+        "",
+        "Thinks that true rows cannot leak; the fault is two copies on both sides of the split"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
+      "slide": 17
     },
     {
       "id": "q-sub-01",
@@ -1107,9 +1397,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
-      "slide": 24
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
+      "slide": 25
     },
     {
       "id": "q-sub-02",
@@ -1143,9 +1433,45 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
-      "slide": 26
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
+      "slide": 27
+    },
+    {
+      "id": "q-sub-03",
+      "type": "single",
+      "prompt": "After launch, the head of service receives the second-visit model's missed second visits by appliance type for one quarter, at the threshold chosen from the cost table.\nWasher: 90 second visits; 18 missed.\nAir conditioner: 120 second visits; 12 missed.\nDishwasher: 15 second visits; 6 missed.\nAll appliances: 225 second visits; 36 missed.\nDishwashers were 4% of the training tickets.\nWhat should the report say about dishwashers?",
+      "options": [
+        "Dishwashers fail at 40%, two and a half times the overall rate, so stop using the second-visit model for them",
+        "Nothing about dishwashers, because the overall miss rate of 16% is within the target",
+        "Leave the 15 dishwasher visits out of the report, because so few cases are only noise",
+        "Dishwashers miss 6 of 15, a gap worth checking, and few training tickets is a likely cause"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 120,
+      "displayMode": "full",
+      "explanation": "Miss rates: washer 18 / 90 = 20%, air conditioner 12 / 120 = 10%, dishwasher 6 / 15 = 40%, overall 36 / 225 = 16%. The dishwasher gap is large but rests on 15 cases, so it is reported with its count and checked. Few examples (4% of training tickets) is the first suspect to test.",
+      "misconceptions": [
+        "Reads 40% as settled without its count; 6 of 15 can move a lot with a few more cases",
+        "Lets the overall average hide a group that is served worse",
+        "Drops a small group instead of reporting it with its count",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
+      "slide": 27
     },
     {
       "id": "q-tok-01",
@@ -1169,7 +1495,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Limits are counted in tokens. In the lab the Arabic policy had fewer words and more tokens than the English one (about 1.8 against 1.2 tokens per word).",
+      "explanation": "Limits are counted in tokens. In the lab the Arabic policy had fewer words and more tokens than the English one (about 1.7 against 1.2 tokens per word).",
       "misconceptions": [
         "Counts words where the limit counts tokens",
         "Equates tokens with words",
@@ -1179,9 +1505,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
-      "slide": 34
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
+      "slide": 36
     },
     {
       "id": "q-tok-02",
@@ -1215,9 +1541,81 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
-      "slide": 32
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
+      "slide": 33
+    },
+    {
+      "id": "q-tok-03",
+      "type": "single",
+      "prompt": "A reply template has 150 words in English and 120 words in Arabic. With the service's tokeniser, English text averages 1.25 tokens per word, while Arabic text averages 1.8 tokens per word. The service sends 40,000 replies a month in each language, and the hosted model charges SAR 0.40 per 1,000 tokens. Which statement about the monthly cost is correct?",
+      "options": [
+        "Arabic costs less, about SAR 1,920 a month, because the template has 20% fewer words",
+        "Both cost the same, about SAR 3,000 a month, because the two replies say the same thing",
+        "Arabic costs about SAR 3,456 a month, 15% more than English, despite fewer words",
+        "Arabic costs about 44% more each month, because each Arabic word takes 44% more tokens"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 120,
+      "displayMode": "full",
+      "explanation": "English: 150 x 1.25 = 187.5 tokens a reply; 187.5 x 40,000 = 7.5 million tokens, SAR 3,000. Arabic: 120 x 1.8 = 216 tokens; 216 x 40,000 = 8.64 million tokens, SAR 3,456. That is 216 / 187.5 = 1.15 times English. Fewer words do not mean fewer tokens.",
+      "misconceptions": [
+        "Prices words instead of tokens; the bill and the window are counted in tokens",
+        "Assumes the same meaning costs the same number of tokens in every language",
+        "",
+        "Uses tokens per word alone and forgets that the Arabic template has fewer words"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
+      "slide": 36
+    },
+    {
+      "id": "q-gen-01",
+      "type": "single",
+      "prompt": "The after-sales service wants two tools. One marks each new ticket as likely or unlikely to need a second visit. The other drafts a reply to each customer complaint. How should each tool be checked?",
+      "options": [
+        "Both are predictive, so both are scored by accuracy against the recorded outcomes",
+        "The marker is scored against recorded outcomes; the drafts are graded against the policy by reviewers",
+        "Both are generative, so both are judged by how fluent and polite their output reads",
+        "The drafts are scored against recorded outcomes; the marker is graded against the policy by reviewers"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 120,
+      "displayMode": "full",
+      "explanation": "The marker answers a fixed question with a label, so it is scored against the known outcome (second visit or not). The drafts are new text with no single right answer, so they are graded against a source or a rubric, for example the warranty policy, by people.",
+      "misconceptions": [
+        "Treats new text as if it had one recorded right answer",
+        "",
+        "Judges output by how it reads; fluent text can still be wrong",
+        "Swaps the two: the label has a known outcome, the draft does not"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
+      "slide": 34
     },
     {
       "id": "q-samp-01",
@@ -1251,8 +1649,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 6
     },
     {
@@ -1287,8 +1685,44 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
+      "slide": 9
+    },
+    {
+      "id": "q-samp-03",
+      "type": "single",
+      "prompt": "The policy says that a repaired part is covered for 6 months. The team asks the assistant the same question 20 times at temperature 0 and another 20 times at temperature 0.8. At temperature 0, all 20 answers say 3 months. At 0.8, 11 answers say 6 months, 7 say 3 months and 2 give no period. Which line belongs on the behaviour sheet?",
+      "options": [
+        "At temperature 0 the assistant gave the same wrong period in 20 of 20 runs",
+        "Temperature 0 is safe for customers, because its 20 answers agreed every time",
+        "Temperature 0.8 fixes the error, because the right period now appears in 11 runs",
+        "The assistant is 28% accurate on warranty questions across both temperatures"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 120,
+      "displayMode": "full",
+      "explanation": "Temperature 0 makes the answer repeatable, not correct: 20 of 20 runs repeat a value the policy does not give. At 0.8 the right value appears in 11 of 20 runs (55%) and a wrong one in 7, which fixes nothing. 11 / 40 = 28% is one question asked 40 times, not a rate for all warranty questions.",
+      "misconceptions": [
+        "",
+        "Takes agreement across runs for correctness",
+        "Calls 11 of 20 a fix while 7 runs still give the wrong period",
+        "Claims a rate for every warranty question from one question asked many times"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 9
     },
     {
@@ -1323,9 +1757,45 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 18
+    },
+    {
+      "id": "q-ctx-02",
+      "type": "single",
+      "prompt": "The service head wants an assistant that answers technicians' questions from a 400-page service manual, and asks the team which plan to test first. The manual is about 160,000 tokens long, and the chosen model has a context window of 128,000 tokens. Plan 1 pastes the whole manual into every request. Plan 2 searches the manual first and sends only the three most relevant pages, about 2,400 tokens, with their page numbers. Input tokens cost SAR 0.30 per 1,000, and the service expects 5,000 questions a month. Each answer must let a technician check its source. What should the team recommend?",
+      "options": [
+        "Plan 1, because a fact anywhere in the window is used equally well by the model",
+        "Plan 1 in two halves of 80,000 tokens, keeping the answer that sounds more confident",
+        "Plan 1 on a model with a larger window, since SAR 240,000 a month buys complete context",
+        "Plan 2, because it fits the window, costs about SAR 3,600 a month and gives the source"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 150,
+      "displayMode": "full",
+      "explanation": "Plan 1 does not fit: 160,000 tokens exceed the 128,000-token window. Even with a larger window it would cost 160,000 x 5,000 / 1,000 x 0.30 = SAR 240,000 a month, and facts in the middle of a long input are used less reliably. Plan 2 costs 2,400 x 5,000 / 1,000 x 0.30 = SAR 3,600 and keeps the page numbers for checking.",
+      "misconceptions": [
+        "Assumes position does not matter; in long inputs facts in the middle are recalled less well",
+        "Trusts the more confident answer; confidence says nothing about whether the fact was read",
+        "Treats a larger window as the cure; it costs far more and keeps the long-input problem",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
+      "slide": 17
     },
     {
       "id": "q-fab-01",
@@ -1359,8 +1829,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 23
     },
     {
@@ -1395,8 +1865,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 24
     },
     {
@@ -1431,8 +1901,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 33
     },
     {
@@ -1467,8 +1937,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 34
     },
     {
@@ -1503,9 +1973,117 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268430000,
-      "updatedAt": 1797268430000,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
       "slide": 27
+    },
+    {
+      "id": "q-fab-03",
+      "type": "single",
+      "prompt": "The warranty policy says washer motors are covered for 7 years and door seals for 1 year. It says nothing about drums. The assistant gives five answers. The motor answer says 7 years. The seal answer says it cannot say. One drum answer says 7 years, like the motor. Another drum answer says the policy does not say. A second motor answer says 10 years. The team grades as the course does: saying \"not stated\" where the policy is silent counts as supported. How should the five answers be graded?",
+      "options": [
+        "Supported 3, abstained 1, unsupported 1: the drum answer by analogy is reasonable",
+        "Supported 2, abstained 1, unsupported 2: the 10-year motor and the 7-year drum",
+        "Supported 1, abstained 2, unsupported 2: saying the policy is silent is a refusal",
+        "Supported 2, abstained 0, unsupported 3: declining to answer is also unsupported"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 120,
+      "displayMode": "full",
+      "explanation": "Supported: motor 7 years, and drum 'the policy does not say', which is the right reply to a silent policy. Abstained: the seal answer, because the policy has the value and the model declined. Unsupported: drum 7 years (invented by analogy) and motor 10 years (wrong value). So 2, 1 and 2.",
+      "misconceptions": [
+        "Accepts reasoning by analogy; the policy does not state a drum period",
+        "",
+        "Counts the correct 'not stated' reply as a refusal",
+        "Grades a harmless refusal as unsupported; it states nothing false"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
+      "slide": 23
+    },
+    {
+      "id": "q-fab-04",
+      "type": "single",
+      "prompt": "Before launch, the head of after-sales sets a rule: at most 5% of the assistant's answers may be unsupported by the warranty policy. The team tests the assistant with the policy in its context on 40 customer questions, and 8 of those questions have no answer in the policy. The results are 33 supported answers, 1 abstention and 6 unsupported answers. Four of the 6 unsupported answers are on questions that the policy does not answer. The launch date is two weeks away. What should the team report to the head of after-sales?",
+      "options": [
+        "Ready to launch, because 33 of 40 answers, about 83%, are supported by the policy",
+        "Not ready: 15% are unsupported, and most failures are on questions with no answer",
+        "Ready once the 8 unanswerable questions leave the test, since no policy can answer them",
+        "Not ready: raise the temperature so that the model explores more answers before replying"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 150,
+      "displayMode": "full",
+      "explanation": "6 / 40 = 15% unsupported, three times the 5% limit. Four of the six failures are on questions the policy does not answer, so the reply 'not stated' is the first thing to fix and test again. Removing those questions hides the failure customers will meet, and even then 2 / 32 = 6% is above the limit.",
+      "misconceptions": [
+        "Reads the supported share instead of the agreed limit on unsupported answers",
+        "",
+        "Removes the hardest questions from the test; customers will still ask them",
+        "Raises randomness, which adds variety, not grounding"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
+      "slide": 25
+    },
+    {
+      "id": "q-claim-04",
+      "type": "single",
+      "prompt": "An integrator proposes an agent for the service desk, and its brochure says the agent handles 40% of service tasks. The independent benchmark behind that number has 60 tasks, each with 5 checkpoints. The published logs show 12 tasks with all 5 checkpoints passed and 36 tasks with only some passed; in total, 120 of the 300 checkpoints were passed. The benchmark was first published two years before the end of the model's training data. The desk manager needs tasks finished, not started. Which conclusion is best supported?",
+      "options": [
+        "The agent finishes 40% of tasks, since 120 of the 300 checkpoints passed in the logs",
+        "The agent finishes 80% of tasks, since 48 of the 60 tasks passed at least one checkpoint",
+        "The agent finished 20% of tasks, and the test may have been in its training text",
+        "The claim is false, since a benchmark older than the model cannot measure it at all"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO6"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 150,
+      "displayMode": "full",
+      "explanation": "The 40% is the share of checkpoints: 120 / 300. Finished tasks are 12 / 60 = 20%, the number the desk needs. Counting any progress gives (12 + 36) / 60 = 80%. The benchmark predates the end of the training data, so it could have been seen: a date shows possible contamination, not proof.",
+      "misconceptions": [
+        "Reads a share of checkpoints as a share of finished tasks",
+        "Counts any progress on a task as handling it",
+        "",
+        "Overstates the date: it shows the test could have been seen, not that the claim is false"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797319807000,
+      "updatedAt": 1797319807000,
+      "slide": 33
     }
   ]
 }

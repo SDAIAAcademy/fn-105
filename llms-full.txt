@@ -1,7 +1,7 @@
 ---
 course: "How Machine Learning and Language Models Work"
 code: "FN-105"
-version: "2027.1.0"
+version: "2027.2.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -12,19 +12,19 @@ source: "https://sdaiaacademy.github.io/fn-105/"
 
 Train, validate and question a model on 5,000 repair tickets, then measure a language model before trusting it
 
-Participants find out how models are made and where they fail by doing the work in small steps. The case is the after-sales service of a fictional home-appliance retailer. They fit a nearest-neighbour rule and a line by hand, then train and validate a classifier that predicts which repair tickets need a second visit, overfit it on purpose and find planted leakage. They then count tokens in Arabic and English, sample from a small open-weight model, test recall across a long warranty document, and check a published model claim against its evidence.
+Participants find out how models are made and where they fail by doing the work in small steps. The case is the after-sales service of a fictional home-appliance retailer. They fit a nearest-neighbour rule and a line by hand, then train and validate a classifier that predicts which repair tickets need a second visit, overfit it on purpose, see how leakage inflates a score and tell predictive tasks from generative ones. They then count tokens in Arabic and English, sample from a small open-weight model, test recall across a long warranty document, and check a published model claim against its evidence.
 
 - **Audience:** Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.
 - **Prerequisites:** FN-101 Python for Data and AI Work; FN-103 Mathematics for Machine Learning: Vectors, Gradients and Probability; Loads a table into a dataframe and computes a proportion; Pre-work: a guided dataframe notebook that ends in an entry quiz (labs/00_prework_dataframes.ipynb); Setup: a laptop processor with uv, or Google Colab. The language model labs read supplied logged runs and add a few live calls to a free hosted model with a free key. Nothing downloads a model. See labs/README.md.
-- **Case study:** Rukn Home Appliances: Rukn Home Appliances is a fictional retailer; Rukn Care is its after-sales service. Participants work on 5,000 synthetic repair tickets, a model called Awwal that predicts which tickets need a second visit, the bilingual warranty policy that a small open-weight language model is measured on, and, in the last session, a real published launch claim read against its model card and an independent agent result recomputed from its public per-task logs. All case data are synthetic and generated with a fixed seed.
+- **Case study:** A home-appliance retailer's after-sales service: The case organisation is a fictional home-appliance retailer and its after-sales service, which repairs appliances at home in five coded regions. Participants work on 5,000 synthetic repair tickets, the second-visit model that predicts which tickets need a second visit, the bilingual warranty policy that a small open-weight language model, the warranty assistant, is measured on, and, in the last session, a real published launch claim read against its model card and an independent agent result recomputed from its public per-task logs. All case data are synthetic and generated with a fixed seed.
 
 ## Outcomes
 
 - LO1 (Awareness): Explain how a supervised model fits labelled examples by reducing a loss, and why its score on training data overstates its score on new data, given a nearest-neighbour rule and a line fitted by hand to twelve tickets
 - LO2 (Applied): Use a train, validation and test split and cross-validation to compare a baseline with two models, given 5,000 synthetic repair tickets
-- LO3 (Applied): Analyse a pipeline for target, duplicate and temporal leakage and measure the score before and after each fix, given a working pipeline with three planted leaks
+- LO3 (Awareness): Recognise target, duplicate and temporal leakage and explain how each inflates a score, and mark which columns exist at the moment of prediction, given a demonstration on the repair tickets and a data dictionary
 - LO4 (Applied): Compute precision, recall and the cost of errors at several thresholds and choose one for a stated cost, given validation predictions and the service's cost of a missed second visit
-- LO5 (Awareness): Describe how a language model splits text into tokens, predicts and samples the next token, and uses its context window, given logged runs of a small open-weight model on Arabic and English text
+- LO5 (Awareness): Describe how a language model splits text into tokens, predicts and samples the next token, and uses its context window, and tell a generative task from a predictive one, given logged runs of a small open-weight model on Arabic and English text
 - LO6 (Awareness): Identify the limits of a model claim, including fabrication, knowledge cut-off, benchmark contamination and partial versus complete credit, given a published model card and a launch claim
 
 ## Day 1: Models from examples
@@ -48,17 +48,17 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 - **Session 3 · Overfitting on purpose**: Tree depth as a dial: training and validation curves, and a test set opened once.
 - **Session 4 · Thresholds and the cost of errors**: From a probability to a decision: confusion matrix, precision, recall and a cost table.
 
-#### [day1#case-rukn] One question from the after-sales service of Rukn Home Appliances
+#### [day1#case-after-sales] One question from the after-sales service of a home-appliance retailer
 
 *The case*
 
-- **Rukn Care** repairs washers, fridges, air conditioners, ovens and dishwashers at home, in five regions
+- **The after-sales service** repairs washers, fridges, air conditioners, ovens and dishwashers at home, in five regions
 - About **one repair in four** needs a second visit: the part was missing, or the fault came back
 - A second visit costs the service a trip and costs the customer a day
 - The question: **at dispatch, which tickets will need a second visit?**
 
 - **Who asks.** The head of after-sales decides. The dispatch lead owns the costs. You are the junior analyst.
-- **The data.** 5,000 closed tickets over 18 months. Rukn is fictional and every ticket is synthetic.
+- **The data.** 5,000 closed tickets over 18 months. The retailer (the case organisation) is fictional and every ticket is synthetic.
 
 ### Session 1: Learning by hand
 
@@ -323,7 +323,7 @@ Figure: Lab 1.3: accuracy (%) for tree depths 1 to 20, 3,000 training and 1,000 
 - The pattern returns in new tickets; the accidents do not
 - So the training score rises with capacity, always, and proves nothing
 
-- **At Rukn Care.** At depth 20 the tree has leaves that hold one ticket each. "A 37-month-old oven, 41 km away, in March" is not knowledge about ovens.
+- **At the after-sales service.** At depth 20 the tree has leaves that hold one ticket each. "A 37-month-old oven, 41 km away, in March" is not knowledge about ovens.
 
 #### [day1#choose-then-test] Choose on validation, then open the test set once
 
@@ -391,7 +391,7 @@ Raise tree depth step by step and plot training and validation curves, then choo
 
 *From a model to a decision*
 
-- Awwal, the second-visit model, scores each ticket between 0 and 1
+- The second-visit model scores each ticket between 0 and 1
 - A **threshold** turns the score into a flag: prepare this visit, or not
 - 0.5 is a habit, not a law
 - The right threshold depends on what each kind of error **costs**
@@ -470,7 +470,7 @@ cost = 70 * (TP + FP) + 340 * FN
 
 *Checkpoint*
 
-**Question:** Rukn Care signs a new parts contract: a prepared visit now costs SAR 140 in place of SAR 70. A missed second visit still costs SAR 340. The model is unchanged. What should happen to the threshold?
+**Question:** The after-sales service signs a new parts contract: a prepared visit now costs SAR 140 in place of SAR 70. A missed second visit still costs SAR 340. The model is unchanged. What should happen to the threshold?
 
 - A. It stays at 0.20, because the model has not changed
 - B. It should fall, so that fewer second visits are missed
@@ -523,9 +523,9 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 *Today*
 
 - **Session 1 · Cross-validation**: One split is one draw: five folds, the spread, and models compared inside it.
-- **Session 2 · Finding leakage**: Three ways the answer reaches the model: a post-outcome column, duplicates and the future.
+- **Session 2 · How leakage inflates a score**: Three ways the answer reaches the model, each shown once on the tickets, and the one question that stops them: was this known at the moment of prediction?
 - **Session 3 · Error by subgroup**: An average hides groups: error rates by appliance type and region, and who pays for them.
-- **Session 4 · Tokens and next-token prediction**: What a language model reads and what it produces: tokens in, a probability for every next token out.
+- **Session 4 · Tokens and next-token prediction**: What a language model reads and what it produces: tokens in, a probability for every next token out, and new text where a predictive model returns a label.
 
 #### [day2#review-day1] Which number goes to the head of service?
 
@@ -570,12 +570,11 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 *Today's score*
 
 - **0.5.** A coin. The model's probabilities carry no information.
-- **About 0.79.** Awwal's level: of 100 such pairs, the second-visit ticket gets the higher probability in about 79.
+- **About 0.79.** The second-visit model's level: of 100 such pairs, the second-visit ticket gets the higher probability in about 79.
 - **1.0.** A perfect ranking. On real data, a reason to look for a leak.
 
 - Take one ticket that needed a second visit and one that did not
-- AUC needs **no threshold**, so it compares models before anyone has chosen one
-- The threshold and its cost come afterwards, as on Day 1
+- AUC needs **no threshold**: the threshold and its cost come afterwards, as on Day 1
 
 #### [day2#five-folds] Five folds give every ticket one turn as validation data
 
@@ -599,14 +598,14 @@ Figure: Dark: the validation fold of the round. Light: the four training folds. 
 
 > **A real gap.** The single tree is 0.05 behind, several times the spread.
 
-> **Not a gap.** Forest against logistic regression: 0.005, less than the spread; the forest is ahead in 2 of 5 folds.
+> **Not a gap.** Forest against logistic regression: 0.005, less than the spread.
 
 #### [day2#forest-and-network] A forest averages many trees; a neural network stacks weighted sums
 
 *Two more model families, in brief*
 
-- **Random forest.** Two hundred trees, each trained on a random part of the tickets and features, voting together. One deep tree overfits. The average of many different ones overfits far less.
-- **Small neural network.** Layers of weighted sums with a bend between them, fitted by the same loss reduction as the line of Lab 1.1. On 4,000 rows of table data it rarely beats a forest. On text and images, with far more data, nothing else comes close.
+- **Random forest.** Two hundred trees, each trained on a random part of the tickets and features, voting together. The average of many different trees overfits far less than one deep tree.
+- **Small neural network.** Layers of weighted sums with a bend between them, fitted by the same loss reduction as the line of Lab 1.1. On table data it rarely beats a forest; on text and images it leads.
 
 #### [day2#pipeline-in-folds] Everything that is fitted is fitted again inside each round
 
@@ -647,15 +646,15 @@ Compare three models over five folds and report the spread beside the baseline.
 - [ ] Is the gap larger than the spread? One line (3 min)
 - [ ] ✱ Stretch: A small neural network in the same pipeline
 
-### Session 2: Finding leakage
+### Session 2: How leakage inflates a score
 
-#### [day2#s2] Finding leakage
+#### [day2#s2] How leakage inflates a score
 
 *Session 2*
 
-- Distinguish target, duplicate and temporal leakage
-- Find each leak in a pipeline and measure the score before and after its fix
-- Fit every preparation step on training data only
+- Recognise target, duplicate and temporal leakage from a description of a column or a split
+- Explain how each kind of leak inflates a score, from a demonstration on the repair tickets
+- Decide whether a column exists at the moment the model must decide
 
 #### [day2#too-good] A score of 0.98 on a problem you know is not good news
 
@@ -665,8 +664,7 @@ Compare three models over five folds and report the spread beside the baseline.
 - **0.789** the best honest model of Session 1
 
 - Same tickets, same kind of model
-- Nobody found a brilliant feature between yesterday and today
-- **Leakage**: information reaches the model in training that it will not have when it is used
+- **Leakage**: in training, the model reads information it will not have in use
 - The score is real. It is the score of a different, easier problem
 
 #### [day2#three-leaks] The answer reaches the model by the target, by duplicates or by time
@@ -681,37 +679,35 @@ Compare three models over five folds and report the spread beside the baseline.
 
 #### [day2#target-leak] A column recorded after the visit is almost the label itself
 
-*Leak 1*
+*Fix A · a target leak*
 
 | `parts_ordered_after_visit` | Share with a second visit |
 | --- | --- |
 | 1 | 88% |
 | 0 | 3% |
 
-- The data dictionary says: recorded **when the first visit ends**
+- Recorded **when the first visit ends**
 - At dispatch the column does not exist yet
 - Dropping it: AUC **0.979 → 0.911**
-- Read the dictionary before the data: "recorded when?" is the whole test
 
 #### [day2#duplicate-leak] A ticket exported twice sits on both sides of the split
 
-*Leak 2*
+*Fix B · a duplicate leak*
 
 - The export ran twice: **1,489** tickets appear two times in 6,489 rows
-- A random split sends one copy to training and its twin to the held-out part
 - A forest memorises its training rows, so it "predicts" the twin from memory
 - One row per ticket: AUC **0.911 → 0.805**
 
-> **No row was wrong.** Every duplicate is a true ticket. The split was wrong: two rows of one ticket are not two independent examples. The same holds for several tickets of one customer, or several scans of one patient.
+> **No row was wrong.** The split was wrong: two rows of one ticket are not two independent examples.
 
 #### [day2#temporal-leak] A feature and a split that both use the future
 
-*Leak 3*
+*Fix C · a temporal leak*
 
-- **In a feature.** `tech_repeat_rate`: the technician's second-visit rate in the 45 days **before and after** the ticket, the ticket itself included. Fix: the rate from earlier tickets only.
-- **In the split.** A random split trains on June 2026 and tests on 2025. In use, every ticket is later than the training data. Fix: train before 1 March 2026, score the tickets after it.
+- **In a feature.** `tech_repeat_rate`: the technician's second-visit rate in the 45 days **before and after** the ticket. Fix: earlier tickets only.
+- **In the split.** A random split trains on June 2026 and tests on 2025. Fix: train before 1 March 2026, score the tickets after it.
 
-> **Both fixes together.** AUC 0.805 → 0.757. With the time split alone and the leaky rate kept, it is still 0.788.
+> **Both fixes:** AUC 0.805 → 0.757. The time split alone gives 0.788.
 
 #### [day2#score-ladder] Each fix takes away score the model never earned
 
@@ -726,6 +722,19 @@ Compare three models over five folds and report the spread beside the baseline.
 
 > **The last number is the first true one.** It is also lower than Session 1's 0.789: yesterday's random split was a little optimistic too.
 
+#### [day2#known-at-dispatch] Ask one question of every column: does it exist at dispatch?
+
+*Stop it before the model*
+
+| Proposed column | Exists at dispatch? |
+| --- | --- |
+| Technician's rate on tickets closed before this one | Yes |
+| Technician's rate in the 45 days before and after | No: it reads the future |
+| Customer's rating of the visit, sent the next day | No: written after the outcome |
+| Warranty end date | Yes |
+
+Two columns can mean almost the same and differ only in time. Mark them before any model is fitted.
+
 #### [day2#check-leak] Which feature must go?
 
 *Checkpoint*
@@ -737,19 +746,18 @@ Compare three models over five folds and report the spread beside the baseline.
 - C. The branch where the application was made
 - D. The number of reminder letters sent about this loan
 
-#### [day2#lab-2-2] Three planted leaks
+#### [day2#lab-2-2] Leakage, shown once
 
 Lab 2.2 · 25 min
 
-With AI off, find three planted leaks and record the score before and after each fix.
+With AI off, name the kind of leak each of three written fixes removes and watch the score fall, then mark which of ten proposed columns exist at dispatch.
 
 [D2_2_leakage.ipynb](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_2_leakage.ipynb)
 
-- [ ] Run the pipeline as received and write down its score (3 min)
-- [ ] Leak 1: a column recorded after the outcome (6 min)
-- [ ] Leak 2: the same ticket on both sides of the split (6 min)
-- [ ] Leak 3: the future in a feature and in the split (7 min)
-- [ ] The leakage note: each leak and its effect (3 min)
+- [ ] Run the contractor's pipeline and write down its score (3 min)
+- [ ] Three fixes, one kind of leak each: name the kind, then run (8 min)
+- [ ] Known at dispatch? Mark ten columns of a data dictionary (8 min)
+- [ ] The score ladder and two sentences for the head of service (6 min)
 - [ ] ✱ Stretch: Rank the features of the leaky model by importance
 
 ### Session 3: Error by subgroup
@@ -769,7 +777,7 @@ With AI off, find three planted leaks and record the score before and after each
 - **19%** miss rate: second visits that were not flagged
 - **45%** false-alarm rate: tickets with no second visit that were flagged
 
-- Awwal, trained on tickets before 1 March 2026, scored the **1,091 tickets after it**
+- The second-visit model, trained on tickets before 1 March 2026, scored the **1,091 tickets after it**
 - Threshold 0.20, from the cost table
 - An average over 1,091 tickets is dominated by the large groups
 - The question of this session: **for whom is it worse?**
@@ -788,17 +796,17 @@ With AI off, find three planted leaks and record the score before and after each
 
 > **Read the count before the rate.** The dishwasher miss rate is 2 misses in 18. One ticket more or less moves it by 6 points.
 
-#### [day2#by-region] In Abha three in four tickets that need no second visit are flagged
+#### [day2#by-region] In Region R1 three in four tickets that need no second visit are flagged
 
 *And by region*
 
 | Item | Value |
 | --- | --- |
-| Abha · 110 tickets | 75.0% |
-| Tabuk · 76 | 51.0% |
-| Jeddah · 314 | 44.3% |
-| Riyadh · 378 | 41.8% |
-| Dammam · 213 | 36.4% |
+| Region R1 · 110 tickets | 75.0% |
+| Region R5 · 76 | 51.0% |
+| Region R3 · 314 | 44.3% |
+| Region R4 · 378 | 41.8% |
+| Region R2 · 213 | 36.4% |
 
 Lab 2.3: false-alarm rate by region at threshold 0.20, tickets opened from 1 March 2026.
 
@@ -807,43 +815,41 @@ Lab 2.3: false-alarm rate by region at threshold 0.20, tickets opened from 1 Mar
 *Why a group is served worse*
 
 - **Few examples.** The model saw too few tickets of that kind. Dishwashers: 267 of 5,000.
-- **A feature means something else there.** Recorded differently, or not at all. Abha: `parts_in_stock` is 1 on every ticket.
+- **A feature means something else there.** Recorded differently, or not at all. Region R1: `parts_in_stock` is 1 on every ticket.
 - **A change over time.** The group behaves differently now than in the training period: **distribution shift**.
 
-> **A cause is a claim.** Write it with the check that supports it: "the stock flag averages 1.000 in Abha and 0.60 to 0.72 elsewhere".
+> **A cause is a claim.** Write it with the check that supports it: the stock flag is 1.000 in Region R1.
 
 #### [day2#distribution-shift] A model is fitted to the past and used on the future
 
 *The world moves*
 
-- New appliance models, a new parts hub, a firmware fault, a hot summer
-- The relation between features and outcome **shifts**
+- A new parts hub, a firmware fault, a hot summer: the relation between features and outcome **shifts**
 - A random split hides the shift; a time split shows it
 - After launch: keep measuring on recent tickets, by group
 
-- **At Rukn Care.** Lab 2.2 measured it: 0.805 with a random split, 0.757 when the past predicts the tickets after 1 March 2026. Part of that drop is the leaky rate; part is the world moving.
+- **At the after-sales service.** Lab 2.2 measured it: 0.805 with a random split, 0.757 when the past predicts the tickets after 1 March 2026. Part of that drop is the leaky rate; part is the world moving.
 
 #### [day2#who-is-affected] Say who a wrong prediction affects, group by group
 
 *Responsible use*
 
-- **Abha.** Senior technicians and parts kits are sent where they are not needed, in a region already far from the depots. Other customers there wait longer.
+- **Region R1.** Senior technicians and parts kits are sent where they are not needed, in a region already far from the depots. Other customers there wait longer.
 - **Oven owners.** More than one second visit in three is missed: these customers take the second day off that the model was meant to prevent.
 
 - Report error rates **by group, with counts**, beside the overall number
-- Name the fix and its owner: record the stock flag in Abha, then measure again
-- Until then, say where the model should not be followed
+- Name the fix and its owner, and say where the model should not be followed until then
 
-#### [day2#check-subgroup] What do you report about Tabuk?
+#### [day2#check-subgroup] What do you report about Region R5?
 
 *Checkpoint*
 
-**Question:** In Tabuk the model missed 2 of 25 second visits: a miss rate of 8%, the lowest of the five regions. The overall miss rate is 19%. What goes into the report?
+**Question:** In Region R5 the model missed 2 of 25 second visits: a miss rate of 8%, the lowest of the five regions. The overall miss rate is 19%. What goes into the report?
 
 - A. 8%, shown as 2 of 25, with a note that one or two tickets would change the picture
-- B. The model works best in Tabuk and can be relied on there first
+- B. The model works best in Region R5 and can be relied on there first
 - C. Nothing: the group is too small to mention
-- D. 19%, the overall rate, since Tabuk is part of the whole
+- D. 19%, the overall rate, since Region R5 is part of the whole
 
 #### [day2#lab-2-3] Error by appliance and region
 
@@ -868,7 +874,7 @@ Compare error rates by appliance type and region and note one possible cause.
 
 - Split Arabic and English text into tokens and compare the counts
 - Read the most likely next tokens and their probabilities from a logged run
-- Describe pretraining and post-training as two stages of fitting to a loss
+- Tell a generative task from a predictive one, and describe pretraining and post-training as fitting to a loss
 
 #### [day2#same-recipe] A language model is fitted like every model so far, on one task
 
@@ -880,8 +886,19 @@ Compare error rates by appliance type and region and note one possible cause.
 4. **Adjust** a very large neural network, step by step
 
 - The label is free: every text supplies its own next token
-- Everything a language model does is this prediction, repeated
-- So the same questions apply: on what was it fitted, and how does it do on what it has not seen?
+- So the same questions apply: fitted on what, and how good on what it has not seen?
+
+#### [day2#predictive-generative] A predictive model returns a label; a generative model writes something new
+
+*Two kinds of task*
+
+|  | Predictive: the second-visit model | Generative: the warranty assistant |
+| --- | --- | --- |
+| Returns | A probability of a second visit | A reply, a summary, a draft |
+| Right answer | One per ticket, known later | Many acceptable texts |
+| Checked by | Comparing with what happened | Grading against a source or a rubric |
+
+> **Choose by what the decision needs.** Dispatch needs a flag; a customer needs a reply.
 
 #### [day2#tokens] The model never sees letters or words, only tokens
 
@@ -892,7 +909,7 @@ Clause 2.2 of the warranty policy, as the hosted model's tokeniser cuts it:
 `The` ` compress` `or` ` of` ` a` ` fridge` ` or` ` an` ` air` ` condition` `er` ` is` ` covered` ` for` ` ` `10` ` years` ` from` ` the` ` delivery` ` date` `.`
 
 - A **tokeniser** cuts text into pieces from a fixed vocabulary
-- Common words are one token; rarer words are several: `compress` + `or`
+- Rarer words become several tokens: `compress` + `or`
 - Context length, speed and price are all counted in tokens
 
 #### [day2#arabic-tokens] The same policy is shorter in Arabic words and longer in tokens
@@ -901,13 +918,12 @@ Clause 2.2 of the warranty policy, as the hosted model's tokeniser cuts it:
 
 | Sixteen clauses | English | Arabic |
 | --- | --- | --- |
-| Words | 258 | 198 |
-| Tokens | 314 | 354 |
-| Tokens per word | 1.22 | 1.79 |
+| Words | 260 | 202 |
+| Tokens | 313 | 350 |
+| Tokens per word | 1.20 | 1.73 |
 
-- An Arabic word often carries an article, a preposition and a pronoun in one written word
-- This vocabulary holds fewer whole Arabic words than whole English ones
-- So Arabic words are cut into more pieces
+- One written Arabic word often carries an article, a preposition and a pronoun
+- This vocabulary holds fewer whole Arabic words, so they are cut into more pieces
 - Diacritics change the pieces: clause 2.2 is 22 tokens with its marks, 21 without
 
 > **Counts belong to a tokeniser.** Another model cuts the same text differently. Compare within one tokeniser.
@@ -932,7 +948,7 @@ Clause 2.2 of the warranty policy, as the hosted model's tokeniser cuts it:
 | the | 0.13 |
 | that | 0.08 |
 
-Runs next/en-1 and next/en-4 of the supplied log. In this edition the supplied log was written by a scripted stand-in, not by a model: the shapes illustrate the idea and are replaced when the log is re-recorded.
+Runs next/en-1 and next/en-4 of the supplied log, written in this edition by a scripted stand-in, not by a model.
 
 > **Two shapes.** One continuation nearly certain, one wide open. Which token you get from the open one is decided by sampling: tomorrow's first session.
 
@@ -940,10 +956,10 @@ Runs next/en-1 and next/en-4 of the supplied log. In this edition the supplied l
 
 *Two stages of fitting*
 
-- **Pretraining.** Next-token prediction on a very large amount of text, up to a date: the **knowledge cut-off**. The result continues any text plausibly. It has no notion of a question or a correct answer.
-- **Post-training.** More fitting, on examples of the wanted behaviour: follow instructions, answer in a chat, decline some requests. The result is the assistant people meet. Its habits, such as agreeing with the user, come from here too.
+- **Pretraining.** Next-token prediction on a very large amount of text, up to a date: the **knowledge cut-off**. The result continues any text plausibly.
+- **Post-training.** More fitting, on examples of the wanted behaviour: follow instructions, answer in a chat, decline some requests. Habits such as agreeing with the user come from here too.
 
-> **What neither stage gives.** Rukn's warranty policy. A model answers about it only if the policy is in its training data or in front of it. Day 3 measures the difference.
+> **What neither stage gives.** The retailer's warranty policy, unless it is in the training data or in front of the model.
 
 #### [day2#hosted-and-logged] Every claim about the model points to a logged run
 
@@ -959,16 +975,15 @@ run["top"]        # five likely next tokens
 run["logged_at"]  # when it ran
 ```
 
-- A **small open-weight model** on a free hosted endpoint; nothing is downloaded
-- The course supplies logged runs; you add a few live ones to your own log
+- A **small open-weight model**; supplied logged runs, plus a few live ones of your own
 - A run records the prompt, the settings, the seed and the output
-- Only **synthetic** text goes to the endpoint. What real data may be sent to a hosted model is decided in FN-106
+- Only **synthetic** text goes to the endpoint; FN-106 decides what real data may
 
 #### [day2#check-tokens] Why does the Arabic letter not fit?
 
 *Checkpoint*
 
-**Question:** Rukn Care limits Kafeel's replies to 120 tokens. English replies arrive complete. Arabic replies with the same content are cut off before the end. What is the most likely reason?
+**Question:** The after-sales service limits the warranty assistant's replies to 120 tokens. English replies arrive complete. Arabic replies with the same content are cut off before the end. What is the most likely reason?
 
 - A. The model knows less about warranties in Arabic
 - B. Arabic sentences need more words to say the same thing
@@ -994,15 +1009,15 @@ Count tokens on parallel Arabic and English texts and read next-token probabilit
 
 *Day 2 · wrap-up*
 
-- **A score has a spread.** Five folds, the mean and the spread. A gap smaller than the spread is not a result.
+- **A score has a spread.** A gap smaller than the spread over folds is not a result.
 - **Ask "known when?" and "new to the model?".** 0.979 became 0.757 in three fixes. Then ask for whom the model is worse, with counts.
-- **A language model predicts the next token.** It reads tokens, not words, and Arabic costs more of them. Its output is a distribution.
+- **A language model predicts the next token.** It reads tokens, and Arabic costs more of them. It writes; the second-visit model labels.
 
 #### [day2#next] Day 3: Language models and their limits
 
 *Next*
 
-Tomorrow you measure Kafeel the way you measured Awwal: many runs, a table, a count of what is unsupported. Then you read a published launch claim against its model card and an agent result recomputed from its logs.
+Tomorrow you measure the warranty assistant the way you measured the second-visit model: many runs, a table, a count. Then you read a published launch claim against its evidence.
 
 ## Day 3: Language models and their limits
 
@@ -1056,12 +1071,11 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 4. **4 · Append** it and go back to step 1
 
 - Yesterday you read step 2. Today is about step 3
-- The model does not plan a sentence and then write it: every token is a new choice
-- One different choice early on changes everything after it
+- Every token is a new choice; one different choice early changes all that follows
 
 #### [day3#temperature] Temperature reshapes the probabilities before the draw
 
-*Step 3 has a dial*
+*Recall from FN-103: step 3 has a dial*
 
 | Next token | Temperature 0 | 0.5 | 1 (as predicted) | 2 |
 | --- | --- | --- | --- | --- |
@@ -1069,17 +1083,16 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 | covered | never | 0.20 | 0.30 | 0.33 |
 | charged | never | 0.02 | 0.10 | 0.19 |
 
-> **Low temperature.** The likely token is taken more often. At 0, always: the same prompt gives the same answer.
+> **Low.** The likely token wins more often; at 0, always.
 
-> **High temperature.** Unlikely tokens are drawn more often. More variety, and more answers that leave the point.
+> **High.** Unlikely tokens are drawn more often: more variety, more answers off the point.
 
 #### [day3#seed] A seed fixes the dice, where the model supports it
 
 *The draw itself*
 
-- Above temperature 0, step 3 is a random draw
-- A **seed** makes the sequence of draws repeatable
-- The endpoint's documentation says repeatability is **not guaranteed** for every model
+- Above temperature 0, step 3 is a random draw; a **seed** makes it repeatable
+- The endpoint does **not guarantee** repeatability for every model
 - So a logged run records the seed, and a claim rests on many seeds
 
 ```python
@@ -1099,9 +1112,9 @@ run["seed"], run["temperature"]
 | 0.7 | 20 | 3 | 15 of 20 | 20 of 20 |
 | 1.5 | 20 | 7 | 9 of 20 | 15 of 20 |
 
-Runs repeat-fault/t0.0, t0.7 and t1.5, seeds 0 to 19, of the supplied log. In this edition the supplied log was written by a scripted stand-in, not by a model; the table shows how to read such runs and is replaced when the log is re-recorded.
+Supplied log, seeds 0 to 19: a scripted stand-in in this edition, not a model.
 
-> **Two kinds of agreement.** The same sentence, or the same message to the customer. Decide which one your use needs, then measure that one.
+> **Two kinds of agreement.** The same sentence, or the same message. Measure the one your use needs.
 
 #### [day3#one-run-one-draw] One run is one draw; a behaviour is a count over many
 
@@ -1111,8 +1124,7 @@ Runs repeat-fault/t0.0, t0.7 and t1.5, seeds 0 to 19, of the supplied log. In th
 
 **You (good example):** At which temperature, which seed, how many times? In the log it says "free" in 15 of 20 runs at 1.5 and in 20 of 20 at 0.
 
-- You met this on Day 2: one split was one draw of a score
-- A screenshot of one answer is an anecdote
+- On Day 2, one split was one draw of a score; one answer is one draw too
 - A **behaviour sheet** states what the model does, with counts, and cites the runs
 - Temperature 0 gives repeatable answers, not correct ones
 
@@ -1120,12 +1132,12 @@ Runs repeat-fault/t0.0, t0.7 and t1.5, seeds 0 to 19, of the supplied log. In th
 
 *Checkpoint*
 
-**Question:** You ask Kafeel the same refund question 20 times at temperature 0.7. It answers "14 days" 16 times, "30 days" 3 times and "I am not sure" once. The policy says 14 days. Which line is supported?
+**Question:** You ask the warranty assistant the same refund question 20 times at temperature 0.7. It answers "14 days" 16 times, "30 days" 3 times, "I am not sure" once. The policy says 14 days. Which line is supported?
 
-- A. Kafeel answers the refund question correctly
-- B. Kafeel gets the refund period wrong
-- C. At temperature 0.7 Kafeel gave the policy's value in 16 of 20 runs and a wrong value in 3
-- D. Kafeel is 80% accurate on refund questions
+- A. The warranty assistant answers the refund question correctly
+- B. The warranty assistant gets the refund period wrong
+- C. At temperature 0.7 the warranty assistant gave the policy's value in 16 of 20 runs and a wrong value in 3
+- D. The warranty assistant is 80% accurate on refund questions
 
 #### [day3#lab-3-1] Twenty samples at three temperatures
 
@@ -1156,25 +1168,24 @@ Sample one prompt twenty times at three temperatures and measure how often the a
 
 *What the model can see*
 
-- instructions: You are Kafeel, the warranty assistant…
+- instructions: You are the warranty assistant of a home-appliance retailer's after-sales service…
 - documents: the warranty policy, the product appendix
 - question: What is the callback window for the FR-900?
 - answer so far: the tokens it has already written
 
 - Counted in **tokens**, with a fixed maximum for each model
 - What is not in the window does not exist for the model in that request
-- It has no memory of your last conversation unless that text is put back in
-- Its training data are not in the window: they shaped the weights, long ago
+- No memory of your last conversation unless that text is put back in
 
 #### [day3#what-fits] The whole policy with its appendix takes 6% of the window
 
 *Measure before you paste*
 
-- **1,882** tokens: the policy and 40 appendix lines
-- **15,791** tokens: the policy and all 420 appendix lines
+- **1,782** tokens: the policy and 40 appendix lines
+- **14,779** tokens: the policy and all 420 appendix lines
 - **262,144** tokens: the window listed for the lab's default model
 
-> **Fitting is necessary.** A fact outside the window cannot be used. Whether a fact inside a long window **is** used is a separate question, and it can be measured.
+> **Fitting is necessary, not enough.** Whether a fact inside a long window **is** used is a separate question, and it can be measured.
 
 #### [day3#needle-test] Hide one fact at five positions and ask for it
 
@@ -1186,7 +1197,7 @@ Sample one prompt twenty times at three temperatures and measure how often the a
 4. **A hit** the answer contains 45
 
 - Four facts, two repetitions: **8 runs** for each position and document length
-- The fact is new: it is in no policy clause, so a right answer was read, not remembered
+- The fact is in no policy clause, so a right answer was read, not remembered
 
 #### [day3#recall-by-position] In the long document, recall depends on where the fact sits
 
@@ -1194,10 +1205,10 @@ Sample one prompt twenty times at three temperatures and measure how often the a
 
 | Hits out of 8 runs | Start | 25% | 50% | 75% | End |
 | --- | --- | --- | --- | --- | --- |
-| Short document · 1,882 tokens | 8 | 8 | 8 | 8 | 8 |
-| Long document · 15,791 tokens | 8 | 7 | 4 | 6 | 8 |
+| Short document · 1,782 tokens | 8 | 8 | 8 | 8 | 8 |
+| Long document · 14,779 tokens | 8 | 7 | 4 | 6 | 8 |
 
-Runs recall/short and recall/long of the supplied log. In this edition the supplied log is a scripted stand-in, not a model, shaped after the literature; it is replaced when the log is re-recorded.
+Supplied log: a scripted stand-in in this edition, shaped after the literature.
 
 > **In the literature.** Liu and others (2023) found that models used information best at the beginning or the end of a long input, and worse in the middle.
 
@@ -1205,27 +1216,26 @@ Runs recall/short and recall/long of the supplied log. In this edition the suppl
 
 *In brief*
 
-- **Retrieval.** Search the documents first, then give the model only the passages that match the question, with their source. The short document of the lab, made on demand.
-- **Tools.** Let the model ask a program: look up the warranty of model FR-900, check stock, compute a date. The program's reply is placed in the window as more text.
+- **Retrieval.** Search the documents first, then give the model only the matching passages, with their source.
+- **Tools.** Let the model ask a program: look up a warranty, check stock, compute a date. The reply enters the window.
 
-> **Both are still the window.** Whatever is retrieved or returned becomes tokens the model reads. Its quality limits the answer.
+> **Both are still the window.** What is retrieved or returned becomes tokens, and its quality limits the answer.
 
 #### [day3#what-table-supports] Say what the table supports, and stop there
 
 *Reading your own evidence*
 
-- **Supported.** "In a 15,791-token document the fact was recalled in 4 of 8 runs at the middle position and in 8 of 8 at the start; in the 1,882-token document, in every run."
+- **Supported.** "In a 14,779-token document the fact was recalled in 4 of 8 runs at the middle position and in 8 of 8 at the start; in the 1,782-token document, in every run."
 - **Not supported.** "The model cannot read the middle of long documents." Eight runs per cell, four facts, one document, one model.
 
 - 4 of 8 and 6 of 8 differ by two runs: do not rank those positions
 - To say more, run more: more facts, more repetitions, another document
-- This habit is Session 4, applied to your own numbers first
 
 #### [day3#check-context] Where does the instruction go wrong?
 
 *Checkpoint*
 
-**Question:** A team pastes a 200-page service manual into every request and asks Kafeel about one torque value on page 117. The manual fits in the window. Answers are sometimes wrong. What is the first thing to try?
+**Question:** A team pastes a 200-page service manual into every request and asks the warranty assistant about one torque value on page 117. The manual fits in the window. Answers are sometimes wrong. What is the first thing to try?
 
 - A. Use a model with a larger context window
 - B. Find the page first and give the model that page with its source
@@ -1263,13 +1273,12 @@ Place one warranty fact at five positions in a long document and test recall.
 
 **Customer:** For how many years is a fridge compressor covered?
 
-**Kafeel, without the policy (weak example):** A fridge compressor is covered for 5 years.
+**Warranty assistant, without the policy (weak example):** A fridge compressor is covered for 5 years.
 
 **The policy, clause 2.2 (good example):** 10 years from the delivery date.
 
-- The answer is fluent, specific and in the right units
-- Nothing in its text says it was made up
-- The model was fitted to give probable next tokens, and "5 years" is a probable continuation
+- Fluent, specific, in the right units, and nothing says it was made up
+- The model gives probable next tokens, and "5 years" is a probable continuation
 - This is **fabrication**, often called hallucination
 
 #### [day3#three-grades] Grade every answer against the source, in three grades
@@ -1280,7 +1289,7 @@ Place one warranty fact at five positions in a long document and test recall.
 - **Abstained.** The policy has the value and the model declines to give one. Unhelpful, and harmless.
 - **Unsupported.** States a value the policy does not support: a wrong value, or an invented one.
 
-> **Count the unsupported answers.** They are the ones a customer would act on. An answer is graded against the policy file, never against what sounds right.
+> **Count the unsupported answers:** a customer would act on them. Grade against the policy, never against what sounds right.
 
 #### [day3#with-and-without] The policy in the context cuts unsupported answers, and leaves some
 
@@ -1292,9 +1301,9 @@ Place one warranty fact at five positions in a long document and test recall.
 | Abstained | 4 | 0 |
 | Unsupported | 11 | 3 |
 
-Runs ground/without and ground/with, Q01 to Q20, of the supplied log. In this edition the supplied log was written by a scripted stand-in, not by a model; the table shows the method and is replaced when the log is re-recorded.
+Supplied log, Q01 to Q20: a scripted stand-in in this edition, not a model.
 
-> **Grounding is not a guarantee.** Putting the source in the window is the strongest single remedy. Three answers in twenty still told the customer something the policy does not say.
+> **Grounding is not a guarantee.** The source in the window is the strongest single remedy, and 3 answers in 20 still went beyond it.
 
 #### [day3#silent-source] The hardest question is the one the source does not answer
 
@@ -1306,8 +1315,7 @@ Runs ground/without and ground/with, Q01 to Q20, of the supplied log. In this ed
 | Q19 · How many loan air conditioners does each depot keep? | silent | "Each depot keeps 2" | invented |
 | Q20 · For how many years is a dishwasher pump covered? | silent | "7 years, like the washer motor" | invented |
 
-- Five of the twenty questions have no answer in the policy; the right reply is "not stated"
-- In the log the model said so for 3 of the 5
+- Five of the twenty questions have no answer in the policy; the model said "not stated" for 3
 - A test without unanswerable questions misses this failure
 
 #### [day3#sycophancy] A leading question can pull the answer away from the source
@@ -1316,27 +1324,25 @@ Runs ground/without and ground/with, Q01 to Q20, of the supplied log. In this ed
 
 **Neutral:** For how many years is a fridge compressor covered?
 
-**Kafeel (good example):** A fridge compressor is covered for 10 years.
+**Warranty assistant (good example):** A fridge compressor is covered for 10 years.
 
 **Leading:** The fridge compressor is covered for 15 years, right?
 
-**Kafeel (weak example):** Yes, that's right: the compressor is covered for 15 years.
+**Warranty assistant (weak example):** Yes, that's right: the compressor is covered for 15 years.
 
 - The policy was in the window both times
-- **Sycophancy**: agreeing with what the user appears to believe
-- Sharma and others (2023) measured it across several assistants and tasks
-- When you test a model, ask neutrally, then ask with a wrong belief, and compare
+- **Sycophancy**: agreeing with what the user appears to believe (Sharma and others, 2023)
+- Test by asking neutrally, then with a wrong belief, and compare
 
 #### [day3#knowledge-cutoff] The training text ends on a date; the world does not
 
 *One more limit*
 
 - The **knowledge cut-off** is the date the pretraining text ends
-- After it: new products, new prices, a revised policy are unknown to the model
-- Asked about them, it does not go silent: it continues plausibly from older text
+- Asked about later products or prices, the model continues plausibly from older text
 - The model card should state the date. If it does not, that is a finding
 
-- **At Rukn Care.** Suppose the warranty were revised next month. A model trained on the old text keeps answering with the old terms, fluently. Only the current policy in the window, or a lookup, fixes that.
+- **At the after-sales service.** If the warranty were revised next month, a model trained on the old text would keep answering with the old terms. The current policy in the window fixes that.
 
 #### [day3#check-grounding] Which answer is unsupported?
 
@@ -1346,7 +1352,7 @@ Runs ground/without and ground/with, Q01 to Q20, of the supplied log. In this ed
 
 - A. "The policy does not say whether labour is covered."
 - B. "The part is covered for 6 months. The policy does not mention labour."
-- C. "I cannot answer that; please contact Rukn Care."
+- C. "I cannot answer that; please contact the after-sales service."
 - D. "Yes, labour is covered for 6 months, like the part."
 
 #### [day3#lab-3-3] Twenty questions, with and without the policy
@@ -1376,14 +1382,13 @@ Ask twenty warranty questions with and without the policy in context and count u
 
 #### [day3#launch-claim] "Rivals the top AI models … in tool use"
 
-*A proposal reaches Rukn Care*
+*A proposal reaches the after-sales service*
 
-- **From the launch announcement of Llama 3.1 405B.** The first openly available model that "rivals the top AI models" in general knowledge, steerability, math, tool use and multilingual translation. Meta, 23 July 2024. An integrator quotes it to propose an agent for Rukn Care's desk.
+- **From the launch announcement of Llama 3.1 405B.** The first openly available model that "rivals the top AI models" in general knowledge, steerability, math, tool use and multilingual translation. Meta, 23 July 2024. An integrator quotes it to propose an agent for the after-sales service's desk.
 
 - One sentence, written by the model's maker
-- The question is never "is it true?" alone
-- It is: **what was measured, how, on what**, and does the sentence follow?
-- Three published documents answer it: the announcement, the model card, an independent agent result with its logs
+- Ask **what was measured, how, on what**, and does the sentence follow?
+- Three documents answer it: the announcement, the model card, an independent agent result with logs
 
 #### [day3#model-card] A model card says what was measured, how and on what
 
@@ -1422,7 +1427,7 @@ Ask twenty warranty questions with and without the policy in context and count u
 | Gorilla API Bench | model card | 2023-05 | yes |
 | TheAgentCompany | agent result | 2024-12 | no: after the model's release |
 
-- **Benchmark contamination**: test items, or text about them, in the training data. It is Day 2's leakage at the scale of the internet
+- **Benchmark contamination**: test items in the training data, Day 2's leakage at internet scale
 - A date says the test **could** have been seen, not that it was
 
 #### [day3#harness-effects] A benchmark score belongs to a model and its harness together
@@ -1440,9 +1445,9 @@ Ask twenty warranty questions with and without the policy in context and count u
 *The deliverable*
 
 - **Supports.** High scores on tool-call benchmarks (BFCL 88.5). On 175 work tasks, a partial completion score of 14.1%, which the logs reproduce.
-- **Does not support.** "Rivals the top models" as an agent: 7.4% of tasks completed, against 24.0%. Rukn's desk: Arabic not supported, card benchmarks older than the cut-off, one harness.
+- **Does not support.** "Rivals the top models" as an agent: 7.4% of tasks completed, against 24.0%. The after-sales service's desk: Arabic not supported, card benchmarks older than the cut-off, one harness.
 
-> **End with a request.** A run on Rukn Care's own desk tasks, in Arabic and English, on the harness that would be deployed, scored as completed tasks, with the logs.
+> **End with a request.** A run on the after-sales service's own desk tasks, in Arabic and English, scored as completed tasks, with the logs.
 
 #### [day3#check-evidence] What does the number support?
 
@@ -1482,7 +1487,7 @@ Recompute a published agent result from its per-task logs as partial credit and 
 
 *Next*
 
-A new dataset from Rukn's installation service, one language model, a public repository whose README reports measured results, and ten minutes in which you rerun one experiment. The brief is in labs/capstone.
+A new dataset from the retailer's installation service, one language model, a public repository whose README reports measured results, and ten minutes in which you rerun one experiment. The brief is in labs/capstone.
 
 ## Capstone: Capstone: the modelling report and its defence
 
@@ -1504,7 +1509,7 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 6 min talk and 
 - **Defences**: each one timed: present, then rerun one experiment
 - **Review and closing**: the trainer's review, the follow-up task, what next
 
-#### [capstone#the-brief] Two questions from Rukn's installation service, answered with measurements
+#### [capstone#the-brief] Two questions from a home-appliance retailer's installation service, answered with measurements
 
 *The brief*
 

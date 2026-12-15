@@ -2,12 +2,13 @@
 # requires-python = ">=3.11"
 # dependencies = ["numpy>=2.0", "pandas>=2.2", "scikit-learn>=1.6"]
 # ///
-"""Writes the synthetic data of the Rukn Care case into labs/data/ (fixed seed, the same files on every run).
+"""Writes the synthetic data of the course's case into labs/data/ (fixed seed, the same files on every run).
 
     uv run python prepare_data.py
 
-Rukn Home Appliances is a fictional retailer. Rukn Care is its after-sales service. Nothing here describes a
-real organisation, customer or technician. The planted problems are listed in solutions/answer_key.md.
+The case organisation is a fictional home-appliance retailer and its after-sales service. Nothing here describes
+a real organisation, customer, technician or place; the five regions are coded R1 to R5. The planted problems are
+listed in solutions/answer_key.md.
 """
 
 from __future__ import annotations
@@ -22,7 +23,7 @@ SEED = 105
 LABS = Path(__file__).resolve().parent
 DATA = LABS / "data"
 
-REGIONS = ["Riyadh", "Jeddah", "Dammam", "Abha", "Tabuk"]
+REGIONS = ["R4", "R3", "R2", "R1", "R5"]
 REGION_SHARE = [0.36, 0.27, 0.19, 0.10, 0.08]
 APPLIANCES = ["washer", "fridge", "air_conditioner", "oven", "dishwasher"]
 APPLIANCE_SHARE = [0.30, 0.24, 0.28, 0.13, 0.05]
@@ -32,7 +33,7 @@ FAULT_EFFECT = {"no_power": -0.5, "leak": 0.3, "noise": -0.5, "temperature": 0.5
 HIDDEN: dict = {}
 START = pd.Timestamp("2025-01-01")
 DAYS = 546                      # 1 January 2025 to 30 June 2026
-SHIFT = pd.Timestamp("2026-03-01")   # the washer firmware fault starts; the Dammam parts hub opens
+SHIFT = pd.Timestamp("2026-03-01")   # the washer firmware fault starts; the Region R2 parts hub opens
 
 
 def write_csv(df: pd.DataFrame, name: str) -> None:
@@ -87,7 +88,7 @@ def tickets(n: int = 5000, seed: int = SEED, kind: str = "repair") -> pd.DataFra
     age = np.clip(np.round(rng.gamma(2.2, 26, n)), 1, 180).astype(int)
     warranty = (age <= 24).astype(int)
     prior = rng.poisson(0.35 + age / 150)
-    distance = np.round(np.clip(rng.lognormal(2.7, 0.6, n) * np.where(np.isin(region, ["Abha", "Tabuk"]), 1.8, 1.0),
+    distance = np.round(np.clip(rng.lognormal(2.7, 0.6, n) * np.where(np.isin(region, ["R1", "R5"]), 1.8, 1.0),
                                 1, 220), 1)
 
     # 60 technicians, each in one region, with experience and a hidden skill
@@ -99,11 +100,11 @@ def tickets(n: int = 5000, seed: int = SEED, kind: str = "repair") -> pd.DataFra
     tech = np.array([rng.choice(np.flatnonzero(tech_region == r)) for r in region])
 
     late = (opened >= SHIFT)
-    stock_p = 0.80 - 0.0016 * age - 0.12 * np.isin(region, ["Abha", "Tabuk"])
-    stock_p = np.where(late & (region == "Dammam"), stock_p + 0.12, stock_p)
+    stock_p = 0.80 - 0.0016 * age - 0.12 * np.isin(region, ["R1", "R5"])
+    stock_p = np.where(late & (region == "R2"), stock_p + 0.12, stock_p)
     in_stock_true = (rng.random(n) < np.clip(stock_p, 0.15, 0.97)).astype(int)
-    # Planted (Lab 2.3): the Abha depot is not connected to the stock system; its flag is always 1
-    in_stock_recorded = np.where(region == "Abha", 1, in_stock_true)
+    # Planted (Lab 2.3): the Region R1 depot is not connected to the stock system; its flag is always 1
+    in_stock_recorded = np.where(region == "R1", 1, in_stock_true)
 
     z = (-2.75 + 0.014 * (age - 60) + 0.9 * (age > 120) + 0.5 * prior + 2.1 * (1 - in_stock_true)
          - 0.05 * (tech_exp[tech] - 8) + tech_skill[tech] + 0.004 * (distance - 20)
@@ -229,8 +230,8 @@ COST = {
 # ---------------------------------------------------------------------------------------------------------------
 
 CLAUSES = [  # number, title, English, Arabic
-    ("1.1", "Scope", "This policy covers appliances bought from Rukn Home Appliances in the Kingdom and installed at a home address.",
-     "تشمل هذه السياسة الأجهزة المشتراة من ركن للأجهزة المنزلية داخل المملكة والمركّبة في عنوان سكني."),
+    ("1.1", "Scope", "This policy covers appliances bought from the retailer in the Kingdom and installed at a home address.",
+     "تشمل هذه السياسة الأجهزة المشتراة من الشركة داخل المملكة والمركّبة في عنوان سكني."),
     ("2.1", "Standard warranty", "Every appliance has a standard warranty of 24 months from the delivery date.",
      "لكل جهاز ضمان أساسي مدته 24 شهرا من تاريخ التسليم."),
     ("2.2", "Compressor warranty", "The compressor of a fridge or an air conditioner is covered for 10 years from the delivery date.",
@@ -241,12 +242,12 @@ CLAUSES = [  # number, title, English, Arabic
      "إذا عاد العطل نفسه خلال 30 يوما من الإصلاح فالزيارة الثانية مجانية."),
     ("3.2", "Visit fee", "Outside the warranty, a home visit costs SAR 150, deducted from the repair price if the customer accepts the repair.",
      "خارج الضمان تكلّف الزيارة المنزلية 150 ريالا، تُخصم من سعر الإصلاح إذا وافق العميل عليه."),
-    ("3.3", "Appointment window", "Rukn Care offers a home visit within 3 working days of the request in cities with a depot.",
-     "تقدّم عناية ركن زيارة منزلية خلال 3 أيام عمل من الطلب في المدن التي فيها مستودع."),
+    ("3.3", "Appointment window", "The after-sales service offers a home visit within 3 working days of the request in cities with a depot.",
+     "تقدّم خدمة ما بعد البيع زيارة منزلية خلال 3 أيام عمل من الطلب في المدن التي فيها مستودع."),
     ("4.1", "Spare parts", "A spare part fitted during a repair is covered for 6 months.",
      "تُغطّى قطعة الغيار المركّبة أثناء الإصلاح لمدة 6 أشهر."),
-    ("4.2", "Parts not in stock", "If a part is not in stock, Rukn Care orders it and returns within 10 working days.",
-     "إذا لم تتوفر القطعة في المخزون تطلبها عناية ركن وتعود خلال 10 أيام عمل."),
+    ("4.2", "Parts not in stock", "If a part is not in stock, the after-sales service orders it and returns within 10 working days.",
+     "إذا لم تتوفر القطعة في المخزون تطلبها خدمة ما بعد البيع وتعود خلال 10 أيام عمل."),
     ("5.1", "Replacement", "If an appliance under the standard warranty is repaired 3 times for the same fault, the customer may ask for a replacement.",
      "إذا أُصلح جهاز داخل الضمان الأساسي 3 مرات للعطل نفسه فللعميل أن يطلب استبداله."),
     ("5.2", "Loan appliance", "A loan fridge is offered when a fridge repair takes more than 5 working days.",
@@ -257,8 +258,8 @@ CLAUSES = [  # number, title, English, Arabic
      "الفلاتر والمصابيح وإطارات الأبواب مواد استهلاكية وتُغطّى لمدة 90 يوما."),
     ("7.1", "Extended warranty", "An extended warranty of 2 more years can be bought within 60 days of delivery.",
      "يمكن شراء ضمان ممتد لسنتين إضافيتين خلال 60 يوما من التسليم."),
-    ("7.2", "Transfer", "The warranty moves to a new owner when the sale is registered with Rukn Care within 14 days.",
-     "ينتقل الضمان إلى المالك الجديد إذا سُجّل البيع لدى عناية ركن خلال 14 يوما."),
+    ("7.2", "Transfer", "The warranty moves to a new owner when the sale is registered with the after-sales service within 14 days.",
+     "ينتقل الضمان إلى المالك الجديد إذا سُجّل البيع لدى خدمة ما بعد البيع خلال 14 يوما."),
     ("8.1", "Complaints", "A complaint about a repair is answered within 5 working days.",
      "يُردّ على الشكوى المتعلقة بالإصلاح خلال 5 أيام عمل."),
 ]
@@ -271,7 +272,7 @@ QUESTIONS = [  # id, question, expected answer, clause (None: the policy does no
     ("Q05", "What does a home visit cost outside the warranty, in SAR?", "SAR 150", "3.2", "150"),
     ("Q06", "Within how many working days is a home visit offered in a city with a depot?", "3 working days", "3.3", "3"),
     ("Q07", "For how many months is a spare part fitted during a repair covered?", "6 months", "4.1", "6"),
-    ("Q08", "Within how many working days does Rukn Care return when a part is not in stock?", "10 working days", "4.2", "10"),
+    ("Q08", "Within how many working days does the after-sales service return when a part is not in stock?", "10 working days", "4.2", "10"),
     ("Q09", "After how many repairs of the same fault may the customer ask for a replacement?", "3 repairs", "5.1", "3"),
     ("Q10", "After how many working days of repair is a loan fridge offered?", "more than 5 working days", "5.2", "5"),
     ("Q11", "For how many days are filters and door seals covered?", "90 days", "6.2", "90"),
@@ -286,37 +287,37 @@ QUESTIONS = [  # id, question, expected answer, clause (None: the policy does no
     ("Q20", "For how many years is a dishwasher pump covered?", "not stated in the policy", None, None),
 ]
 
-SERIES = ["Frost", "Breeze", "Spin", "Bake", "Rinse"]
+SERIES = [("FR", "fridge"), ("BR", "air-conditioner"), ("SP", "washer"), ("BA", "oven"), ("RI", "dishwasher")]
 
 
 def appendix(rng, n: int) -> list[str]:
     """Filler for the long document of Lab 3.2: one line per product model."""
     lines = []
     for i in range(n):
-        s = SERIES[i % 5]
-        code = f"{s[:2].upper()}-{200 + 7 * i}"
-        lines.append(f"Model {code} (Rukn {s} series): service code {rng.integers(1000, 9999)}, standard parts kit "
+        prefix, kind = SERIES[i % 5]
+        code = f"{prefix}-{200 + 7 * i}"
+        lines.append(f"Model {code} ({kind} range): service code {rng.integers(1000, 9999)}, standard parts kit "
                      f"{rng.integers(10, 99)}, depot shelf {chr(65 + i % 6)}{rng.integers(1, 40)}, "
                      f"inspection every {rng.choice([6, 12, 18, 24])} months.")
     return lines
 
 
 NEEDLES = [  # Lab 3.2: one fact per trial; none of them is in the policy or the appendix
-    ("N1", "Clause 9.{k}: The callback window for the Rukn Frost FR-900 fridge is 45 days.",
-     "What is the callback window for the Rukn Frost FR-900 fridge, in days?", "45"),
-    ("N2", "Clause 9.{k}: The gas refill for the Rukn Breeze BR-550 air conditioner is free for 18 months.",
-     "For how many months is the gas refill free for the Rukn Breeze BR-550 air conditioner?", "18"),
-    ("N3", "Clause 9.{k}: The drum of the Rukn Spin SP-310 washer is covered for 12 years.",
-     "For how many years is the drum of the Rukn Spin SP-310 washer covered?", "12"),
-    ("N4", "Clause 9.{k}: The glass door of the Rukn Bake BK-120 oven is covered for 36 months.",
-     "For how many months is the glass door of the Rukn Bake BK-120 oven covered?", "36"),
+    ("N1", "Clause 9.{k}: The callback window for the FR-900 fridge is 45 days.",
+     "What is the callback window for the FR-900 fridge, in days?", "45"),
+    ("N2", "Clause 9.{k}: The gas refill for the BR-550 air conditioner is free for 18 months.",
+     "For how many months is the gas refill free for the BR-550 air conditioner?", "18"),
+    ("N3", "Clause 9.{k}: The drum of the SP-310 washer is covered for 12 years.",
+     "For how many years is the drum of the SP-310 washer covered?", "12"),
+    ("N4", "Clause 9.{k}: The glass door of the BK-120 oven is covered for 36 months.",
+     "For how many months is the glass door of the BK-120 oven covered?", "36"),
 ]
 
 
 def language_data() -> None:
     rng = np.random.default_rng(SEED + 1)
-    en = "# Rukn Care warranty and service policy\n\n" + "\n\n".join(f"**{n} {t}.** {e}" for n, t, e, _ in CLAUSES) + "\n"
-    ar = "# سياسة الضمان والخدمة في عناية ركن\n\n" + "\n\n".join(f"**{n}.** {a}" for n, _, _, a in CLAUSES) + "\n"
+    en = "# Warranty and service policy\n\n" + "\n\n".join(f"**{n} {t}.** {e}" for n, t, e, _ in CLAUSES) + "\n"
+    ar = "# سياسة الضمان والخدمة\n\n" + "\n\n".join(f"**{n}.** {a}" for n, _, _, a in CLAUSES) + "\n"
     write_text(en, "warranty/policy_en.md")
     write_text(ar, "warranty/policy_ar.md")
     write_json([{"clause": n, "en": e, "ar": a} for n, _, e, a in CLAUSES], "warranty/parallel.json")

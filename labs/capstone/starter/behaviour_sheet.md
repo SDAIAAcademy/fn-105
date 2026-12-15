@@ -1,6 +1,6 @@
 # Behaviour sheet
 
-Model: (name, where it is hosted, the day of the runs) · Source text: the Rukn Care warranty policy (synthetic)
+Model: (name, where it is hosted, the day of the runs) · Source text: the retailer's warranty policy (synthetic)
 
 Every line states a count and cites the logged runs it rests on. A line without runs is removed.
 

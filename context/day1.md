@@ -1,7 +1,7 @@
 ---
 course: "How Machine Learning and Language Models Work"
 code: "FN-105"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -32,17 +32,17 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 4 sessions · 4
 - **Session 3 · Overfitting on purpose**: Tree depth as a dial: training and validation curves, and a test set opened once.
 - **Session 4 · Thresholds and the cost of errors**: From a probability to a decision: confusion matrix, precision, recall and a cost table.
 
-#### [day1#case-rukn] One question from the after-sales service of Rukn Home Appliances
+#### [day1#case-after-sales] One question from the after-sales service of a home-appliance retailer
 
 *The case*
 
-- **Rukn Care** repairs washers, fridges, air conditioners, ovens and dishwashers at home, in five regions
+- **The after-sales service** repairs washers, fridges, air conditioners, ovens and dishwashers at home, in five regions
 - About **one repair in four** needs a second visit: the part was missing, or the fault came back
 - A second visit costs the service a trip and costs the customer a day
 - The question: **at dispatch, which tickets will need a second visit?**
 
 - **Who asks.** The head of after-sales decides. The dispatch lead owns the costs. You are the junior analyst.
-- **The data.** 5,000 closed tickets over 18 months. Rukn is fictional and every ticket is synthetic.
+- **The data.** 5,000 closed tickets over 18 months. The retailer (the case organisation) is fictional and every ticket is synthetic.
 
 ### Session 1: Learning by hand
 
@@ -307,7 +307,7 @@ Figure: Lab 1.3: accuracy (%) for tree depths 1 to 20, 3,000 training and 1,000 
 - The pattern returns in new tickets; the accidents do not
 - So the training score rises with capacity, always, and proves nothing
 
-- **At Rukn Care.** At depth 20 the tree has leaves that hold one ticket each. "A 37-month-old oven, 41 km away, in March" is not knowledge about ovens.
+- **At the after-sales service.** At depth 20 the tree has leaves that hold one ticket each. "A 37-month-old oven, 41 km away, in March" is not knowledge about ovens.
 
 #### [day1#choose-then-test] Choose on validation, then open the test set once
 
@@ -375,7 +375,7 @@ Raise tree depth step by step and plot training and validation curves, then choo
 
 *From a model to a decision*
 
-- Awwal, the second-visit model, scores each ticket between 0 and 1
+- The second-visit model scores each ticket between 0 and 1
 - A **threshold** turns the score into a flag: prepare this visit, or not
 - 0.5 is a habit, not a law
 - The right threshold depends on what each kind of error **costs**
@@ -454,7 +454,7 @@ cost = 70 * (TP + FP) + 340 * FN
 
 *Checkpoint*
 
-**Question:** Rukn Care signs a new parts contract: a prepared visit now costs SAR 140 in place of SAR 70. A missed second visit still costs SAR 340. The model is unchanged. What should happen to the threshold?
+**Question:** The after-sales service signs a new parts contract: a prepared visit now costs SAR 140 in place of SAR 70. A missed second visit still costs SAR 340. The model is unchanged. What should happen to the threshold?
 
 - A. It stays at 0.20, because the model has not changed
 - B. It should fall, so that fewer second visits are missed

@@ -1,7 +1,7 @@
 ---
 course: "How Machine Learning and Language Models Work"
 code: "FN-105"
-version: "2027.1.0"
+version: "2027.2.0"
 deck: "capstone"
 day: 4
 language: "en"
@@ -31,7 +31,7 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 6 min talk and 
 - **Defences**: each one timed: present, then rerun one experiment
 - **Review and closing**: the trainer's review, the follow-up task, what next
 
-#### [capstone#the-brief] Two questions from Rukn's installation service, answered with measurements
+#### [capstone#the-brief] Two questions from a home-appliance retailer's installation service, answered with measurements
 
 *The brief*
 

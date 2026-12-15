@@ -1,8 +1,8 @@
 [
  {
   "clause": "1.1",
-  "en": "This policy covers appliances bought from Rukn Home Appliances in the Kingdom and installed at a home address.",
-  "ar": "تشمل هذه السياسة الأجهزة المشتراة من ركن للأجهزة المنزلية داخل المملكة والمركّبة في عنوان سكني."
+  "en": "This policy covers appliances bought from the retailer in the Kingdom and installed at a home address.",
+  "ar": "تشمل هذه السياسة الأجهزة المشتراة من الشركة داخل المملكة والمركّبة في عنوان سكني."
  },
  {
   "clause": "2.1",
@@ -31,8 +31,8 @@
  },
  {
   "clause": "3.3",
-  "en": "Rukn Care offers a home visit within 3 working days of the request in cities with a depot.",
-  "ar": "تقدّم عناية ركن زيارة منزلية خلال 3 أيام عمل من الطلب في المدن التي فيها مستودع."
+  "en": "The after-sales service offers a home visit within 3 working days of the request in cities with a depot.",
+  "ar": "تقدّم خدمة ما بعد البيع زيارة منزلية خلال 3 أيام عمل من الطلب في المدن التي فيها مستودع."
  },
  {
   "clause": "4.1",
@@ -41,8 +41,8 @@
  },
  {
   "clause": "4.2",
-  "en": "If a part is not in stock, Rukn Care orders it and returns within 10 working days.",
-  "ar": "إذا لم تتوفر القطعة في المخزون تطلبها عناية ركن وتعود خلال 10 أيام عمل."
+  "en": "If a part is not in stock, the after-sales service orders it and returns within 10 working days.",
+  "ar": "إذا لم تتوفر القطعة في المخزون تطلبها خدمة ما بعد البيع وتعود خلال 10 أيام عمل."
  },
  {
   "clause": "5.1",
@@ -71,8 +71,8 @@
  },
  {
   "clause": "7.2",
-  "en": "The warranty moves to a new owner when the sale is registered with Rukn Care within 14 days.",
-  "ar": "ينتقل الضمان إلى المالك الجديد إذا سُجّل البيع لدى عناية ركن خلال 14 يوما."
+  "en": "The warranty moves to a new owner when the sale is registered with the after-sales service within 14 days.",
+  "ar": "ينتقل الضمان إلى المالك الجديد إذا سُجّل البيع لدى خدمة ما بعد البيع خلال 14 يوما."
  },
  {
   "clause": "8.1",

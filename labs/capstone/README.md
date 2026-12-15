@@ -2,8 +2,8 @@
 
 How Machine Learning and Language Models Work (FN-105) · individual work · AI policy: **AI-full**, defended live.
 
-Rukn Home Appliances also installs what it sells. An installation appointment that has to be **rescheduled**
-costs the service a trip and the customer a day. The dispatch lead asks whether rescheduled appointments can be
+The home-appliance retailer of the course (the case organisation) also installs what it sells. An installation
+appointment that has to be **rescheduled** costs the service a trip and the customer a day. The dispatch lead asks whether rescheduled appointments can be
 predicted when the appointment is booked, and the head of after-sales asks whether one language model can be trusted with
 warranty questions. You answer both with measured results.
 
@@ -19,7 +19,7 @@ A link to a **public GitHub repository** with:
 | README | `README.md` | The measured results in one table, the limits of each number, and how to rerun everything |
 
 `starter/` holds a README template and a behaviour-sheet template. Copy `installations.csv`, `cost_table.json`
-and the helper module `rukn.py` with the `data/warranty/` folder into your repository.
+and the helper module `appliances.py` with the `data/warranty/` folder into your repository.
 
 If you have not used a public repository before: create an empty public repository on GitHub in the browser,
 choose "uploading an existing file", and drag your files in. Version control itself is the subject of FN-102.

@@ -1,0 +1,12 @@
+{
+ "appliance": true,
+ "prior_visits": true,
+ "parts_in_stock": true,
+ "warranty_end": true,
+ "tech_prior_rate": true,
+ "repair_minutes": false,
+ "customer_rating": false,
+ "invoice_total": false,
+ "parts_ordered_after_visit": false,
+ "tech_repeat_rate": false
+}

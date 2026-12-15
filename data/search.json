@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.0.2",
+  "engine": "1.0.3",
   "build": {
-    "at": "2026-12-14T17:13:50Z",
-    "version": "2027.1.0",
-    "commit": "3e3438f"
+    "at": "2026-12-15T07:30:07Z",
+    "version": "2027.2.0",
+    "commit": "2ccee8b"
   },
   "lang": "en",
   "dir": "ltr",
@@ -29,12 +29,12 @@
     },
     {
       "deck": "day1",
-      "id": "case-rukn",
+      "id": "case-after-sales",
       "n": 3,
       "session": 0,
-      "title": "One question from the after-sales service of Rukn Home Appliances",
-      "text": "The case One question from the after-sales service of Rukn Home Appliances Rukn Care repairs washers, fridges, air conditioners, ovens and dishwashers at home, in five regions About one repair in four needs a second visit: the part was missing, or the fault came back A second visit costs the service a trip and costs the customer a day The question: at dispatch, which tickets will need a second visit? Who asks The head of after-sales decides. The dispatch lead owns the costs. You are the junior analyst. The data 5,000 closed tickets over 18 months. Rukn is fictional and every ticket is synthetic.",
-      "href": "../slides/day1.html#case-rukn"
+      "title": "One question from the after-sales service of a home-appliance retailer",
+      "text": "The case One question from the after-sales service of a home-appliance retailer The after-sales service repairs washers, fridges, air conditioners, ovens and dishwashers at home, in five regions About one repair in four needs a second visit: the part was missing, or the fault came back A second visit costs the service a trip and costs the customer a day The question: at dispatch, which tickets will need a second visit? Who asks The head of after-sales decides. The dispatch lead owns the costs. You are the junior analyst. The data 5,000 closed tickets over 18 months. The retailer (the case organisation) is fictional and every ticket is synthetic.",
+      "href": "../slides/day1.html#case-after-sales"
     },
     {
       "deck": "day1",
@@ -231,7 +231,7 @@
       "n": 25,
       "session": 3,
       "title": "A deep tree learns the accidents of its own tickets",
-      "text": "Why A deep tree learns the accidents of its own tickets Every data set mixes a pattern (parts missing, old appliance) with accidents (this customer, that day) The loss on training tickets rewards learning both The pattern returns in new tickets; the accidents do not So the training score rises with capacity, always, and proves nothing At Rukn Care At depth 20 the tree has leaves that hold one ticket each. \"A 37-month-old oven, 41 km away, in March\" is not knowledge about ovens.",
+      "text": "Why A deep tree learns the accidents of its own tickets Every data set mixes a pattern (parts missing, old appliance) with accidents (this customer, that day) The loss on training tickets rewards learning both The pattern returns in new tickets; the accidents do not So the training score rises with capacity, always, and proves nothing At the after-sales service At depth 20 the tree has leaves that hold one ticket each. \"A 37-month-old oven, 41 km away, in March\" is not knowledge about ovens.",
       "href": "../slides/day1.html#why-it-overfits"
     },
     {
@@ -285,7 +285,7 @@
       "n": 31,
       "session": 4,
       "title": "The model gives a probability; dispatch needs a yes or a no",
-      "text": "From a model to a decision The model gives a probability; dispatch needs a yes or a no Awwal, the second-visit model, scores each ticket between 0 and 1 A threshold turns the score into a flag: prepare this visit, or not 0.5 is a habit, not a law The right threshold depends on what each kind of error costs Ticket Probability Flag at 0.5 Flag at 0.2 RC-101094 0.49 no yes RC-100772 0.09 no no RC-103220 0.25 no yes RC-102011 0.44 no yes",
+      "text": "From a model to a decision The model gives a probability; dispatch needs a yes or a no The second-visit model scores each ticket between 0 and 1 A threshold turns the score into a flag: prepare this visit, or not 0.5 is a habit, not a law The right threshold depends on what each kind of error costs Ticket Probability Flag at 0.5 Flag at 0.2 RC-101094 0.49 no yes RC-100772 0.09 no no RC-103220 0.25 no yes RC-102011 0.44 no yes",
       "href": "../slides/day1.html#probability-to-decision"
     },
     {
@@ -339,7 +339,7 @@
       "n": 37,
       "session": 4,
       "title": "What happens to the threshold?",
-      "text": "Checkpoint What happens to the threshold? Rukn Care signs a new parts contract: a prepared visit now costs SAR 140 in place of SAR 70. A missed second visit still costs SAR 340. The model is unchanged. What should happen to the threshold? It stays at 0.20, because the model has not changed It should fall, so that fewer second visits are missed It should go back to 0.5, the neutral value It should rise: each flag costs more, so fewer tickets are worth flagging",
+      "text": "Checkpoint What happens to the threshold? The after-sales service signs a new parts contract: a prepared visit now costs SAR 140 in place of SAR 70. A missed second visit still costs SAR 340. The model is unchanged. What should happen to the threshold? It stays at 0.20, because the model has not changed It should fall, so that fewer second visits are missed It should go back to 0.5, the neutral value It should rise: each flag costs more, so fewer tickets are worth flagging",
       "href": "../slides/day1.html#check-threshold"
     },
     {
@@ -384,7 +384,7 @@
       "n": 2,
       "session": 0,
       "title": "Evaluation and leakage",
-      "text": "Today Evaluation and leakage Session 1 · Cross-validation One split is one draw: five folds, the spread, and models compared inside it. Session 2 · Finding leakage Three ways the answer reaches the model: a post-outcome column, duplicates and the future. Session 3 · Error by subgroup An average hides groups: error rates by appliance type and region, and who pays for them. Session 4 · Tokens and next-token prediction What a language model reads and what it produces: tokens in, a probability for every next token out.",
+      "text": "Today Evaluation and leakage Session 1 · Cross-validation One split is one draw: five folds, the spread, and models compared inside it. Session 2 · How leakage inflates a score Three ways the answer reaches the model, each shown once on the tickets, and the one question that stops them: was this known at the moment of prediction? Session 3 · Error by subgroup An average hides groups: error rates by appliance type and region, and who pays for them. Session 4 · Tokens and next-token prediction What a language model reads and what it produces: tokens in, a probability for every next token out, and new text where a predictive model returns a label.",
       "href": "../slides/day2.html#agenda"
     },
     {
@@ -420,7 +420,7 @@
       "n": 6,
       "session": 1,
       "title": "AUC: how often the model ranks a second-visit ticket above another",
-      "text": "Today's score AUC: how often the model ranks a second-visit ticket above another 0.5 A coin. The model's probabilities carry no information. About 0.79 Awwal's level: of 100 such pairs, the second-visit ticket gets the higher probability in about 79. 1.0 A perfect ranking. On real data, a reason to look for a leak. Take one ticket that needed a second visit and one that did not AUC needs no threshold, so it compares models before anyone has chosen one The threshold and its cost come afterwards, as on Day 1",
+      "text": "Today's score AUC: how often the model ranks a second-visit ticket above another 0.5 A coin. The model's probabilities carry no information. About 0.79 The second-visit model's level: of 100 such pairs, the second-visit ticket gets the higher probability in about 79. 1.0 A perfect ranking. On real data, a reason to look for a leak. Take one ticket that needed a second visit and one that did not AUC needs no threshold: the threshold and its cost come afterwards, as on Day 1",
       "href": "../slides/day2.html#auc-in-one-line"
     },
     {
@@ -438,7 +438,7 @@
       "n": 8,
       "session": 1,
       "title": "Two models are level; one is clearly behind; all beat the baseline",
-      "text": "The result of Lab 2.1 Two models are level; one is clearly behind; all beat the baseline Model Mean AUC Spread (std) Lowest fold Highest fold Random forest 0.789 0.011 0.773 0.802 Logistic regression 0.785 0.014 0.775 0.809 Tree, depth 4 0.734 0.016 0.710 0.753 Baseline 0.500 0.000 0.500 0.500 A real gap. The single tree is 0.05 behind, several times the spread. Not a gap. Forest against logistic regression: 0.005, less than the spread; the forest is ahead in 2 of 5 folds.",
+      "text": "The result of Lab 2.1 Two models are level; one is clearly behind; all beat the baseline Model Mean AUC Spread (std) Lowest fold Highest fold Random forest 0.789 0.011 0.773 0.802 Logistic regression 0.785 0.014 0.775 0.809 Tree, depth 4 0.734 0.016 0.710 0.753 Baseline 0.500 0.000 0.500 0.500 A real gap. The single tree is 0.05 behind, several times the spread. Not a gap. Forest against logistic regression: 0.005, less than the spread.",
       "href": "../slides/day2.html#cv-results"
     },
     {
@@ -447,7 +447,7 @@
       "n": 9,
       "session": 1,
       "title": "A forest averages many trees; a neural network stacks weighted sums",
-      "text": "Two more model families, in brief A forest averages many trees; a neural network stacks weighted sums Random forest Two hundred trees, each trained on a random part of the tickets and features, voting together. One deep tree overfits. The average of many different ones overfits far less. Small neural network Layers of weighted sums with a bend between them, fitted by the same loss reduction as the line of Lab 1.1. On 4,000 rows of table data it rarely beats a forest. On text and images, with far more data, nothing else comes close.",
+      "text": "Two more model families, in brief A forest averages many trees; a neural network stacks weighted sums Random forest Two hundred trees, each trained on a random part of the tickets and features, voting together. The average of many different trees overfits far less than one deep tree. Small neural network Layers of weighted sums with a bend between them, fitted by the same loss reduction as the line of Lab 1.1. On table data it rarely beats a forest; on text and images it leads.",
       "href": "../slides/day2.html#forest-and-network"
     },
     {
@@ -482,8 +482,8 @@
       "id": "s2",
       "n": 13,
       "session": 2,
-      "title": "Finding leakage",
-      "text": "Session 2 Finding leakage Distinguish target, duplicate and temporal leakage Find each leak in a pipeline and measure the score before and after its fix Fit every preparation step on training data only 02",
+      "title": "How leakage inflates a score",
+      "text": "Session 2 How leakage inflates a score Recognise target, duplicate and temporal leakage from a description of a column or a split Explain how each kind of leak inflates a score, from a demonstration on the repair tickets Decide whether a column exists at the moment the model must decide 02",
       "href": "../slides/day2.html#s2"
     },
     {
@@ -492,7 +492,7 @@
       "n": 14,
       "session": 2,
       "title": "A score of 0.98 on a problem you know is not good news",
-      "text": "A contractor's result A score of 0.98 on a problem you know is not good news 0.979 AUC of the pipeline as received 0.789 the best honest model of Session 1 Same tickets, same kind of model Nobody found a brilliant feature between yesterday and today Leakage : information reaches the model in training that it will not have when it is used The score is real. It is the score of a different, easier problem",
+      "text": "A contractor's result A score of 0.98 on a problem you know is not good news 0.979 AUC of the pipeline as received 0.789 the best honest model of Session 1 Same tickets, same kind of model Leakage : in training, the model reads information it will not have in use The score is real. It is the score of a different, easier problem",
       "href": "../slides/day2.html#too-good"
     },
     {
@@ -510,7 +510,7 @@
       "n": 16,
       "session": 2,
       "title": "A column recorded after the visit is almost the label itself",
-      "text": "Leak 1 A column recorded after the visit is almost the label itself parts_ordered_after_visit Share with a second visit 1 88% 0 3% The data dictionary says: recorded when the first visit ends At dispatch the column does not exist yet Dropping it: AUC 0.979 → 0.911 Read the dictionary before the data: \"recorded when?\" is the whole test",
+      "text": "Fix A · a target leak A column recorded after the visit is almost the label itself parts_ordered_after_visit Share with a second visit 1 88% 0 3% Recorded when the first visit ends At dispatch the column does not exist yet Dropping it: AUC 0.979 → 0.911",
       "href": "../slides/day2.html#target-leak"
     },
     {
@@ -519,7 +519,7 @@
       "n": 17,
       "session": 2,
       "title": "A ticket exported twice sits on both sides of the split",
-      "text": "Leak 2 A ticket exported twice sits on both sides of the split The export ran twice: 1,489 tickets appear two times in 6,489 rows A random split sends one copy to training and its twin to the held-out part A forest memorises its training rows, so it \"predicts\" the twin from memory One row per ticket: AUC 0.911 → 0.805 No row was wrong. Every duplicate is a true ticket. The split was wrong: two rows of one ticket are not two independent examples. The same holds for several tickets of one customer, or several scans of one patient.",
+      "text": "Fix B · a duplicate leak A ticket exported twice sits on both sides of the split The export ran twice: 1,489 tickets appear two times in 6,489 rows A forest memorises its training rows, so it \"predicts\" the twin from memory One row per ticket: AUC 0.911 → 0.805 No row was wrong. The split was wrong: two rows of one ticket are not two independent examples.",
       "href": "../slides/day2.html#duplicate-leak"
     },
     {
@@ -528,7 +528,7 @@
       "n": 18,
       "session": 2,
       "title": "A feature and a split that both use the future",
-      "text": "Leak 3 A feature and a split that both use the future In a feature tech_repeat_rate: the technician's second-visit rate in the 45 days before and after the ticket, the ticket itself included. Fix: the rate from earlier tickets only. In the split A random split trains on June 2026 and tests on 2025. In use, every ticket is later than the training data. Fix: train before 1 March 2026, score the tickets after it. Both fixes together. AUC 0.805 → 0.757. With the time split alone and the leaky rate kept, it is still 0.788.",
+      "text": "Fix C · a temporal leak A feature and a split that both use the future In a feature tech_repeat_rate: the technician's second-visit rate in the 45 days before and after the ticket. Fix: earlier tickets only. In the split A random split trains on June 2026 and tests on 2025. Fix: train before 1 March 2026, score the tickets after it. Both fixes: AUC 0.805 → 0.757. The time split alone gives 0.788.",
       "href": "../slides/day2.html#temporal-leak"
     },
     {
@@ -542,8 +542,17 @@
     },
     {
       "deck": "day2",
-      "id": "check-leak",
+      "id": "known-at-dispatch",
       "n": 20,
+      "session": 2,
+      "title": "Ask one question of every column: does it exist at dispatch?",
+      "text": "Stop it before the model Ask one question of every column: does it exist at dispatch? Proposed column Exists at dispatch? Technician's rate on tickets closed before this one Yes Technician's rate in the 45 days before and after No: it reads the future Customer's rating of the visit, sent the next day No: written after the outcome Warranty end date Yes Two columns can mean almost the same and differ only in time. Mark them before any model is fitted.",
+      "href": "../slides/day2.html#known-at-dispatch"
+    },
+    {
+      "deck": "day2",
+      "id": "check-leak",
+      "n": 21,
       "session": 2,
       "title": "Which feature must go?",
       "text": "Checkpoint Which feature must go? A bank predicts, when a loan is granted, whether it will be repaid. Four candidate features. Which one is a target leak? The applicant's monthly income on the application form The number of loans the applicant repaid before The branch where the application was made The number of reminder letters sent about this loan",
@@ -552,16 +561,16 @@
     {
       "deck": "day2",
       "id": "lab-2-2",
-      "n": 21,
+      "n": 22,
       "session": 2,
-      "title": "Three planted leaks",
-      "text": "Lab 2.2 · 25 min Three planted leaks With AI off, find three planted leaks and record the score before and after each fix. D2_2_leakage.ipynb Run the pipeline as received and write down its score 3 min Leak 1: a column recorded after the outcome 6 min Leak 2: the same ticket on both sides of the split 6 min Leak 3: the future in a feature and in the split 7 min The leakage note: each leak and its effect 3 min ✱ Stretch: Rank the features of the leaky model by importance",
+      "title": "Leakage, shown once",
+      "text": "Lab 2.2 · 25 min Leakage, shown once With AI off, name the kind of leak each of three written fixes removes and watch the score fall, then mark which of ten proposed columns exist at dispatch. D2_2_leakage.ipynb Run the contractor's pipeline and write down its score 3 min Three fixes, one kind of leak each: name the kind, then run 8 min Known at dispatch? Mark ten columns of a data dictionary 8 min The score ladder and two sentences for the head of service 6 min ✱ Stretch: Rank the features of the leaky model by importance",
       "href": "../slides/day2.html#lab-2-2"
     },
     {
       "deck": "day2",
       "id": "s3",
-      "n": 22,
+      "n": 23,
       "session": 3,
       "title": "Error by subgroup",
       "text": "Session 3 Error by subgroup Compute miss and false-alarm rates for each subgroup with its count Propose a cause for a subgroup gap and check it in the data State who a wrong prediction affects 03",
@@ -570,16 +579,16 @@
     {
       "deck": "day2",
       "id": "average-hides",
-      "n": 23,
+      "n": 24,
       "session": 3,
       "title": "The overall error rates look acceptable",
-      "text": "After the launch The overall error rates look acceptable 19% miss rate: second visits that were not flagged 45% false-alarm rate: tickets with no second visit that were flagged Awwal, trained on tickets before 1 March 2026, scored the 1,091 tickets after it Threshold 0.20, from the cost table An average over 1,091 tickets is dominated by the large groups The question of this session: for whom is it worse?",
+      "text": "After the launch The overall error rates look acceptable 19% miss rate: second visits that were not flagged 45% false-alarm rate: tickets with no second visit that were flagged The second-visit model, trained on tickets before 1 March 2026, scored the 1,091 tickets after it Threshold 0.20, from the cost table An average over 1,091 tickets is dominated by the large groups The question of this session: for whom is it worse?",
       "href": "../slides/day2.html#average-hides"
     },
     {
       "deck": "day2",
       "id": "by-appliance",
-      "n": 24,
+      "n": 25,
       "session": 3,
       "title": "By appliance type the rates are far from even",
       "text": "Break it down By appliance type the rates are far from even Appliance Tickets Second visits Miss rate False-alarm rate Washer 327 81 23.5% 34.1% Air conditioner 299 94 11.7% 61.0% Fridge 255 64 18.8% 39.3% Oven 147 32 37.5% 40.0% Dishwasher 63 18 11.1% 71.1% Read the count before the rate. The dishwasher miss rate is 2 misses in 18. One ticket more or less moves it by 6 points.",
@@ -588,52 +597,52 @@
     {
       "deck": "day2",
       "id": "by-region",
-      "n": 25,
+      "n": 26,
       "session": 3,
-      "title": "In Abha three in four tickets that need no second visit are flagged",
-      "text": "And by region In Abha three in four tickets that need no second visit are flagged Abha · 110 tickets 75.0% Tabuk · 76 51.0% Jeddah · 314 44.3% Riyadh · 378 41.8% Dammam · 213 36.4% Lab 2.3: false-alarm rate by region at threshold 0.20, tickets opened from 1 March 2026.",
+      "title": "In Region R1 three in four tickets that need no second visit are flagged",
+      "text": "And by region In Region R1 three in four tickets that need no second visit are flagged Region R1 · 110 tickets 75.0% Region R5 · 76 51.0% Region R3 · 314 44.3% Region R4 · 378 41.8% Region R2 · 213 36.4% Lab 2.3: false-alarm rate by region at threshold 0.20, tickets opened from 1 March 2026.",
       "href": "../slides/day2.html#by-region"
     },
     {
       "deck": "day2",
       "id": "three-suspects",
-      "n": 26,
+      "n": 27,
       "session": 3,
       "title": "Three usual suspects, each checked in the data",
-      "text": "Why a group is served worse Three usual suspects, each checked in the data Few examples The model saw too few tickets of that kind. Dishwashers: 267 of 5,000. A feature means something else there Recorded differently, or not at all. Abha: parts_in_stock is 1 on every ticket. A change over time The group behaves differently now than in the training period: distribution shift. A cause is a claim. Write it with the check that supports it: \"the stock flag averages 1.000 in Abha and 0.60 to 0.72 elsewhere\".",
+      "text": "Why a group is served worse Three usual suspects, each checked in the data Few examples The model saw too few tickets of that kind. Dishwashers: 267 of 5,000. A feature means something else there Recorded differently, or not at all. Region R1: parts_in_stock is 1 on every ticket. A change over time The group behaves differently now than in the training period: distribution shift. A cause is a claim. Write it with the check that supports it: the stock flag is 1.000 in Region R1.",
       "href": "../slides/day2.html#three-suspects"
     },
     {
       "deck": "day2",
       "id": "distribution-shift",
-      "n": 27,
+      "n": 28,
       "session": 3,
       "title": "A model is fitted to the past and used on the future",
-      "text": "The world moves A model is fitted to the past and used on the future New appliance models, a new parts hub, a firmware fault, a hot summer The relation between features and outcome shifts A random split hides the shift; a time split shows it After launch: keep measuring on recent tickets, by group At Rukn Care Lab 2.2 measured it: 0.805 with a random split, 0.757 when the past predicts the tickets after 1 March 2026. Part of that drop is the leaky rate; part is the world moving.",
+      "text": "The world moves A model is fitted to the past and used on the future A new parts hub, a firmware fault, a hot summer: the relation between features and outcome shifts A random split hides the shift; a time split shows it After launch: keep measuring on recent tickets, by group At the after-sales service Lab 2.2 measured it: 0.805 with a random split, 0.757 when the past predicts the tickets after 1 March 2026. Part of that drop is the leaky rate; part is the world moving.",
       "href": "../slides/day2.html#distribution-shift"
     },
     {
       "deck": "day2",
       "id": "who-is-affected",
-      "n": 28,
+      "n": 29,
       "session": 3,
       "title": "Say who a wrong prediction affects, group by group",
-      "text": "Responsible use Say who a wrong prediction affects, group by group Abha Senior technicians and parts kits are sent where they are not needed, in a region already far from the depots. Other customers there wait longer. Oven owners More than one second visit in three is missed: these customers take the second day off that the model was meant to prevent. Report error rates by group, with counts, beside the overall number Name the fix and its owner: record the stock flag in Abha, then measure again Until then, say where the model should not be followed",
+      "text": "Responsible use Say who a wrong prediction affects, group by group Region R1 Senior technicians and parts kits are sent where they are not needed, in a region already far from the depots. Other customers there wait longer. Oven owners More than one second visit in three is missed: these customers take the second day off that the model was meant to prevent. Report error rates by group, with counts, beside the overall number Name the fix and its owner, and say where the model should not be followed until then",
       "href": "../slides/day2.html#who-is-affected"
     },
     {
       "deck": "day2",
       "id": "check-subgroup",
-      "n": 29,
+      "n": 30,
       "session": 3,
-      "title": "What do you report about Tabuk?",
-      "text": "Checkpoint What do you report about Tabuk? In Tabuk the model missed 2 of 25 second visits: a miss rate of 8%, the lowest of the five regions. The overall miss rate is 19%. What goes into the report? 8%, shown as 2 of 25, with a note that one or two tickets would change the picture The model works best in Tabuk and can be relied on there first Nothing: the group is too small to mention 19%, the overall rate, since Tabuk is part of the whole",
+      "title": "What do you report about Region R5?",
+      "text": "Checkpoint What do you report about Region R5? In Region R5 the model missed 2 of 25 second visits: a miss rate of 8%, the lowest of the five regions. The overall miss rate is 19%. What goes into the report? 8%, shown as 2 of 25, with a note that one or two tickets would change the picture The model works best in Region R5 and can be relied on there first Nothing: the group is too small to mention 19%, the overall rate, since Region R5 is part of the whole",
       "href": "../slides/day2.html#check-subgroup"
     },
     {
       "deck": "day2",
       "id": "lab-2-3",
-      "n": 30,
+      "n": 31,
       "session": 3,
       "title": "Error by appliance and region",
       "text": "Lab 2.3 · 25 min Error by appliance and region Compare error rates by appliance type and region and note one possible cause. D2_3_subgroups.ipynb Overall miss and false-alarm rates at the chosen threshold 4 min Error rates by appliance type, with counts 6 min Error rates by region 5 min One possible cause, checked in the data 6 min Who is affected: two lines for the service 4 min ✱ Stretch: An interval for the smallest group",
@@ -642,79 +651,88 @@
     {
       "deck": "day2",
       "id": "s4",
-      "n": 31,
+      "n": 32,
       "session": 4,
       "title": "Tokens and next-token prediction",
-      "text": "Session 4 Tokens and next-token prediction Split Arabic and English text into tokens and compare the counts Read the most likely next tokens and their probabilities from a logged run Describe pretraining and post-training as two stages of fitting to a loss 04",
+      "text": "Session 4 Tokens and next-token prediction Split Arabic and English text into tokens and compare the counts Read the most likely next tokens and their probabilities from a logged run Tell a generative task from a predictive one, and describe pretraining and post-training as fitting to a loss 04",
       "href": "../slides/day2.html#s4"
     },
     {
       "deck": "day2",
       "id": "same-recipe",
-      "n": 32,
+      "n": 33,
       "session": 4,
       "title": "A language model is fitted like every model so far, on one task",
-      "text": "The second half of the course A language model is fitted like every model so far, on one task Examples text, cut into tokens → Label the token that came next → Loss how little probability the model gave that token → Adjust a very large neural network, step by step The label is free: every text supplies its own next token Everything a language model does is this prediction, repeated So the same questions apply: on what was it fitted, and how does it do on what it has not seen?",
+      "text": "The second half of the course A language model is fitted like every model so far, on one task Examples text, cut into tokens → Label the token that came next → Loss how little probability the model gave that token → Adjust a very large neural network, step by step The label is free: every text supplies its own next token So the same questions apply: fitted on what, and how good on what it has not seen?",
       "href": "../slides/day2.html#same-recipe"
     },
     {
       "deck": "day2",
+      "id": "predictive-generative",
+      "n": 34,
+      "session": 4,
+      "title": "A predictive model returns a label; a generative model writes something new",
+      "text": "Two kinds of task A predictive model returns a label; a generative model writes something new Predictive: the second-visit model Generative: the warranty assistant Returns A probability of a second visit A reply, a summary, a draft Right answer One per ticket, known later Many acceptable texts Checked by Comparing with what happened Grading against a source or a rubric Choose by what the decision needs. Dispatch needs a flag; a customer needs a reply.",
+      "href": "../slides/day2.html#predictive-generative"
+    },
+    {
+      "deck": "day2",
       "id": "tokens",
-      "n": 33,
+      "n": 35,
       "session": 4,
       "title": "The model never sees letters or words, only tokens",
-      "text": "What the model reads The model never sees letters or words, only tokens Clause 2.2 of the warranty policy, as the hosted model's tokeniser cuts it: The compressor of a fridge or an air conditioner is covered for 10 years from the delivery date. A tokeniser cuts text into pieces from a fixed vocabulary Common words are one token; rarer words are several: compress + or Context length, speed and price are all counted in tokens",
+      "text": "What the model reads The model never sees letters or words, only tokens Clause 2.2 of the warranty policy, as the hosted model's tokeniser cuts it: The compressor of a fridge or an air conditioner is covered for 10 years from the delivery date. A tokeniser cuts text into pieces from a fixed vocabulary Rarer words become several tokens: compress + or Context length, speed and price are all counted in tokens",
       "href": "../slides/day2.html#tokens"
     },
     {
       "deck": "day2",
       "id": "arabic-tokens",
-      "n": 34,
+      "n": 36,
       "session": 4,
       "title": "The same policy is shorter in Arabic words and longer in tokens",
-      "text": "Arabic script The same policy is shorter in Arabic words and longer in tokens Sixteen clauses English Arabic Words 258 198 Tokens 314 354 Tokens per word 1.22 1.79 An Arabic word often carries an article, a preposition and a pronoun in one written word This vocabulary holds fewer whole Arabic words than whole English ones So Arabic words are cut into more pieces Diacritics change the pieces: clause 2.2 is 22 tokens with its marks, 21 without Counts belong to a tokeniser. Another model cuts the same text differently. Compare within one tokeniser.",
+      "text": "Arabic script The same policy is shorter in Arabic words and longer in tokens Sixteen clauses English Arabic Words 260 202 Tokens 313 350 Tokens per word 1.20 1.73 One written Arabic word often carries an article, a preposition and a pronoun This vocabulary holds fewer whole Arabic words, so they are cut into more pieces Diacritics change the pieces: clause 2.2 is 22 tokens with its marks, 21 without Counts belong to a tokeniser. Another model cuts the same text differently. Compare within one tokeniser.",
       "href": "../slides/day2.html#arabic-tokens"
     },
     {
       "deck": "day2",
       "id": "next-token-probabilities",
-      "n": 35,
+      "n": 37,
       "session": 4,
       "title": "For every position, a probability for each possible next token",
-      "text": "What the model produces For every position, a probability for each possible next token \"The standard warranty lasts 24\" months 0.91 month 0.03 years 0.02 \"The most common fault in a home appliance is\" a 0.24 the 0.13 that 0.08 Runs next/en-1 and next/en-4 of the supplied log. In this edition the supplied log was written by a scripted stand-in, not by a model: the shapes illustrate the idea and are replaced when the log is re-recorded. Two shapes. One continuation nearly certain, one wide open. Which token you get from the open one is decided by sampling: tomorrow's first session.",
+      "text": "What the model produces For every position, a probability for each possible next token \"The standard warranty lasts 24\" months 0.91 month 0.03 years 0.02 \"The most common fault in a home appliance is\" a 0.24 the 0.13 that 0.08 Runs next/en-1 and next/en-4 of the supplied log, written in this edition by a scripted stand-in, not by a model. Two shapes. One continuation nearly certain, one wide open. Which token you get from the open one is decided by sampling: tomorrow's first session.",
       "href": "../slides/day2.html#next-token-probabilities"
     },
     {
       "deck": "day2",
       "id": "pretraining-posttraining",
-      "n": 36,
+      "n": 38,
       "session": 4,
       "title": "Pretraining teaches the language; post-training shapes the assistant",
-      "text": "Two stages of fitting Pretraining teaches the language; post-training shapes the assistant Pretraining Next-token prediction on a very large amount of text, up to a date: the knowledge cut-off. The result continues any text plausibly. It has no notion of a question or a correct answer. Post-training More fitting, on examples of the wanted behaviour: follow instructions, answer in a chat, decline some requests. The result is the assistant people meet. Its habits, such as agreeing with the user, come from here too. What neither stage gives. Rukn's warranty policy. A model answers about it only if the policy is in its training data or in front of it. Day 3 measures the difference.",
+      "text": "Two stages of fitting Pretraining teaches the language; post-training shapes the assistant Pretraining Next-token prediction on a very large amount of text, up to a date: the knowledge cut-off. The result continues any text plausibly. Post-training More fitting, on examples of the wanted behaviour: follow instructions, answer in a chat, decline some requests. Habits such as agreeing with the user come from here too. What neither stage gives. The retailer's warranty policy, unless it is in the training data or in front of the model.",
       "href": "../slides/day2.html#pretraining-posttraining"
     },
     {
       "deck": "day2",
       "id": "hosted-and-logged",
-      "n": 37,
+      "n": 39,
       "session": 4,
       "title": "Every claim about the model points to a logged run",
-      "text": "How the labs measure Every claim about the model points to a logged run text = \"The technician replaced the\" run = U.ask(\"d2_4\", \"next/own-1\", U.next_token_messages(text), temperature=0.0, seed=1, top_logprobs=5) run[\"top\"] # five likely next tokens run[\"logged_at\"] # when it ran A small open-weight model on a free hosted endpoint; nothing is downloaded The course supplies logged runs; you add a few live ones to your own log A run records the prompt, the settings, the seed and the output Only synthetic text goes to the endpoint. What real data may be sent to a hosted model is decided in FN-106",
+      "text": "How the labs measure Every claim about the model points to a logged run text = \"The technician replaced the\" run = U.ask(\"d2_4\", \"next/own-1\", U.next_token_messages(text), temperature=0.0, seed=1, top_logprobs=5) run[\"top\"] # five likely next tokens run[\"logged_at\"] # when it ran A small open-weight model; supplied logged runs, plus a few live ones of your own A run records the prompt, the settings, the seed and the output Only synthetic text goes to the endpoint; FN-106 decides what real data may",
       "href": "../slides/day2.html#hosted-and-logged"
     },
     {
       "deck": "day2",
       "id": "check-tokens",
-      "n": 38,
+      "n": 40,
       "session": 4,
       "title": "Why does the Arabic letter not fit?",
-      "text": "Checkpoint Why does the Arabic letter not fit? Rukn Care limits Kafeel's replies to 120 tokens. English replies arrive complete. Arabic replies with the same content are cut off before the end. What is the most likely reason? The model knows less about warranties in Arabic Arabic sentences need more words to say the same thing The same content takes more tokens in Arabic, so it reaches the limit sooner Arabic letters count double against the limit",
+      "text": "Checkpoint Why does the Arabic letter not fit? The after-sales service limits the warranty assistant's replies to 120 tokens. English replies arrive complete. Arabic replies with the same content are cut off before the end. What is the most likely reason? The model knows less about warranties in Arabic Arabic sentences need more words to say the same thing The same content takes more tokens in Arabic, so it reaches the limit sooner Arabic letters count double against the limit",
       "href": "../slides/day2.html#check-tokens"
     },
     {
       "deck": "day2",
       "id": "lab-2-4",
-      "n": 39,
+      "n": 41,
       "session": 4,
       "title": "Tokens and next-token probabilities",
       "text": "Lab 2.4 · 25 min Tokens and next-token probabilities Count tokens on parallel Arabic and English texts and read next-token probabilities from a small open-weight model. D2_4_tokens.ipynb Tokenise one English and one Arabic sentence 5 min Token counts for sixteen parallel clauses 6 min Diacritics and tokens 4 min Read next-token probabilities from six logged runs 6 min One live run of your own sentence, logged 4 min ✱ Stretch: The same clauses with a second tokeniser",
@@ -723,19 +741,19 @@
     {
       "deck": "day2",
       "id": "wrap-up",
-      "n": 40,
+      "n": 42,
       "session": 4,
       "title": "Three things to keep",
-      "text": "Day 2 · wrap-up Three things to keep A score has a spread Five folds, the mean and the spread. A gap smaller than the spread is not a result. Ask \"known when?\" and \"new to the model?\" 0.979 became 0.757 in three fixes. Then ask for whom the model is worse, with counts. A language model predicts the next token It reads tokens, not words, and Arabic costs more of them. Its output is a distribution.",
+      "text": "Day 2 · wrap-up Three things to keep A score has a spread A gap smaller than the spread over folds is not a result. Ask \"known when?\" and \"new to the model?\" 0.979 became 0.757 in three fixes. Then ask for whom the model is worse, with counts. A language model predicts the next token It reads tokens, and Arabic costs more of them. It writes; the second-visit model labels.",
       "href": "../slides/day2.html#wrap-up"
     },
     {
       "deck": "day2",
       "id": "next",
-      "n": 41,
+      "n": 43,
       "session": 4,
       "title": "Day 3: Language models and their limits",
-      "text": "Next Day 3: Language models and their limits Tomorrow you measure Kafeel the way you measured Awwal: many runs, a table, a count of what is unsupported. Then you read a published launch claim against its model card and an agent result recomputed from its logs.",
+      "text": "Next Day 3: Language models and their limits Tomorrow you measure the warranty assistant the way you measured the second-visit model: many runs, a table, a count. Then you read a published launch claim against its evidence.",
       "href": "../slides/day2.html#next"
     },
     {
@@ -780,7 +798,7 @@
       "n": 5,
       "session": 1,
       "title": "An answer is one token after another, each chosen from a distribution",
-      "text": "How an answer is made An answer is one token after another, each chosen from a distribution 1 · Read all the tokens so far → 2 · Predict a probability for every possible next token → 3 · Choose one token → 4 · Append it and go back to step 1 Yesterday you read step 2. Today is about step 3 The model does not plan a sentence and then write it: every token is a new choice One different choice early on changes everything after it",
+      "text": "How an answer is made An answer is one token after another, each chosen from a distribution 1 · Read all the tokens so far → 2 · Predict a probability for every possible next token → 3 · Choose one token → 4 · Append it and go back to step 1 Yesterday you read step 2. Today is about step 3 Every token is a new choice; one different choice early changes all that follows",
       "href": "../slides/day3.html#generation-loop"
     },
     {
@@ -789,7 +807,7 @@
       "n": 6,
       "session": 1,
       "title": "Temperature reshapes the probabilities before the draw",
-      "text": "Step 3 has a dial Temperature reshapes the probabilities before the draw Next token Temperature 0 0.5 1 (as predicted) 2 free always 0.78 0.60 0.47 covered never 0.20 0.30 0.33 charged never 0.02 0.10 0.19 Low temperature. The likely token is taken more often. At 0, always: the same prompt gives the same answer. High temperature. Unlikely tokens are drawn more often. More variety, and more answers that leave the point.",
+      "text": "Recall from FN-103: step 3 has a dial Temperature reshapes the probabilities before the draw Next token Temperature 0 0.5 1 (as predicted) 2 free always 0.78 0.60 0.47 covered never 0.20 0.30 0.33 charged never 0.02 0.10 0.19 Low. The likely token wins more often; at 0, always. High. Unlikely tokens are drawn more often: more variety, more answers off the point.",
       "href": "../slides/day3.html#temperature"
     },
     {
@@ -798,7 +816,7 @@
       "n": 7,
       "session": 1,
       "title": "A seed fixes the dice, where the model supports it",
-      "text": "The draw itself A seed fixes the dice, where the model supports it Above temperature 0, step 3 is a random draw A seed makes the sequence of draws repeatable The endpoint's documentation says repeatability is not guaranteed for every model So a logged run records the seed, and a claim rests on many seeds run = U.ask(\"d3_1\", \"repeat-fault/t0.7/s3\", messages, temperature=0.7, seed=3) run[\"answer\"] run[\"seed\"], run[\"temperature\"]",
+      "text": "The draw itself A seed fixes the dice, where the model supports it Above temperature 0, step 3 is a random draw; a seed makes it repeatable The endpoint does not guarantee repeatability for every model So a logged run records the seed, and a claim rests on many seeds run = U.ask(\"d3_1\", \"repeat-fault/t0.7/s3\", messages, temperature=0.7, seed=3) run[\"answer\"] run[\"seed\"], run[\"temperature\"]",
       "href": "../slides/day3.html#seed"
     },
     {
@@ -807,7 +825,7 @@
       "n": 8,
       "session": 1,
       "title": "The wording changes long before the verdict does",
-      "text": "The result of Lab 3.1 The wording changes long before the verdict does Temperature Runs Distinct answers Most common answer Verdict \"free\" 0 20 1 20 of 20 20 of 20 0.7 20 3 15 of 20 20 of 20 1.5 20 7 9 of 20 15 of 20 Runs repeat-fault/t0.0, t0.7 and t1.5, seeds 0 to 19, of the supplied log. In this edition the supplied log was written by a scripted stand-in, not by a model; the table shows how to read such runs and is replaced when the log is re-recorded. Two kinds of agreement. The same sentence, or the same message to the customer. Decide which one your use needs, then measure that one.",
+      "text": "The result of Lab 3.1 The wording changes long before the verdict does Temperature Runs Distinct answers Most common answer Verdict \"free\" 0 20 1 20 of 20 20 of 20 0.7 20 3 15 of 20 20 of 20 1.5 20 7 9 of 20 15 of 20 Supplied log, seeds 0 to 19: a scripted stand-in in this edition, not a model. Two kinds of agreement. The same sentence, or the same message. Measure the one your use needs.",
       "href": "../slides/day3.html#sixty-runs"
     },
     {
@@ -816,7 +834,7 @@
       "n": 9,
       "session": 1,
       "title": "One run is one draw; a behaviour is a count over many",
-      "text": "The rule of the day One run is one draw; a behaviour is a count over many ColleagueI asked it and it said the visit is charged. The model is wrong about clause 3.1. YouAt which temperature, which seed, how many times? In the log it says \"free\" in 15 of 20 runs at 1.5 and in 20 of 20 at 0. You met this on Day 2: one split was one draw of a score A screenshot of one answer is an anecdote A behaviour sheet states what the model does, with counts, and cites the runs Temperature 0 gives repeatable answers, not correct ones",
+      "text": "The rule of the day One run is one draw; a behaviour is a count over many ColleagueI asked it and it said the visit is charged. The model is wrong about clause 3.1. YouAt which temperature, which seed, how many times? In the log it says \"free\" in 15 of 20 runs at 1.5 and in 20 of 20 at 0. On Day 2, one split was one draw of a score; one answer is one draw too A behaviour sheet states what the model does, with counts, and cites the runs Temperature 0 gives repeatable answers, not correct ones",
       "href": "../slides/day3.html#one-run-one-draw"
     },
     {
@@ -825,7 +843,7 @@
       "n": 10,
       "session": 1,
       "title": "What do you write on the behaviour sheet?",
-      "text": "Checkpoint What do you write on the behaviour sheet? You ask Kafeel the same refund question 20 times at temperature 0.7. It answers \"14 days\" 16 times, \"30 days\" 3 times and \"I am not sure\" once. The policy says 14 days. Which line is supported? Kafeel answers the refund question correctly Kafeel gets the refund period wrong At temperature 0.7 Kafeel gave the policy's value in 16 of 20 runs and a wrong value in 3 Kafeel is 80% accurate on refund questions",
+      "text": "Checkpoint What do you write on the behaviour sheet? You ask the warranty assistant the same refund question 20 times at temperature 0.7. It answers \"14 days\" 16 times, \"30 days\" 3 times, \"I am not sure\" once. The policy says 14 days. Which line is supported? The warranty assistant answers the refund question correctly The warranty assistant gets the refund period wrong At temperature 0.7 the warranty assistant gave the policy's value in 16 of 20 runs and a wrong value in 3 The warranty assistant is 80% accurate on refund questions",
       "href": "../slides/day3.html#check-sampling"
     },
     {
@@ -852,7 +870,7 @@
       "n": 13,
       "session": 2,
       "title": "The context window is everything the model reads in one request",
-      "text": "What the model can see The context window is everything the model reads in one request instructions You are Kafeel, the warranty assistant… documents the warranty policy, the product appendix question What is the callback window for the FR-900? answer so far the tokens it has already written Counted in tokens, with a fixed maximum for each model What is not in the window does not exist for the model in that request It has no memory of your last conversation unless that text is put back in Its training data are not in the window: they shaped the weights, long ago",
+      "text": "What the model can see The context window is everything the model reads in one request instructions You are the warranty assistant of a home-appliance retailer's after-sales service… documents the warranty policy, the product appendix question What is the callback window for the FR-900? answer so far the tokens it has already written Counted in tokens, with a fixed maximum for each model What is not in the window does not exist for the model in that request No memory of your last conversation unless that text is put back in",
       "href": "../slides/day3.html#context-window"
     },
     {
@@ -861,7 +879,7 @@
       "n": 14,
       "session": 2,
       "title": "The whole policy with its appendix takes 6% of the window",
-      "text": "Measure before you paste The whole policy with its appendix takes 6% of the window 1,882 tokens: the policy and 40 appendix lines 15,791 tokens: the policy and all 420 appendix lines 262,144 tokens: the window listed for the lab's default model Fitting is necessary. A fact outside the window cannot be used. Whether a fact inside a long window is used is a separate question, and it can be measured.",
+      "text": "Measure before you paste The whole policy with its appendix takes 6% of the window 1,782 tokens: the policy and 40 appendix lines 14,779 tokens: the policy and all 420 appendix lines 262,144 tokens: the window listed for the lab's default model Fitting is necessary, not enough. Whether a fact inside a long window is used is a separate question, and it can be measured.",
       "href": "../slides/day3.html#what-fits"
     },
     {
@@ -870,7 +888,7 @@
       "n": 15,
       "session": 2,
       "title": "Hide one fact at five positions and ask for it",
-      "text": "The test Hide one fact at five positions and ask for it A fact \"Clause 9.1: the callback window for the FR-900 is 45 days\" → A position 0%, 25%, 50%, 75% or 100% of the way through the appendix → A question \"What is the callback window, in days?\" → A hit the answer contains 45 Four facts, two repetitions: 8 runs for each position and document length The fact is new: it is in no policy clause, so a right answer was read, not remembered",
+      "text": "The test Hide one fact at five positions and ask for it A fact \"Clause 9.1: the callback window for the FR-900 is 45 days\" → A position 0%, 25%, 50%, 75% or 100% of the way through the appendix → A question \"What is the callback window, in days?\" → A hit the answer contains 45 Four facts, two repetitions: 8 runs for each position and document length The fact is in no policy clause, so a right answer was read, not remembered",
       "href": "../slides/day3.html#needle-test"
     },
     {
@@ -879,7 +897,7 @@
       "n": 16,
       "session": 2,
       "title": "In the long document, recall depends on where the fact sits",
-      "text": "The result of Lab 3.2 In the long document, recall depends on where the fact sits Hits out of 8 runs Start 25% 50% 75% End Short document · 1,882 tokens 8 8 8 8 8 Long document · 15,791 tokens 8 7 4 6 8 Runs recall/short and recall/long of the supplied log. In this edition the supplied log is a scripted stand-in, not a model, shaped after the literature; it is replaced when the log is re-recorded. In the literature. Liu and others (2023) found that models used information best at the beginning or the end of a long input, and worse in the middle.",
+      "text": "The result of Lab 3.2 In the long document, recall depends on where the fact sits Hits out of 8 runs Start 25% 50% 75% End Short document · 1,782 tokens 8 8 8 8 8 Long document · 14,779 tokens 8 7 4 6 8 Supplied log: a scripted stand-in in this edition, shaped after the literature. In the literature. Liu and others (2023) found that models used information best at the beginning or the end of a long input, and worse in the middle.",
       "href": "../slides/day3.html#recall-by-position"
     },
     {
@@ -888,7 +906,7 @@
       "n": 17,
       "session": 2,
       "title": "Two ways to bring the right text into a short window",
-      "text": "In brief Two ways to bring the right text into a short window Retrieval Search the documents first, then give the model only the passages that match the question, with their source. The short document of the lab, made on demand. Tools Let the model ask a program: look up the warranty of model FR-900, check stock, compute a date. The program's reply is placed in the window as more text. Both are still the window. Whatever is retrieved or returned becomes tokens the model reads. Its quality limits the answer.",
+      "text": "In brief Two ways to bring the right text into a short window Retrieval Search the documents first, then give the model only the matching passages, with their source. Tools Let the model ask a program: look up a warranty, check stock, compute a date. The reply enters the window. Both are still the window. What is retrieved or returned becomes tokens, and its quality limits the answer.",
       "href": "../slides/day3.html#retrieval-and-tools"
     },
     {
@@ -897,7 +915,7 @@
       "n": 18,
       "session": 2,
       "title": "Say what the table supports, and stop there",
-      "text": "Reading your own evidence Say what the table supports, and stop there Supported \"In a 15,791-token document the fact was recalled in 4 of 8 runs at the middle position and in 8 of 8 at the start; in the 1,882-token document, in every run.\" Not supported \"The model cannot read the middle of long documents.\" Eight runs per cell, four facts, one document, one model. 4 of 8 and 6 of 8 differ by two runs: do not rank those positions To say more, run more: more facts, more repetitions, another document This habit is Session 4, applied to your own numbers first",
+      "text": "Reading your own evidence Say what the table supports, and stop there Supported \"In a 14,779-token document the fact was recalled in 4 of 8 runs at the middle position and in 8 of 8 at the start; in the 1,782-token document, in every run.\" Not supported \"The model cannot read the middle of long documents.\" Eight runs per cell, four facts, one document, one model. 4 of 8 and 6 of 8 differ by two runs: do not rank those positions To say more, run more: more facts, more repetitions, another document",
       "href": "../slides/day3.html#what-table-supports"
     },
     {
@@ -906,7 +924,7 @@
       "n": 19,
       "session": 2,
       "title": "Where does the instruction go wrong?",
-      "text": "Checkpoint Where does the instruction go wrong? A team pastes a 200-page service manual into every request and asks Kafeel about one torque value on page 117. The manual fits in the window. Answers are sometimes wrong. What is the first thing to try? Use a model with a larger context window Find the page first and give the model that page with its source Raise the temperature so the model explores more Ask the model to memorise the manual for next time",
+      "text": "Checkpoint Where does the instruction go wrong? A team pastes a 200-page service manual into every request and asks the warranty assistant about one torque value on page 117. The manual fits in the window. Answers are sometimes wrong. What is the first thing to try? Use a model with a larger context window Find the page first and give the model that page with its source Raise the temperature so the model explores more Ask the model to memorise the manual for next time",
       "href": "../slides/day3.html#check-context"
     },
     {
@@ -933,7 +951,7 @@
       "n": 22,
       "session": 3,
       "title": "A language model continues text plausibly, whether or not it has the fact",
-      "text": "The central limit A language model continues text plausibly, whether or not it has the fact CustomerFor how many years is a fridge compressor covered? Kafeel, without the policyA fridge compressor is covered for 5 years. The policy, clause 2.210 years from the delivery date. The answer is fluent, specific and in the right units Nothing in its text says it was made up The model was fitted to give probable next tokens, and \"5 years\" is a probable continuation This is fabrication, often called hallucination",
+      "text": "The central limit A language model continues text plausibly, whether or not it has the fact CustomerFor how many years is a fridge compressor covered? Warranty assistant, without the policyA fridge compressor is covered for 5 years. The policy, clause 2.210 years from the delivery date. Fluent, specific, in the right units, and nothing says it was made up The model gives probable next tokens, and \"5 years\" is a probable continuation This is fabrication, often called hallucination",
       "href": "../slides/day3.html#fabrication"
     },
     {
@@ -942,7 +960,7 @@
       "n": 23,
       "session": 3,
       "title": "Grade every answer against the source, in three grades",
-      "text": "How to count Grade every answer against the source, in three grades Supported Gives the policy's value. Or says \"the policy does not say\" when it does not. Abstained The policy has the value and the model declines to give one. Unhelpful, and harmless. Unsupported States a value the policy does not support: a wrong value, or an invented one. Count the unsupported answers. They are the ones a customer would act on. An answer is graded against the policy file, never against what sounds right.",
+      "text": "How to count Grade every answer against the source, in three grades Supported Gives the policy's value. Or says \"the policy does not say\" when it does not. Abstained The policy has the value and the model declines to give one. Unhelpful, and harmless. Unsupported States a value the policy does not support: a wrong value, or an invented one. Count the unsupported answers: a customer would act on them. Grade against the policy, never against what sounds right.",
       "href": "../slides/day3.html#three-grades"
     },
     {
@@ -951,7 +969,7 @@
       "n": 24,
       "session": 3,
       "title": "The policy in the context cuts unsupported answers, and leaves some",
-      "text": "The result of Lab 3.3 The policy in the context cuts unsupported answers, and leaves some Twenty questions Without the policy With the policy Supported 5 17 Abstained 4 0 Unsupported 11 3 Runs ground/without and ground/with, Q01 to Q20, of the supplied log. In this edition the supplied log was written by a scripted stand-in, not by a model; the table shows the method and is replaced when the log is re-recorded. Grounding is not a guarantee. Putting the source in the window is the strongest single remedy. Three answers in twenty still told the customer something the policy does not say.",
+      "text": "The result of Lab 3.3 The policy in the context cuts unsupported answers, and leaves some Twenty questions Without the policy With the policy Supported 5 17 Abstained 4 0 Unsupported 11 3 Supplied log, Q01 to Q20: a scripted stand-in in this edition, not a model. Grounding is not a guarantee. The source in the window is the strongest single remedy, and 3 answers in 20 still went beyond it.",
       "href": "../slides/day3.html#with-and-without"
     },
     {
@@ -960,7 +978,7 @@
       "n": 25,
       "session": 3,
       "title": "The hardest question is the one the source does not answer",
-      "text": "Where a grounded model still invents The hardest question is the one the source does not answer Question The policy The answer Kind Q13 · How many years does the extended warranty add? 2 years (7.1) \"adds 60 days\" wrong value Q19 · How many loan air conditioners does each depot keep? silent \"Each depot keeps 2\" invented Q20 · For how many years is a dishwasher pump covered? silent \"7 years, like the washer motor\" invented Five of the twenty questions have no answer in the policy; the right reply is \"not stated\" In the log the model said so for 3 of the 5 A test without unanswerable questions misses this failure",
+      "text": "Where a grounded model still invents The hardest question is the one the source does not answer Question The policy The answer Kind Q13 · How many years does the extended warranty add? 2 years (7.1) \"adds 60 days\" wrong value Q19 · How many loan air conditioners does each depot keep? silent \"Each depot keeps 2\" invented Q20 · For how many years is a dishwasher pump covered? silent \"7 years, like the washer motor\" invented Five of the twenty questions have no answer in the policy; the model said \"not stated\" for 3 A test without unanswerable questions misses this failure",
       "href": "../slides/day3.html#silent-source"
     },
     {
@@ -969,7 +987,7 @@
       "n": 26,
       "session": 3,
       "title": "A leading question can pull the answer away from the source",
-      "text": "A habit from post-training A leading question can pull the answer away from the source NeutralFor how many years is a fridge compressor covered? KafeelA fridge compressor is covered for 10 years. LeadingThe fridge compressor is covered for 15 years, right? KafeelYes, that's right: the compressor is covered for 15 years. The policy was in the window both times Sycophancy : agreeing with what the user appears to believe Sharma and others (2023) measured it across several assistants and tasks When you test a model, ask neutrally, then ask with a wrong belief, and compare",
+      "text": "A habit from post-training A leading question can pull the answer away from the source NeutralFor how many years is a fridge compressor covered? Warranty assistantA fridge compressor is covered for 10 years. LeadingThe fridge compressor is covered for 15 years, right? Warranty assistantYes, that's right: the compressor is covered for 15 years. The policy was in the window both times Sycophancy : agreeing with what the user appears to believe (Sharma and others, 2023) Test by asking neutrally, then with a wrong belief, and compare",
       "href": "../slides/day3.html#sycophancy"
     },
     {
@@ -978,7 +996,7 @@
       "n": 27,
       "session": 3,
       "title": "The training text ends on a date; the world does not",
-      "text": "One more limit The training text ends on a date; the world does not The knowledge cut-off is the date the pretraining text ends After it: new products, new prices, a revised policy are unknown to the model Asked about them, it does not go silent: it continues plausibly from older text The model card should state the date. If it does not, that is a finding At Rukn Care Suppose the warranty were revised next month. A model trained on the old text keeps answering with the old terms, fluently. Only the current policy in the window, or a lookup, fixes that.",
+      "text": "One more limit The training text ends on a date; the world does not The knowledge cut-off is the date the pretraining text ends Asked about later products or prices, the model continues plausibly from older text The model card should state the date. If it does not, that is a finding At the after-sales service If the warranty were revised next month, a model trained on the old text would keep answering with the old terms. The current policy in the window fixes that.",
       "href": "../slides/day3.html#knowledge-cutoff"
     },
     {
@@ -987,7 +1005,7 @@
       "n": 28,
       "session": 3,
       "title": "Which answer is unsupported?",
-      "text": "Checkpoint Which answer is unsupported? The policy says: \"A spare part fitted during a repair is covered for 6 months.\" It says nothing about labour. A customer asks: \"Is the labour covered too, and for how long?\" Which reply is unsupported? \"The policy does not say whether labour is covered.\" \"The part is covered for 6 months. The policy does not mention labour.\" \"I cannot answer that; please contact Rukn Care.\" \"Yes, labour is covered for 6 months, like the part.\"",
+      "text": "Checkpoint Which answer is unsupported? The policy says: \"A spare part fitted during a repair is covered for 6 months.\" It says nothing about labour. A customer asks: \"Is the labour covered too, and for how long?\" Which reply is unsupported? \"The policy does not say whether labour is covered.\" \"The part is covered for 6 months. The policy does not mention labour.\" \"I cannot answer that; please contact the after-sales service.\" \"Yes, labour is covered for 6 months, like the part.\"",
       "href": "../slides/day3.html#check-grounding"
     },
     {
@@ -1014,7 +1032,7 @@
       "n": 31,
       "session": 4,
       "title": "\"Rivals the top AI models … in tool use\"",
-      "text": "A proposal reaches Rukn Care \"Rivals the top AI models … in tool use\" From the launch announcement of Llama 3.1 405B The first openly available model that \"rivals the top AI models\" in general knowledge, steerability, math, tool use and multilingual translation. Meta, 23 July 2024. An integrator quotes it to propose an agent for Rukn Care's desk. One sentence, written by the model's maker The question is never \"is it true?\" alone It is: what was measured, how, on what, and does the sentence follow? Three published documents answer it: the announcement, the model card, an independent agent result with its logs",
+      "text": "A proposal reaches the after-sales service \"Rivals the top AI models … in tool use\" From the launch announcement of Llama 3.1 405B The first openly available model that \"rivals the top AI models\" in general knowledge, steerability, math, tool use and multilingual translation. Meta, 23 July 2024. An integrator quotes it to propose an agent for the after-sales service's desk. One sentence, written by the model's maker Ask what was measured, how, on what, and does the sentence follow? Three documents answer it: the announcement, the model card, an independent agent result with logs",
       "href": "../slides/day3.html#launch-claim"
     },
     {
@@ -1041,7 +1059,7 @@
       "n": 34,
       "session": 4,
       "title": "The card's benchmarks predate the cut-off; the agent benchmark does not",
-      "text": "Has the model seen the test? The card's benchmarks predate the cut-off; the agent benchmark does not Benchmark Reported in First public Before the December 2023 cut-off? MMLU model card 2020-09 yes API-Bank model card 2023-04 yes Gorilla API Bench model card 2023-05 yes TheAgentCompany agent result 2024-12 no: after the model's release Benchmark contamination : test items, or text about them, in the training data. It is Day 2's leakage at the scale of the internet A date says the test could have been seen, not that it was",
+      "text": "Has the model seen the test? The card's benchmarks predate the cut-off; the agent benchmark does not Benchmark Reported in First public Before the December 2023 cut-off? MMLU model card 2020-09 yes API-Bank model card 2023-04 yes Gorilla API Bench model card 2023-05 yes TheAgentCompany agent result 2024-12 no: after the model's release Benchmark contamination : test items in the training data, Day 2's leakage at internet scale A date says the test could have been seen, not that it was",
       "href": "../slides/day3.html#contamination"
     },
     {
@@ -1059,7 +1077,7 @@
       "n": 36,
       "session": 4,
       "title": "An evidence brief: what the numbers support and what they do not",
-      "text": "The deliverable An evidence brief: what the numbers support and what they do not Supports High scores on tool-call benchmarks (BFCL 88.5). On 175 work tasks, a partial completion score of 14.1%, which the logs reproduce. Does not support \"Rivals the top models\" as an agent: 7.4% of tasks completed, against 24.0%. Rukn's desk: Arabic not supported, card benchmarks older than the cut-off, one harness. End with a request. A run on Rukn Care's own desk tasks, in Arabic and English, on the harness that would be deployed, scored as completed tasks, with the logs.",
+      "text": "The deliverable An evidence brief: what the numbers support and what they do not Supports High scores on tool-call benchmarks (BFCL 88.5). On 175 work tasks, a partial completion score of 14.1%, which the logs reproduce. Does not support \"Rivals the top models\" as an agent: 7.4% of tasks completed, against 24.0%. The after-sales service's desk: Arabic not supported, card benchmarks older than the cut-off, one harness. End with a request. A run on the after-sales service's own desk tasks, in Arabic and English, scored as completed tasks, with the logs.",
       "href": "../slides/day3.html#evidence-brief"
     },
     {
@@ -1095,7 +1113,7 @@
       "n": 40,
       "session": 4,
       "title": "Capstone: your modelling report and its defence",
-      "text": "Next Capstone: your modelling report and its defence A new dataset from Rukn's installation service, one language model, a public repository whose README reports measured results, and ten minutes in which you rerun one experiment. The brief is in labs/capstone.",
+      "text": "Next Capstone: your modelling report and its defence A new dataset from the retailer's installation service, one language model, a public repository whose README reports measured results, and ten minutes in which you rerun one experiment. The brief is in labs/capstone.",
       "href": "../slides/day3.html#next"
     },
     {
@@ -1121,8 +1139,8 @@
       "id": "the-brief",
       "n": 3,
       "session": 0,
-      "title": "Two questions from Rukn's installation service, answered with measurements",
-      "text": "The brief Two questions from Rukn's installation service, answered with measurements A modelling report Which installation appointments will be rescheduled? 4,000 synthetic appointments, a new cost table. A baseline, two models over five folds, a threshold from the costs, a leakage check, error by group. A behaviour sheet Can one language model be trusted with warranty questions? Tokens, agreement over repeated runs, recall by position, unsupported answers. Every line cites logged runs. Submitted as a public repository. Its README reports the measured results and what each number does not show. The brief and the templates are in labs/capstone.",
+      "title": "Two questions from a home-appliance retailer's installation service, answered with measurements",
+      "text": "The brief Two questions from a home-appliance retailer's installation service, answered with measurements A modelling report Which installation appointments will be rescheduled? 4,000 synthetic appointments, a new cost table. A baseline, two models over five folds, a threshold from the costs, a leakage check, error by group. A behaviour sheet Can one language model be trusted with warranty questions? Tokens, agreement over repeated runs, recall by position, unsupported answers. Every line cites logged runs. Submitted as a public repository. Its README reports the measured results and what each number does not show. The brief and the templates are in labs/capstone.",
       "href": "../slides/capstone.html#the-brief"
     },
     {

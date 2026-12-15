@@ -1,7 +1,7 @@
 ---
 course: "How Machine Learning and Language Models Work"
 code: "FN-105"
-version: "2027.1.0"
+version: "2027.2.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/fn-105/index.html"
@@ -15,7 +15,7 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 21 hours · Lev
 
 Train, validate and question a model on 5,000 repair tickets, then measure a language model before trusting it
 
-Participants find out how models are made and where they fail by doing the work in small steps. The case is the after-sales service of a fictional home-appliance retailer. They fit a nearest-neighbour rule and a line by hand, then train and validate a classifier that predicts which repair tickets need a second visit, overfit it on purpose and find planted leakage. They then count tokens in Arabic and English, sample from a small open-weight model, test recall across a long warranty document, and check a published model claim against its evidence.
+Participants find out how models are made and where they fail by doing the work in small steps. The case is the after-sales service of a fictional home-appliance retailer. They fit a nearest-neighbour rule and a line by hand, then train and validate a classifier that predicts which repair tickets need a second visit, overfit it on purpose, see how leakage inflates a score and tell predictive tasks from generative ones. They then count tokens in Arabic and English, sample from a small open-weight model, test recall across a long warranty document, and check a published model claim against its evidence.
 
 **Who it is for:** Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.
 
@@ -23,7 +23,7 @@ Participants find out how models are made and where they fail by doing the work 
 
 ## The case study
 
-**Rukn Home Appliances.** Rukn Home Appliances is a fictional retailer; Rukn Care is its after-sales service. Participants work on 5,000 synthetic repair tickets, a model called Awwal that predicts which tickets need a second visit, the bilingual warranty policy that a small open-weight language model is measured on, and, in the last session, a real published launch claim read against its model card and an independent agent result recomputed from its public per-task logs. All case data are synthetic and generated with a fixed seed.
+**A home-appliance retailer's after-sales service.** The case organisation is a fictional home-appliance retailer and its after-sales service, which repairs appliances at home in five coded regions. Participants work on 5,000 synthetic repair tickets, the second-visit model that predicts which tickets need a second visit, the bilingual warranty policy that a small open-weight language model, the warranty assistant, is measured on, and, in the last session, a real published launch claim read against its model card and an independent agent result recomputed from its public per-task logs. All case data are synthetic and generated with a fixed seed.
 
 ## The course
 
@@ -61,11 +61,11 @@ Slides: https://sdaiaacademy.github.io/fn-105/slides/day2.md
   - Run five-fold cross-validation and report the mean and the spread
   - Compare a baseline and three models and decide whether a gap is larger than the spread
   - [Lab 2.1: Three models over five folds (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_1_cross_validation.ipynb)
-- **Session 2: Finding leakage**
-  - Distinguish target, duplicate and temporal leakage
-  - Find each leak in a pipeline and measure the score before and after its fix
-  - Fit every preparation step on training data only
-  - [Lab 2.2: Three planted leaks (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_2_leakage.ipynb)
+- **Session 2: How leakage inflates a score**
+  - Recognise target, duplicate and temporal leakage from a description of a column or a split
+  - Explain how each kind of leak inflates a score, from a demonstration on the repair tickets
+  - Decide whether a column exists at the moment the model must decide
+  - [Lab 2.2: Leakage, shown once (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_2_leakage.ipynb)
 - **Session 3: Error by subgroup**
   - Compute miss and false-alarm rates for each subgroup with its count
   - Propose a cause for a subgroup gap and check it in the data
@@ -74,7 +74,7 @@ Slides: https://sdaiaacademy.github.io/fn-105/slides/day2.md
 - **Session 4: Tokens and next-token prediction**
   - Split Arabic and English text into tokens and compare the counts
   - Read the most likely next tokens and their probabilities from a logged run
-  - Describe pretraining and post-training as two stages of fitting to a loss
+  - Tell a generative task from a predictive one, and describe pretraining and post-training as fitting to a loss
   - [Lab 2.4: Tokens and next-token probabilities (25 min)](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D2_4_tokens.ipynb)
 
 ### Day 3: Language models and their limits
@@ -123,9 +123,9 @@ A modelling report on a new synthetic dataset (baseline, two models, threshold, 
 
 - **LO1** Explain how a supervised model fits labelled examples by reducing a loss, and why its score on training data overstates its score on new data, given a nearest-neighbour rule and a line fitted by hand to twelve tickets (Awareness) Evidence: a worked sheet and a two-sentence explanation checked against a rubric
 - **LO2** Use a train, validation and test split and cross-validation to compare a baseline with two models, given 5,000 synthetic repair tickets (Applied) Evidence: a results table with the baseline, the spread over folds and the chosen model
-- **LO3** Analyse a pipeline for target, duplicate and temporal leakage and measure the score before and after each fix, given a working pipeline with three planted leaks (Applied) Evidence: a leakage note naming each leak and its effect on the score
+- **LO3** Recognise target, duplicate and temporal leakage and explain how each inflates a score, and mark which columns exist at the moment of prediction, given a demonstration on the repair tickets and a data dictionary (Awareness) Evidence: a leakage note with the score before and after each fix, and a column sheet marking what is known at dispatch
 - **LO4** Compute precision, recall and the cost of errors at several thresholds and choose one for a stated cost, given validation predictions and the service's cost of a missed second visit (Applied) Evidence: a threshold table and the chosen threshold with its expected cost
-- **LO5** Describe how a language model splits text into tokens, predicts and samples the next token, and uses its context window, given logged runs of a small open-weight model on Arabic and English text (Awareness) Evidence: a behaviour sheet in which every claim cites a logged run
+- **LO5** Describe how a language model splits text into tokens, predicts and samples the next token, and uses its context window, and tell a generative task from a predictive one, given logged runs of a small open-weight model on Arabic and English text (Awareness) Evidence: a behaviour sheet in which every claim cites a logged run
 - **LO6** Identify the limits of a model claim, including fabrication, knowledge cut-off, benchmark contamination and partial versus complete credit, given a published model card and a launch claim (Awareness) Evidence: a one-page evidence brief stating what the number supports and what it does not
 
 ## Tools
@@ -187,4 +187,4 @@ A modelling report on a new synthetic dataset (baseline, two models, threshold, 
 
 SDAIA Academy · Data & AI Foundations Track · How Machine Learning and Language Models Work
 
-Course version 2027.1.0 · engine 1.0.2 · built 2026-12-14 · commit 3e3438f
+Course version 2027.2.0 · engine 1.0.3 · built 2026-12-15 · commit 2ccee8b

@@ -1,10 +1,10 @@
 """Shared helpers for the labs of How Machine Learning and Language Models Work (SDAIA Academy, FN-105).
 
-Rukn Home Appliances is a fictional retailer; Rukn Care is its after-sales service. Every file in data/ is
+The case organisation is a fictional home-appliance retailer and its after-sales service. Every file in data/ is
 synthetic and written by prepare_data.py with a fixed seed, except data/claim/: published documents and logs
 (Lab 3.4), with their sources.
 
-    import rukn as U
+    import appliances as U
     tickets = U.tickets()                    # 5,000 repair tickets
     train, val, test = U.split(tickets)      # the course's fixed split
     X = U.matrix(train)                      # numbers as they are, categories as 0/1 columns
@@ -52,7 +52,7 @@ STRICT = os.environ.get("FN105_STRICT", "0") == "1"          # solution runs: a 
 WRITE_REF = os.environ.get("FN105_WRITE_REF", "0") == "1"    # the trainer's run that writes data/reference/
 SEED = 105
 
-REGIONS = ["Riyadh", "Jeddah", "Dammam", "Abha", "Tabuk"]
+REGIONS = ["R4", "R3", "R2", "R1", "R5"]   # coded regions, in the order of the generator
 APPLIANCES = ["washer", "fridge", "air_conditioner", "oven", "dishwasher"]
 FAULTS = ["no_power", "leak", "noise", "temperature", "error_code", "other"]
 FEATURES_NUM = ["month", "age_months", "under_warranty", "prior_visits", "distance_km", "tech_experience_years",
@@ -307,7 +307,8 @@ BASE_URL = os.environ.get("LLM_BASE_URL", "https://openrouter.ai/api/v1")
 MODEL = os.environ.get("LLM_MODEL", "liquid/lfm-3-1.7b:free")
 
 
-SYSTEM = "You are Kafeel, the warranty assistant of Rukn Care. Answer in one short sentence."
+SYSTEM = ("You are the warranty assistant of a home-appliance retailer's after-sales service. "
+          "Answer in one short sentence.")
 
 
 def next_token_messages(sentence: str) -> list[dict]:
@@ -321,8 +322,8 @@ def repeat_fault_messages() -> list[dict]:
     clauses = "\n".join(line for line in policy("en").splitlines() if line.startswith(("**3.1", "**3.2")))
     return [{"role": "system", "content": SYSTEM},
             {"role": "user", "content": f"Policy extract:\n{clauses}\n\nA customer's washer was repaired 26 days ago "
-                                        "and the same fault is back. What should Rukn Care tell the customer about "
-                                        "the cost of the second visit?"}]
+                                        "and the same fault is back. What should the after-sales service tell the "
+                                        "customer about the cost of the second visit?"}]
 
 
 def recall_messages(document: str, question: str) -> list[dict]:

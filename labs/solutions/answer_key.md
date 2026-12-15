@@ -15,9 +15,9 @@ to the generator and update the slides that quote it.
 | Duplicate leak: 1,489 tickets exported twice (`export_batch` 2) | `tickets_export.csv` | Lab 2.2 |
 | Temporal leak: `tech_repeat_rate` uses the 45 days after each ticket and the ticket's own label; the pipeline splits at random | `tickets_export.csv` | Lab 2.2 |
 | `repair_minutes` is also recorded after the visit (not used by the pipeline; a checkpoint question) | `tickets_export.csv` | Lab 2.2 |
-| Abha's `parts_in_stock` is 1 on every ticket: the depot is not connected to the stock system | `tickets.csv` | Lab 2.3 |
+| Region R1's `parts_in_stock` is 1 on every ticket: the depot is not connected to the stock system | `tickets.csv` | Lab 2.3 |
 | Dishwashers are 267 of 5,000 tickets and follow another pattern | `tickets.csv` | Lab 2.3 |
-| From 1 March 2026: washers with an error code need more second visits (a firmware fault) and stock improves in Dammam (a new hub) | `tickets.csv` | Lab 2.2 (time split), Lab 2.3 |
+| From 1 March 2026: washers with an error code need more second visits (a firmware fault) and stock improves in Region R2 (a new hub) | `tickets.csv` | Lab 2.2 (time split), Lab 2.3 |
 | Five of the twenty questions have no answer in the policy (Q16 to Q20) | `warranty/questions.json` | Lab 3.3 |
 | Real, not planted: the published TheAgentCompany score of Llama 3.1 405B is partial credit (14.1%); 7.4% of tasks are completed; the card's dated benchmarks precede the December 2023 cut-off | `claim/` | Lab 3.4 |
 | Capstone: `reschedule_reason_code` in `capstone/installations.csv` is recorded after the outcome | `capstone/` | Capstone |
@@ -31,11 +31,11 @@ to the generator and update the slides that quote it.
 | 1.3 | Depth 1: 74.1% and 74.0%. No limit: 100% and 71.7%. Validation peak at depth 4 (78.1%, tied with depth 6); test 75.1%. Learning curve gap at depth 8: 25.3 points with 200 tickets, 8.2 with 3,000. |
 | 1.4 | At 0.5: TP 64, FP 15, FN 202, TN 719; precision 81%, recall 24%. Cheapest threshold 0.20: SAR 53,590 per 1,000 tickets (0.25: SAR 53,780). Flag nothing SAR 90,440; flag everything SAR 70,000. |
 | 2.1 | Five splits: 0.766 to 0.803. Five folds: forest 0.789 (0.011), logistic regression 0.785 (0.014), tree 0.734 (0.016), baseline 0.500. The forest is ahead of the logistic regression in 2 of 5 folds. |
-| 2.2 | 0.979 as received; 0.911 without the post-outcome column; 0.805 without duplicates; 0.788 with a time split and the leaky rate; 0.757 with a time split and the rate from earlier tickets. |
-| 2.3 | 1,091 later tickets, 289 second visits. Overall miss rate 19.4%, false-alarm rate 45.1%. Abha: false-alarm rate 75.0%. Ovens: miss rate 37.5% (12 of 32). Dishwashers: false-alarm rate 71.1%. Stock flag: 1.000 in Abha. |
-| 2.4 | 258 English words and 314 tokens; 198 Arabic words and 354 tokens (1.22 and 1.79 tokens per word). Clause 2.2: 22 tokens with diacritics, 21 without. Tokeniser: the vocabulary file of the default hosted model. |
+| 2.2 | Fix A removes a target leak, fix B a duplicate leak, fix C a temporal leak. 0.979 as received; 0.911 without the post-outcome column; 0.805 without duplicates; 0.788 with a time split and the leaky rate; 0.757 with a time split and the rate from earlier tickets. Known at dispatch: appliance, prior_visits, parts_in_stock, warranty_end, tech_prior_rate; not known: repair_minutes, customer_rating, invoice_total, parts_ordered_after_visit, tech_repeat_rate (nine of ten pass). |
+| 2.3 | 1,091 later tickets, 289 second visits. Overall miss rate 19.4%, false-alarm rate 45.1%. Region R1: false-alarm rate 75.0%. Ovens: miss rate 37.5% (12 of 32). Dishwashers: false-alarm rate 71.1%. Stock flag: 1.000 in Region R1. |
+| 2.4 | 260 English words and 313 tokens; 202 Arabic words and 350 tokens (1.20 and 1.73 tokens per word). Clause 2.2: 22 tokens with diacritics, 21 without. Tokeniser: the vocabulary file of the default hosted model. |
 | 3.1 | Stand-in log: exact agreement 1.00, 0.75, 0.45; distinct answers 1, 3, 7; verdict "free" 20, 20, 15 of 20. |
-| 3.2 | 1,882 and 15,791 tokens. Stand-in log: long document 8, 7, 4, 6, 8 hits of 8; short document 8 everywhere. |
+| 3.2 | 1,782 and 14,779 tokens. Stand-in log: long document 8, 7, 4, 6, 8 hits of 8; short document 8 everywhere. |
 | 3.3 | Stand-in log: without the policy 5 supported, 4 abstained, 11 unsupported; with it 17, 0, 3 (Q13 wrong value; Q19, Q20 invented). |
 | 3.4 | Card facts: cut-off 2023-12, Arabic not supported, BFCL 88.5. Partial completion score 14.1% (published 14.1%); completed tasks 7.4%, 13 of 175 (published 7.4%); share of points 20.8% (pooled over all points: 18.9%). MMLU, API-Bank and Gorilla API Bench are dated before the cut-off; TheAgentCompany (2024-12) after it. Stretch: Claude 3.7 Sonnet completes 26.3% with OpenHands 0.28.1 and 30.9% with OpenHands-Versa. |
 
