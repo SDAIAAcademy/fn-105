@@ -84,7 +84,8 @@ print(tickets.groupby("appliance").second_visit.mean().round(3))
 # ## 5 · The entry quiz
 #
 # ✏️ **Exercise** · Fill each function. The cell after it checks your six answers and prints your score. Five of
-# six or better and you are ready for Day 1; otherwise work through sections 2 to 4 again, or through FN-101.
+# six or better and you are ready for Day 1; otherwise work through sections 2 to 4 again, or the pandas
+# [getting-started tutorials](https://pandas.pydata.org/docs/getting_started/intro_tutorials/).
 
 # %%
 def q1_rows() -> int:

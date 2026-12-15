@@ -32,13 +32,13 @@
   <div class="kicker">Refresher</div>
   <h2>Four ideas this course builds on</h2>
   <ul class="bullets">
-    <li>A <dfn>probability</dfn> is a number from 0 to 1 for how likely an outcome is; the probabilities of all possible outcomes add up to 1</li>
+    <li>A <b>probability</b> is a number from 0 to 1 for how likely an outcome is; the probabilities of all possible outcomes add up to 1</li>
     <li class="frag"><dfn>Least squares</dfn> finds the line whose squared errors, added up, are smallest</li>
     <li class="frag"><dfn>Gradient descent</dfn> improves a model's numbers in small steps, each one making its error smaller</li>
-    <li class="frag">A <dfn>dataframe</dfn> is a table in code: one row per record, one named column per field. The labs use pandas</li>
+    <li class="frag">A <b>dataframe</b> is a table in code: one row per record, one named column per field. The labs use pandas</li>
   </ul>
-  <p class="xsmall muted mt">More on the first three in FN-103, on dataframes in FN-101.</p>
-  <aside class="notes"><p>Two minutes, a refresher and no teaching. Before each press ask someone to say the next idea in their own words, then show the line. Where they are used: probabilities from session 2 on (a model that gives a probability, then a threshold on it); least squares and gradient descent in the next three slides; dataframes in every lab, starting with the pre-work notebook. If several people cannot say a line back, the line is still all the course needs; point them to the pre-work notebook and, for depth, FN-103 and FN-101.</p></aside>
+  <p class="xsmall muted mt">More on the first three in FN-103; on dataframes, in the pre-work notebook.</p>
+  <aside class="notes"><p>Two minutes, a refresher and no teaching. Before each press ask someone to say the next idea in their own words, then show the line. Where they are used: probabilities from session 2 on (a model that gives a probability, then a threshold on it); least squares and gradient descent in the next three slides; dataframes in every lab, starting with the pre-work notebook. If several people cannot say a line back, the line is still all the course needs; point them to the pre-work notebook (dataframes) and, for depth on the first three, FN-103.</p></aside>
 </section>
 
 <section class="slide" id="features-labels" data-lo="LO1">
@@ -91,23 +91,22 @@
   <h2>A line has two numbers: how wrong is each choice?</h2>
   <div class="cols cols-2">
     <div>
-      <pre class="code"><code class="language-python">minutes = a + b * age_years
-
-# how wrong: the mean of the squared errors
+      <pre class="code"><code class="language-python">minutes = a + b * age_years</code></pre>
+      <pre class="code frag" data-frag="loss"><code class="language-python"># how wrong: the mean of the squared errors
 loss = mean((prediction - minutes) ** 2)</code></pre>
       <ul class="bullets mt">
         <li>Each choice of <code>a</code> and <code>b</code> is a different line</li>
-        <li class="frag">A <dfn>loss</dfn> turns "how wrong" into <b>one number</b>; this one is the <dfn>mean squared error</dfn></li>
+        <li class="frag" data-frag="loss">A <dfn>loss</dfn> turns "how wrong" into <b>one number</b>; this one is the mean squared error</li>
       </ul>
     </div>
     <table class="t">
-      <tr><th>Line</th><th class="num">Loss on six tickets</th><th class="num">Loss on twelve</th></tr>
+      <tr><th>Line</th><th class="num">How wrong, six tickets</th><th class="num">Twelve tickets</th></tr>
       <tr class="frag" data-frag="ab"><td>A: 30 + 5 × age</td><td class="num">20.8</td><td class="num">37.5</td></tr>
       <tr class="frag" data-frag="ab"><td>B: 25 + 6 × age</td><td class="num">17.3</td><td class="num">24.2</td></tr>
       <tr class="hl frag"><td>Least squares: 25.7 + 6.06 × age</td><td class="num"></td><td class="num">23.1</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>Numbers are from Lab 1.1. Ask first: how would you say which of two lines is less wrong? Press 1: the loss, one number for "how wrong". Squaring makes every error positive and makes a 10-minute error count four times a 5-minute one. Press 2: lines A and B; participants compute the two six-ticket losses with a pencil. Press 3: the least-squares line of the refresher, the lowest loss on the twelve. Fitting is comparing: change the numbers, keep the change when the loss falls (the next slide). Ask what a loss of 23.1 means in minutes: a typical error of about 5 minutes (the square root).</p></aside>
+  <aside class="notes"><p>Numbers are from Lab 1.1. Ask first: how would you say which of two lines is less wrong? Press 1: the loss, one number for "how wrong", and the line of code that computes it. Squaring makes every error positive and makes a 10-minute error count four times a 5-minute one. Press 2: lines A and B; participants compute the two six-ticket losses with a pencil. Press 3: the least-squares line of the refresher, the lowest loss on the twelve. Fitting is comparing: change the numbers, keep the change when the loss falls (the next slide). Ask what a loss of 23.1 means in minutes: a typical error of about 5 minutes (the square root).</p></aside>
 </section>
 
 <section class="slide" id="reduce-the-loss" data-lo="LO1">
@@ -142,7 +141,7 @@ loss = mean((prediction - minutes) ** 2)</code></pre>
 
 <section class="slide" id="scale-of-features" data-lo="LO1">
   <div class="kicker">What goes wrong</div>
-  <h2>A distance listens to the feature with the largest numbers</h2>
+  <h2>What happens to a distance when age is written in months?</h2>
   <div class="cols cols-2">
     <ul class="bullets">
       <li>Age in <b>years</b> runs from 1 to 11; in <b>months</b> from 12 to 132</li>
@@ -151,7 +150,7 @@ loss = mean((prediction - minutes) ** 2)</code></pre>
     </ul>
     <div class="callout tip frag"><b>The fix.</b> <dfn>Scaling</dfn> puts every feature on a common spread before distances are computed.</div>
   </div>
-  <aside class="notes"><p>Short slide. Ask first: if age is written in months, what happens to the nearest neighbour? Press 1: it changes. Press 2: what the lab shows. Press 3: the fix. A model has no idea what a unit is. scikit-learn's StandardScaler does the scaling; it appears in Lab 1.2, and it is the reason the logistic regression there sits in a pipeline with a scaler.</p></aside>
+  <aside class="notes"><p>Short slide. Ask the heading's question first. Press 1: the nearest neighbour changes. Press 2: what the lab shows: a distance listens to the feature with the largest numbers. Press 3: the fix. A model has no idea what a unit is. scikit-learn's StandardScaler does the scaling; it appears in Lab 1.2, and it is the reason the logistic regression there sits in a pipeline with a scaler.</p></aside>
 </section>
 
 <section class="slide" id="check-training-score" data-lo="LO1">
@@ -202,7 +201,7 @@ loss = mean((prediction - minutes) ** 2)</code></pre>
       <li class="frag" data-frag="d">The baseline finds <b>none</b> of the second visits: accuracy hides that until Session 4</li>
     </ul>
   </div>
-  <aside class="notes"><p>Lab 1.2, task 2. Read the first line, ask the heading's question and let the room guess. Press 1: 73.4%, and the word for it: accuracy, the share it gets right. Press 2: the rule's name. Press 3: how every score is read from now on. Ask: is 80% accuracy good? The only honest reply is "against what?". In a fraud data set with 1% fraud the baseline scores 99%. Press 4: what accuracy hides.</p></aside>
+  <aside class="notes"><p>Lab 1.2, task 2. Read the first line and let the room work out the heading's answer from it. Press 1: 73.4%, and the word for it: accuracy, the share it gets right. Press 2: the rule's name. Press 3: how every score is read from now on. Ask: is 80% accuracy good? The only honest reply is "against what?". In a fraud data set with 1% fraud the baseline scores 99%. Press 4: what accuracy hides.</p></aside>
 </section>
 
 <section class="slide" id="logistic-regression" data-lo="LO1 LO2">
@@ -211,7 +210,7 @@ loss = mean((prediction - minutes) ** 2)</code></pre>
   <div class="flow">
     <div class="step c-teal"><b>Features</b>age, parts in stock, fault…</div>
     <div class="arrow frag" data-frag="b">→</div>
-    <div class="step c-cyan frag" data-frag="b"><b>Weighted sum</b>one <dfn>weight</dfn>, a fitted number, per feature</div>
+    <div class="step c-cyan frag" data-frag="b"><b>Weighted sum</b>one weight, a fitted number, per feature</div>
     <div class="arrow frag" data-frag="c">→</div>
     <div class="step c-coral frag" data-frag="c"><b>Squeeze</b>into a number between 0 and 1</div>
     <div class="arrow frag" data-frag="d">→</div>
@@ -222,7 +221,7 @@ loss = mean((prediction - minutes) ** 2)</code></pre>
     <li class="frag" data-frag="e">Training adjusts the weights until the training loss stops falling</li>
     <li class="frag" data-frag="f">Each weight can be read: a positive weight pushes towards "second visit"</li>
   </ul>
-  <aside class="notes"><p>Press once per step of the flow (three presses), then the two lines on training together, then the last line; before it, ask ask what a large positive weight on "appliance age" would mean. Keep the formula off the slide. If asked: the squeeze is the logistic function and the loss is the log loss, which punishes a confident wrong probability hard. The weights of the fitted model are a good two-minute demonstration: parts_in_stock has the largest negative weight.</p></aside>
+  <aside class="notes"><p>Press once per step of the flow (three presses), then the two lines on training together, then the last line; before it, ask what a large positive weight on "appliance age" would mean. Keep the formula off the slide. If asked: the squeeze is the logistic function and the loss is the log loss, which punishes a confident wrong probability hard. The weights of the fitted model are a good two-minute demonstration: parts_in_stock has the largest negative weight.</p></aside>
 </section>
 
 <section class="slide" id="decision-tree" data-lo="LO1 LO2">
@@ -237,9 +236,9 @@ loss = mean((prediction - minutes) ** 2)</code></pre>
       <div class="ev final"><b>leaf</b>low share of second visits</div>
     </div>
     <ul class="bullets">
-      <li>A <dfn>leaf</dfn> is where the questions stop</li>
+      <li>A leaf is where the questions stop</li>
       <li class="frag">Training chooses the questions that separate the labels best</li>
-      <li class="frag"><dfn>Depth</dfn> is how many questions may follow one another</li>
+      <li class="frag">Depth is how many questions may follow one another</li>
       <li class="frag">A tree can find "air conditioner <b>and</b> summer"; a weighted sum cannot without help</li>
     </ul>
   </div>
@@ -269,7 +268,7 @@ model.score(X_test, y_test)        # the test tickets are scaled with the traini
     <li class="frag">A <dfn>pipeline</dfn> keeps the scaler and the model together, so they are fitted as one</li>
     <li class="frag">The test tickets never influence anything that is fitted</li>
   </ul>
-  <aside class="notes"><p>Say only this much now. Read the three lines of code; ask before press 1 where the scaler learns its averages. Press 1: the name of the bundle. Press 2: the rule it protects. Day 2 shows what a score is worth when this rule is broken: the reason becomes concrete in Lab 2.2, where a feature computed over all rows leaks the label.</p><p>Sources: scikit-learn user guide, Common pitfalls and recommended practices.</p></aside>
+  <aside class="notes"><p>Say only this much now. Read the three lines of code and their comments with the room. Press 1: the name of the bundle. Press 2: the rule it protects. Day 2 shows what a score is worth when this rule is broken: the reason becomes concrete in Lab 2.2, where a feature computed over all rows leaks the label.</p><p>Sources: scikit-learn user guide, Common pitfalls and recommended practices.</p></aside>
 </section>
 
 <section class="slide" id="check-baseline" data-lo="LO2">
@@ -435,7 +434,7 @@ model.score(X_test, y_test)        # the test tickets are scaled with the traini
       <li class="frag">One number hid two kinds of error</li>
     </ul>
   </div>
-  <aside class="notes"><p>Lab 1.4, task 1, on 1,000 validation tickets. Read the table with the room: rows are what the model did, columns what happened; the first line gives the names. The plain words false alarm and miss are used for the rest of the course. The table's own name, confusion matrix, can be given in passing; depth is in AE-201. Press 1: accuracy, 78.3%. Press 2: found and missed. Ask before press 3: is this a good model for dispatch? Press 3: one number hid two kinds of error.</p></aside>
+  <aside class="notes"><p>Lab 1.4, task 1, on 1,000 validation tickets. Read the table with the room: rows are what the model did, columns what happened; the first line gives the names. The plain words false alarm and miss are used for the rest of the course. Give the table's name once, confusion matrix, because Lab 1.4 uses it; depth is in AE-201. Press 1: accuracy, 78.3%. Press 2: found and missed. Ask before press 3: is this a good model for dispatch? Press 3: one number hid two kinds of error.</p></aside>
 </section>
 
 <section class="slide" id="precision-recall" data-lo="LO4">

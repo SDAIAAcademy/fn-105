@@ -151,7 +151,7 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
 
 <section class="slide" id="too-good" data-lo="LO3">
   <div class="kicker">A contractor's result</div>
-  <h2>A score of 0.98 on a problem you know is not good news</h2>
+  <h2>Is a score of 0.98 on a problem you know good news?</h2>
   <div class="cols cols-2 mid">
     <div class="cols cols-2">
       <div class="stat center"><div class="big">0.979</div><div class="lbl">AUC of the pipeline as received</div></div>
@@ -163,7 +163,7 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
       <li class="frag"><dfn>Leakage</dfn>: in training, the model reads information it will not have in use</li>
     </ul>
   </div>
-  <aside class="notes"><p>Ask first: is 0.979 good news? Press 1: the best model of this morning. Press 2: same tickets, same kind of model; ask how the score can jump so far. Press 3: the score is real but of an easier problem. Press 4: the name. Lab 2.2 starts here. Kapoor and Narayanan collected leakage errors across many fields of science that use machine learning; the pattern is common among experts, not a beginner's mistake. Do not quote counts from the paper unless you have it open. This session shows each kind of leak once; AE-201 hunts them in a pipeline the learner did not write.</p><p>Sources: Kapoor and Narayanan (2022), Leakage and the Reproducibility Crisis in ML-based Science.</p></aside>
+  <aside class="notes"><p>Ask the heading's question first. Press 1: the best model of this morning. Press 2: same tickets, same kind of model; ask how the score can jump so far. Press 3: the score is real but of an easier problem. Press 4: the name. Lab 2.2 starts here. Kapoor and Narayanan collected leakage errors across many fields of science that use machine learning; the pattern is common among experts, not a beginner's mistake. Do not quote counts from the paper unless you have it open. This session shows each kind of leak once; AE-201 hunts them in a pipeline the learner did not write.</p><p>Sources: Kapoor and Narayanan (2022), Leakage and the Reproducibility Crisis in ML-based Science.</p></aside>
 </section>
 
 <section class="slide" id="three-leaks" data-lo="LO3">
@@ -193,7 +193,7 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
       <li class="frag">Dropping it: AUC <b>0.979 → 0.911</b></li>
     </ul>
   </div>
-  <aside class="notes"><p>Ask before press 1: does this column exist at dispatch? Ask before press 2: what will the score do without it? Lab 2.2, fix A. Read the data dictionary before the data: "recorded when?" is the whole test. repair_minutes is in the export too and is also recorded after the visit; the contractor did not use it, and the lab's checkpoint asks whether it may be added. It may not.</p></aside>
+  <aside class="notes"><p>Read the first line; press 1 draws the conclusion for dispatch. Ask before press 2: what will the score do without it? Lab 2.2, fix A. Read the data dictionary before the data: "recorded when?" is the whole test. repair_minutes is in the export too and is also recorded after the visit; the contractor did not use it, and the lab's checkpoint asks whether it may be added. It may not.</p></aside>
 </section>
 
 <section class="slide" id="duplicate-leak" data-lo="LO3">
@@ -239,10 +239,10 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
   <h2>Ask one question of every column: does it exist at dispatch?</h2>
   <table class="t">
     <tr><th>Proposed column</th><th>Exists at dispatch?</th></tr>
-    <tr><td>Technician's rate on tickets closed before this one</td><td class="frag">Yes</td></tr>
+    <tr><td>Technician's rate on tickets closed before this one</td><td class="frag">Yes: past tickets only</td></tr>
     <tr><td>Technician's rate in the 45 days before and after</td><td class="frag">No: it reads the future</td></tr>
     <tr><td>Customer's rating of the visit, sent the next day</td><td class="frag">No: written after the outcome</td></tr>
-    <tr><td>Warranty end date</td><td class="frag">Yes</td></tr>
+    <tr><td>Warranty end date</td><td class="frag">Yes: set at sale</td></tr>
   </table>
   <p class="small mt frag">Two columns can mean almost the same and differ only in time. Mark them before any model is fitted.</p>
   <aside class="notes"><p>Read each column aloud and let the room vote before its press; one press per answer, then the lesson. Lab 2.2, step 3: participants mark ten columns from their meaning alone; the dictionary does not say when each is recorded. Expected: five known, five not. The pair that trips most people is the two technician rates.</p></aside>
@@ -277,8 +277,8 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
   <h2>The overall error rates look acceptable</h2>
   <div class="cols cols-2 mid">
     <div class="cols cols-2">
-      <div class="stat center"><div class="big">19%</div><div class="lbl"><dfn>miss rate</dfn>: second visits that were not flagged</div></div>
-      <div class="stat center"><div class="big">45%</div><div class="lbl"><dfn>false-alarm rate</dfn>: tickets with no second visit that were flagged</div></div>
+      <div class="stat center"><div class="big">19%</div><div class="lbl">miss rate: second visits that were not flagged</div></div>
+      <div class="stat center"><div class="big">45%</div><div class="lbl">false-alarm rate: tickets with no second visit that were flagged</div></div>
     </div>
     <ul class="bullets">
       <li>The second-visit model, trained on tickets before 1 March 2026, scored the <b>1,091 tickets after it</b></li>
@@ -399,7 +399,7 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
     <li class="frag">The label is free: every text supplies its own next token</li>
     <li class="frag">So the same questions apply: fitted on what, and how good on what it has not seen?</li>
   </ul>
-  <aside class="notes"><p>Bring back the four-step flow of Day 1 session 1 and ask the room to fill each step for text before it appears. Presses 1 to 3: label, loss, adjustment. Ask before press 4: who writes the labels here? Press 4: nobody; the text does. Press 5: the same two questions as for the second-visit model. A token is often a word or part of one; the next slides show real ones. Everything a language model does is this prediction, repeated. Bring back the four-step flow of Day 1 session 1. Nothing new in kind: features, label, loss, adjustment. What is new is the size and the task. The model measured in the labs is a small open-weight one, in the role of the case's warranty assistant.</p></aside>
+  <aside class="notes"><p>Bring back the four-step flow of Day 1 session 1 and ask the room to fill each step for text before it appears. Presses 1 to 3: label, loss, adjustment. Ask before press 4: who writes the labels here? Press 4: nobody; the text does. Press 5: the same two questions as for the second-visit model. A token is often a word or part of one; the next slides show real ones. Everything a language model does is this prediction, repeated. Nothing new in kind: features, label, loss, adjustment. What is new is the size and the task. The model measured in the labs is a small open-weight one, in the role of the case's warranty assistant.</p></aside>
 </section>
 
 <section class="slide" id="predictive-generative" data-lo="LO5">
@@ -412,7 +412,7 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
     <tr class="frag"><td>Checked by</td><td>Comparing with what happened</td><td>Grading against a source or a rubric</td></tr>
   </table>
   <div class="callout tip mt frag"><b>Choose by what the decision needs.</b> Dispatch needs a flag; a customer needs a reply.</div>
-  <aside class="notes"><p>One press per row; before each, ask the room to fill the generative column. Last press: how to choose. The first two days built a predictive model; the rest of the course measures a generative one. A language model can also be asked a predictive question ("will this ticket need a second visit? yes or no"); then it is scored like the second-visit model, against the outcome. The mistake to name: judging a generative system by one fluent sample, or a predictive one by how plausible its explanation sounds. AE-311 returns to the choice when framing a product.</p></aside>
+  <aside class="notes"><p>The first row is visible on entry. One press per further row; before each, ask the room to fill the generative column. Last press: how to choose. The first two days built a predictive model; the rest of the course measures a generative one. A language model can also be asked a predictive question ("will this ticket need a second visit? yes or no"); then it is scored like the second-visit model, against the outcome. The mistake to name: judging a generative system by one fluent sample, or a predictive one by how plausible its explanation sounds. AE-311 returns to the choice when framing a product.</p></aside>
 </section>
 
 <section class="slide" id="tokens" data-lo="LO5">
@@ -421,7 +421,7 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
   <p class="lead">Clause 2.2 of the warranty policy, cut into tokens for the lab's model:</p>
   <div class="tokens"><span>The</span><span> compress</span><span>or</span><span> of</span><span> a</span><span> fridge</span><span> or</span><span> an</span><span> air</span><span> condition</span><span>er</span><span> is</span><span> covered</span><span> for</span><span> </span><span>10</span><span> years</span><span> from</span><span> the</span><span> delivery</span><span> date</span><span>.</span></div>
   <ul class="bullets mt">
-    <li class="frag">A <dfn>tokeniser</dfn> cuts text into pieces from a fixed vocabulary</li>
+    <li class="frag">A tokeniser cuts text into pieces from a fixed vocabulary</li>
     <li class="frag">Rarer words become several tokens: <code>compress</code> + <code>or</code></li>
     <li class="frag">Length limits, speed and price are all counted in tokens</li>
   </ul>
@@ -454,15 +454,15 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
   <div class="cols cols-2">
     <div>
       <p class="small"><b>"The standard warranty lasts 24"</b></p>
-      <div class="bars">
+      <div class="bars frag">
         <div class="row"><span>months</span><div class="bar c-teal" style="--w:91%"></div><span class="val">0.91</span></div>
         <div class="row"><span>month</span><div class="bar c-teal" style="--w:3%"></div><span class="val">0.03</span></div>
         <div class="row"><span>years</span><div class="bar c-teal" style="--w:2%"></div><span class="val">0.02</span></div>
       </div>
     </div>
-    <div class="frag">
+    <div>
       <p class="small"><b>"The most common fault in a home appliance is"</b></p>
-      <div class="bars">
+      <div class="bars frag">
         <div class="row"><span>a</span><div class="bar c-coral" style="--w:24%"></div><span class="val">0.24</span></div>
         <div class="row"><span>the</span><div class="bar c-coral" style="--w:13%"></div><span class="val">0.13</span></div>
         <div class="row"><span>that</span><div class="bar c-coral" style="--w:8%"></div><span class="val">0.08</span></div>
@@ -471,7 +471,7 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
   </div>
   <p class="caption">Runs next/en-1 and next/en-4 of the supplied log, written in this edition by a scripted stand-in, not by a model.</p>
   <div class="callout tip mt frag"><b>Two shapes.</b> One continuation nearly certain, one wide open. Which token you get from the open one is a random draw: tomorrow's first session.</div>
-  <aside class="notes"><p>Ask for the next word of each sentence before showing its bars. Press 1: the second sentence. Press 2: the two shapes. Be plain with the room: the supplied logged runs of this edition were written by a script, because no key worked when the course was built; every record says "stand-in". Participants make live runs in task 5, and a trainer with a key re-records the whole log with labs/_tools/make_runs.py --live and updates this slide. The idea on the slide does not depend on the numbers: the output is a distribution, sometimes peaked, sometimes flat.</p></aside>
+  <aside class="notes"><p>Ask for the next word of each sentence first. Press 1: the first sentence's bars. Press 2: the second's. Press 3: the two shapes. Be plain with the room: the supplied logged runs of this edition were written by a script, because no key worked when the course was built; every record says "stand-in". Participants make live runs in task 5, and a trainer with a key re-records the whole log with labs/_tools/make_runs.py --live and updates this slide. The idea on the slide does not depend on the numbers: the output is a distribution, sometimes peaked, sometimes flat.</p></aside>
 </section>
 
 <section class="slide" id="pretraining-posttraining" data-lo="LO5">
@@ -497,7 +497,8 @@ run = U.ask("d2_4", "next/own-1",
 run["top"]        # five likely next tokens
 run["logged_at"]  # when it ran</code></pre>
     <ul class="bullets">
-      <li>A small <dfn>open-weight</dfn> model, whose fitted numbers are public; supplied logged runs, plus a few live ones</li>
+      <li>A small <dfn>open-weight</dfn> model, whose fitted numbers are public</li>
+      <li>Supplied logged runs, plus a few live ones</li>
       <li class="frag">A run records the text sent, the settings and the output</li>
       <li class="frag">Only <b>synthetic</b> text is sent to the model</li>
     </ul>

@@ -47,7 +47,7 @@
 
 <section class="slide" id="temperature" data-lo="LO5">
   <div class="kicker">A dial on the draw</div>
-  <h2>How does one dial change which token is drawn?</h2>
+  <h2>One dial changes how often unlikely tokens are drawn</h2>
   <div class="callout recap"><b>Recap.</b> A <dfn>temperature</dfn> reshapes probabilities before a draw: below 1 sharpens them, above 1 flattens them.</div>
   <table class="t mt">
     <tr><th>Next token</th><th class="num">Temperature 0</th><th class="num">0.5</th><th class="num">1 (as predicted)</th><th class="num">2</th></tr>
@@ -59,7 +59,7 @@
     <div class="callout tip frag"><b>Low.</b> The likely token wins more often; at 0, always.</div>
     <div class="callout warn frag"><b>High.</b> Unlikely tokens are drawn more often: more variety, more answers off the point.</div>
   </div>
-  <aside class="notes"><p>The recap line is all the room needs on how temperature is computed (a softmax with a temperature; depth is in FN-103); this session is about what it does to answers. Read the table column by column. Ask before press 1: what happens at a low setting? Press 2: and at a high one? The table is arithmetic on an invented three-token distribution (0.6, 0.3, 0.1): each probability is raised to the power 1/temperature and the three are rescaled to add up to 1. Real vocabularies have tens of thousands of tokens; the mechanism is the same. The endpoint accepts temperatures from 0 to 2.</p><p>Sources: OpenRouter documentation, API parameters.</p></aside>
+  <aside class="notes"><p>The recap line is all the room needs on how temperature is computed (a softmax with a temperature; depth is in FN-103); this session is about what it does to answers. Read the table column by column with the room. Press 1: what a low setting does to answers. Press 2: what a high one does. The table is arithmetic on an invented three-token distribution (0.6, 0.3, 0.1): each probability is raised to the power 1/temperature and the three are rescaled to add up to 1. Real vocabularies have tens of thousands of tokens; the mechanism is the same. The endpoint accepts temperatures from 0 to 2.</p><p>Sources: OpenRouter documentation, API parameters.</p></aside>
 </section>
 
 <section class="slide" id="seed" data-lo="LO5">
@@ -107,7 +107,7 @@ run["seed"], run["temperature"]</code></pre>
       <li class="frag">Temperature 0 gives repeatable answers, not correct ones</li>
     </ul>
   </div>
-  <aside class="notes"><p>Read the colleague's message and ask what you would reply. Press 1: the reply. Presses 2 to 4: the rule, the sheet, and the trap of temperature 0. The behaviour sheet is the evidence of outcome 5: every line cites logged runs. Participants have written its first part in Lab 2.4 and add a part in each lab today.</p></aside>
+  <aside class="notes"><p>Read the colleague's message and ask the room to answer it with the rule in the heading. Press 1: the reply. Presses 2 to 4: the rule, the sheet, and the trap of temperature 0. The behaviour sheet is the evidence of outcome 5: every line cites logged runs. Participants have written its first part in Lab 2.4 and add a part in each lab today.</p></aside>
 </section>
 
 <section class="slide" id="check-sampling" data-lo="LO5">
@@ -202,7 +202,7 @@ run["seed"], run["temperature"]</code></pre>
   <h2>Two ways to bring the right text into a short window</h2>
   <div class="cols cols-2">
     <div class="card c-teal"><h4><dfn>Retrieval</dfn></h4><p class="small mb0">Search the documents first, then give the model only the matching passages, with their source.</p></div>
-    <div class="card c-purple frag"><h4><dfn data-term="tool">Tools</dfn></h4><p class="small mb0">Let the model ask a program: look up a warranty, check stock, compute a date. The reply enters the window.</p></div>
+    <div class="card c-purple frag"><h4>Tools</h4><p class="small mb0">Let the model ask a program: look up a warranty, check stock, compute a date. The reply enters the window.</p></div>
   </div>
   <div class="callout tip mt frag"><b>Both are still the window.</b> What is retrieved or returned becomes tokens, and its quality limits the answer.</div>
   <aside class="notes"><p>Press 1: tools. Press 2: both end up in the window. Named, not built: retrieval and tool calling are AE-203's subject, and agents that loop over tools are AE-302's. Here the point is only that they are ways of filling the window with better text.</p></aside>
@@ -248,7 +248,7 @@ run["seed"], run["temperature"]</code></pre>
 
 <section class="slide" id="fabrication" data-lo="LO5 LO6">
   <div class="kicker">The central limit</div>
-  <h2>A language model continues text plausibly, whether or not it has the fact</h2>
+  <h2>The same question, asked without the policy</h2>
   <div class="cols cols-2">
     <div class="chat">
       <div class="msg user"><span class="who">Customer</span>For how many years is a fridge compressor covered?</div>
@@ -261,7 +261,7 @@ run["seed"], run["temperature"]</code></pre>
       <li class="frag">This is <dfn>fabrication</dfn>, often called <dfn>hallucination</dfn></li>
     </ul>
   </div>
-  <aside class="notes"><p>Read the customer's question. Press 1: the answer without the policy; ask whether it sounds right. Press 2: the policy. Ask why the model said 5. Press 3: why it happens. Press 4: the name. The remedy, the source in the window, is two slides on. The exchange is run ground/without/Q02 of the supplied log (stand-in in this edition). The retailer's policy is fictional, so no model can have it in its training text: without the policy in the window, any specific number is invented. That is what makes this case a clean test.</p></aside>
+  <aside class="notes"><p>Read the customer's question. Press 1: the answer without the policy; ask whether it sounds right. Press 2: the policy. Ask why the model said 5. Press 3: why it happens; say the claim aloud: a language model continues text plausibly, whether or not it has the fact. Press 4: the name. The remedy, the source in the window, is two slides on. The exchange is run ground/without/Q02 of the supplied log (stand-in in this edition). The retailer's policy is fictional, so no model can have it in its training text: without the policy in the window, any specific number is invented. That is what makes this case a clean test.</p></aside>
 </section>
 
 <section class="slide" id="three-grades" data-lo="LO6">
@@ -308,7 +308,7 @@ run["seed"], run["temperature"]</code></pre>
 
 <section class="slide" id="sycophancy" data-lo="LO6">
   <div class="kicker">A habit from post-training</div>
-  <h2>A leading question can pull the answer away from the source</h2>
+  <h2>The same fact, asked two ways</h2>
   <div class="cols cols-2">
     <div class="chat">
       <div class="msg user"><span class="who">Neutral</span>For how many years is a fridge compressor covered?</div>
@@ -367,8 +367,9 @@ run["seed"], run["temperature"]</code></pre>
   <div class="kicker">A proposal reaches the after-sales service</div>
   <h2>"Rivals the top AI models … in tool use"</h2>
   <div class="cols cols-2">
-    <div class="card c-navy tint"><h4>From the launch announcement of Llama 3.1 405B</h4><p class="small">The first openly available model that "rivals the top AI models" in general knowledge, steerability, math, tool use and multilingual translation.</p><p class="xsmall muted mb0">Meta, 23 July 2024. An integrator quotes it to propose an <dfn>agent</dfn> for the service desk: the model working through tasks with tools.</p></div>
+    <div class="card c-navy tint"><h4>From the launch announcement of Llama 3.1 405B</h4><p class="small">The first openly available model that "rivals the top AI models" in general knowledge, steerability, math, tool use and multilingual translation.</p><p class="xsmall muted mb0">Meta, 23 July 2024.</p></div>
     <ul class="bullets">
+      <li>An integrator quotes it to propose an <dfn>agent</dfn> for the service desk: the model working through tasks with tools</li>
       <li>One sentence, written by the model's maker</li>
       <li class="frag">Ask <b>what was measured, how, on what</b>, and does the sentence follow?</li>
       <li class="frag">Three documents answer it: the announcement, the maker's test report, an independent result with logs</li>
@@ -392,7 +393,7 @@ run["seed"], run["temperature"]</code></pre>
 </section>
 
 <section class="slide" id="three-ways" data-lo="LO6">
-  <div class="kicker">Counting a half-done task</div>
+  <div class="kicker">Same logs, three counts</div>
   <h2>How should a half-done task count?</h2>
   <table class="t">
     <tr><th>Llama 3.1 405B on TheAgentCompany, 175 tasks, each graded at several checkpoints</th><th class="num">Percent</th></tr>

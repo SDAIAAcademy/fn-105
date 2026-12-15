@@ -10,6 +10,7 @@ Source: the editorial pass on pacing (terms introduced before use, recaps, revea
 - Changed: `temperature` (day 3) carries a one-line recap of what a temperature does; the slides no longer presume another course.
 - Added: reveals (fragments) in speaking order on most content slides, with notes that follow the presses.
 - Changed: Lab 1.1 names gradient descent without presuming FN-103 (one sentence, student and solution notebooks).
+- Fixed (review): the refresher points to the pre-work notebook for dataframes, and the pre-work notebook points to the pandas getting-started tutorials instead of FN-101; fewer terms are marked as definitions (ordinary words such as leaf, depth, weight, tool, miss rate keep their plain wording); headings no longer give away answers the room is asked to predict (`scale-of-features`, `too-good`, `temperature`, `fabrication`, `sycophancy`), and the first bars of `next-token-probabilities` and the loss code of `line-and-loss` appear with their press.
 
 ## 2027.2.0 (2026-12-14)
 
