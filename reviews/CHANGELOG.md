@@ -4,6 +4,7 @@
 
 Source: the editorial pass on pacing (terms introduced before use, recaps, reveals in speaking order).
 
+- Added: `course-map` (day 1), the engine's course map after the agenda, and the course's list of terms (`terms` in `course.json`) for the engine's term checks.
 - Added: `course-assumes` (day 1), a refresher slide on the four ideas the course builds on: probability, least squares, gradient descent and the dataframe.
 - Changed: every term is now introduced where it is first needed, after the problem it names, with a one-line definition; headings and kickers that used a term before its slide named it were reworded. Results slides ask their question in the heading and show the answer last; kickers name the idea instead of the lab step.
 - Changed: `forest-and-network` (day 2) now comes before `cv-results`, whose table includes a forest.

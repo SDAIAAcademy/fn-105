@@ -13,6 +13,17 @@
   "description": "Participants find out how models are made and where they fail by doing the work in small steps. The case is the after-sales service of a fictional home-appliance retailer. They fit a nearest-neighbour rule and a line by hand, then train and validate a classifier that predicts which repair tickets need a second visit, overfit it on purpose, see how leakage inflates a score and tell predictive tasks from generative ones. They then count tokens in Arabic and English, sample from a small open-weight model, test recall across a long warranty document, and check a published model claim against its evidence.",
   "track": "foundations",
   "level": 100,
+  "terms": [
+    "least squares", "gradient descent", "feature", "label", "supervised learning", "nearest neighbour", "loss",
+    "training", "scaling", "validation set", "test set", "accuracy", "majority baseline", "logistic regression",
+    "decision tree", "pipeline", "capacity", "underfitting", "overfitting", "learning curve", "threshold",
+    "true positive", "false positive", "false negative", "true negative", "precision", "recall", "AUC", "fold",
+    "cross-validation", "random forest", "neural network", "leakage", "target leak", "duplicate leak",
+    "temporal leak", "distribution shift", "language model", "token", "predictive model", "generative model",
+    "pretraining", "post-training", "open-weight", "sampling", "temperature", "seed", "context window",
+    "retrieval", "fabrication", "hallucination", "grounding", "sycophancy", "knowledge cut-off", "agent",
+    "model card", "benchmark", "partial credit", "benchmark contamination", "harness"
+  ],
   "badge": {
     "name": "Foundations"
   },
