@@ -806,7 +806,7 @@
       "correct": [
         3
       ],
-      "explanation": "Limits are counted in tokens. In the lab the Arabic policy had fewer words and more tokens than the English one (about 1.8 against 1.2 tokens per word).",
+      "explanation": "Limits are counted in tokens. In the lab the Arabic policy had fewer words and more tokens than the English one (about 1.7 against 1.2 tokens per word).",
       "misconceptions": [
         "Counts words where the limit counts tokens",
         "Equates tokens with words",

@@ -424,7 +424,7 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
     <li>Rarer words become several tokens: <code>compress</code> + <code>or</code></li>
     <li>Context length, speed and price are all counted in tokens</li>
   </ul>
-  <aside class="notes"><p>Real output of the tokeniser used in Lab 2.4 (the vocabulary file of the default hosted model). 18 English words, 22 tokens for the whole clause. The cost side of tokens is AE-203's first session; here the point is what the model sees.</p></aside>
+  <aside class="notes"><p>Real output of the tokeniser used in Lab 2.4 (the vocabulary file of the default hosted model). 18 English words, 22 tokens for the whole clause. What tokens cost per request is AE-203's subject (calling model APIs); here the point is what the model sees.</p></aside>
 </section>
 
 <section class="slide" id="arabic-tokens" data-lo="LO5">
@@ -515,7 +515,7 @@ run["logged_at"]  # when it ran</code></pre>
       <div class="opt" data-ok>The same content takes more tokens in Arabic, so it reaches the limit sooner</div>
       <div class="opt" data-why="Assumes a limit in characters: the limit is in tokens, and Arabic letters are not double characters here">Arabic letters count double against the limit</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> Limits are counted in tokens. With this tokeniser Arabic needs about 1.8 tokens per word against 1.2 for English.</div>
+    <div class="callout tip why"><b>Why.</b> Limits are counted in tokens. With this tokeniser Arabic needs about 1.7 tokens per word against 1.2 for English.</div>
   </div>
   <aside class="notes"><p>Answer: C. From Lab 2.4: 350 Arabic tokens against 313 English ones for the same sixteen clauses, although the Arabic text has fewer words. A limit tuned on English text is a different limit in Arabic.</p></aside>
 </section>
