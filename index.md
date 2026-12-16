@@ -187,4 +187,4 @@ A modelling report on a new synthetic dataset (baseline, two models, threshold, 
 
 SDAIA Academy · Data & AI Foundations Track · How Machine Learning and Language Models Work
 
-Course version 2027.3.0 · engine 1.1.0 · built 2026-12-15 · commit c842cd7
+Course version 2027.3.0 · engine 1.1.1 · built 2026-12-15 · commit c842cd7
