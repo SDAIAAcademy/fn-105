@@ -1,5 +1,14 @@
 # Changes
 
+## 2027.4.0 (2026-12-20)
+
+Source: the Director's decision of 20 Dec 2026: the public text promises only what the course has. No outcome, lab, data, checkpoint key or practice question changed.
+
+- The supervised AI-off check is removed from the capstone brief, the capstone slides and the notes of Days 2 and 3: the course holds no items for it. It was held outside the decks, so no day changes.
+- Its 30% is shared among the other parts in proportion: the capstone repository counts 70% (was 50%) and the defence 30% (was 20%). The points inside the repository rubric stay.
+- Passing needs 70% overall. The condition of 60% on the check went with the check.
+- Labs 1.1 and 2.2 stay AI-off.
+
 ## 2027.3.2 (2026-12-20)
 
 Source: a facts check of every figure and statement against full-mode runs of the labs and the published sources.
