@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T11:24:03Z",
-    "version": "2027.3.2",
-    "commit": "a44aff0"
+    "at": "2026-12-20T13:24:00Z",
+    "version": "2027.4.0",
+    "commit": "42e4ebb"
   },
   "lang": "en",
   "dir": "ltr",
@@ -1175,8 +1175,8 @@
       "id": "assessment",
       "n": 5,
       "session": 0,
-      "title": "Three parts, and two conditions to pass",
-      "text": "The course mark Three parts, and two conditions to pass 30% supervised AI-off check: splits, leakage, metrics, tokens, model limits 50% the capstone repository, by the rubric 20% the defence of one result To pass. 70% overall, and at least 60% on the AI-off check.",
+      "title": "Two parts, and one condition to pass",
+      "text": "The course mark Two parts, and one condition to pass 70% the capstone repository, by the rubric 30% the defence of one result To pass. 70% overall.",
       "href": "../slides/capstone.html#assessment"
     },
     {

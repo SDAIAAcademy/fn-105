@@ -1,7 +1,7 @@
 ---
 course: "How Machine Learning and Language Models Work"
 code: "FN-105"
-version: "2027.3.2"
+version: "2027.4.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -1577,15 +1577,14 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 6 min talk and 
 
 > **A claim without a logged number is a plan, not a result.** Every figure in the README points to a cell or a run that produced it.
 
-#### [capstone#assessment] Three parts, and two conditions to pass
+#### [capstone#assessment] Two parts, and one condition to pass
 
 *The course mark*
 
-- **30%** supervised AI-off check: splits, leakage, metrics, tokens, model limits
-- **50%** the capstone repository, by the rubric
-- **20%** the defence of one result
+- **70%** the capstone repository, by the rubric
+- **30%** the defence of one result
 
-> **To pass.** 70% overall, and at least 60% on the AI-off check.
+> **To pass.** 70% overall.
 
 #### [capstone#format] 10 minutes for each defence
 

@@ -52,11 +52,10 @@ not count towards the mark.
 
 | Component | Weight |
 |---|---|
-| Supervised AI-off check: scenario items on splits, leakage, metrics, tokens and model limits | 30% |
-| Capstone repository (the rubric above) | 50% |
-| Defence of one result | 20% |
+| Capstone repository (the rubric above) | 70% |
+| Defence of one result | 30% |
 
-Passing: 70% overall and at least 60% on the AI-off check.
+Passing: 70% overall.
 
 ## The follow-up task
 
