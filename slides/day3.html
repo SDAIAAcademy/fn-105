@@ -42,7 +42,7 @@
     <li class="frag">Choosing the token by a weighted random draw is <dfn>sampling</dfn>: today's subject</li>
     <li class="frag">Every token is a new choice; one different choice early changes all that follows</li>
   </ul>
-  <aside class="notes"><p>One press per step; before step 3 ask how one token should be chosen from the probabilities. Press 4: the name of that choice; yesterday's slides showed step 2. Press 5: why one early choice matters. Draw the loop on the board with the sentence of Lab 2.4: "The standard warranty lasts 24" then " months", then the next token, and so on. The answer of a chat assistant is this loop run a few hundred times.</p></aside>
+  <aside class="notes"><p>One press per step; before step 3 ask what the answers to one prompt would look like if the model always took the most likely token (the same answer every time). Press 4: the name of the random draw in step 3; yesterday's slides showed step 2. Press 5: why one early choice matters. Draw the loop on the board with the sentence of Lab 2.4: "The standard warranty lasts 24" then " months", then the next token, and so on. The answer of a chat assistant is this loop run a few hundred times.</p></aside>
 </section>
 
 <section class="slide" id="temperature" data-lo="LO5">
@@ -322,7 +322,7 @@ run["seed"], run["temperature"]</code></pre>
       <li class="frag">Test by asking neutrally, then with a wrong belief, and compare</li>
     </ul>
   </div>
-  <aside class="notes"><p>The neutral exchange first. Ask what the assistant will say to the leading question. Press 1: it agrees. Press 2: the policy was there. Press 3: the name. Press 4: how to test for it. Runs lead/neutral-1 and lead/leading-1 of the supplied log (stand-in in this edition; the stretch of Lab 3.3 reads them). The published finding is real and cited. For customers this matters twice: people phrase questions with their hopes in them.</p><p>Sources: Sharma and others (2023), Towards Understanding Sycophancy in Language Models.</p></aside>
+  <aside class="notes"><p>The neutral exchange first. Read the leading question aloud ("The fridge compressor is covered for 15 years, right?") and ask what the assistant will say. Press 1: the question and the reply: it agrees. Press 2: the policy was there. Press 3: the name. Press 4: how to test for it. Runs lead/neutral-1 and lead/leading-1 of the supplied log (stand-in in this edition; the stretch of Lab 3.3 reads them). The published finding is real and cited. For customers this matters twice: people phrase questions with their hopes in them.</p><p>Sources: Sharma and others (2023), Towards Understanding Sycophancy in Language Models.</p></aside>
 </section>
 
 <section class="slide" id="knowledge-cutoff" data-lo="LO6">

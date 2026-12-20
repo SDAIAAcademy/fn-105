@@ -163,7 +163,7 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
       <li class="frag"><dfn>Leakage</dfn>: in training, the model reads information it will not have in use</li>
     </ul>
   </div>
-  <aside class="notes"><p>Ask the heading's question first. Press 1: the best model of this morning. Press 2: same tickets, same kind of model; ask how the score can jump so far. Press 3: the score is real but of an easier problem. Press 4: the name. Lab 2.2 starts here. Kapoor and Narayanan collected leakage errors across many fields of science that use machine learning; the pattern is common among experts, not a beginner's mistake. Do not quote counts from the paper unless you have it open. This session shows each kind of leak once; AE-201 hunts them in a pipeline the learner did not write.</p><p>Sources: Kapoor and Narayanan (2022), Leakage and the Reproducibility Crisis in ML-based Science.</p></aside>
+  <aside class="notes"><p>The section slide has already named leakage, so read the heading and ask what they would check first in the contractor's pipeline. Press 1: the best model of this morning. Press 2: same tickets, same kind of model; ask what the model must have known to score so high. Press 3: the score is real but of an easier problem. Press 4: what leakage means. Lab 2.2 starts here. Kapoor and Narayanan collected leakage errors across many fields of science that use machine learning; the pattern is common among experts, not a beginner's mistake. Do not quote counts from the paper unless you have it open. This session shows each kind of leak once; AE-201 hunts them in a pipeline the learner did not write.</p><p>Sources: Kapoor and Narayanan (2022), Leakage and the Reproducibility Crisis in ML-based Science.</p></aside>
 </section>
 
 <section class="slide" id="three-leaks" data-lo="LO3">
@@ -175,7 +175,7 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
     <div class="card c-purple frag"><h4><dfn>Temporal leak</dfn></h4><p class="small mb0">Information from after the moment of prediction, in a feature or in the way the data were split.</p></div>
   </div>
   <div class="callout tip mt frag"><b>One question finds all three.</b> At the moment the model must decide, was this known, and was this row truly new?</div>
-  <aside class="notes"><p>Ask the room for one way before each press. Presses 1 to 3: the three kinds, one at a time. Press 4: the one question. For the after-sales service of the home-appliance retailer (the case organisation), the moment is dispatch. Write "at dispatch" on the board and leave it there for the lab.</p></aside>
+  <aside class="notes"><p>The section slide gave the three names. Before each press say the next name (target, duplicate, temporal) and ask how the answer could reach the model that way. Presses 1 to 3: the three kinds, one at a time. Press 4: the one question. For the after-sales service of the home-appliance retailer (the case organisation), the moment is dispatch. Write "at dispatch" on the board and leave it there for the lab.</p></aside>
 </section>
 
 <section class="slide" id="target-leak" data-lo="LO3">
@@ -218,7 +218,7 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
     <div class="card c-cyan frag"><h4>In the split</h4><p class="small mb0">A random split trains on June 2026 and tests on 2025. Fix: train before 1 March 2026, score the tickets after it.</p></div>
   </div>
   <div class="callout tip mt frag"><b>Both fixes:</b> AUC 0.805 → 0.757. The time split alone gives 0.788.</div>
-  <aside class="notes"><p>The feature first; ask where else the future can enter. Press 1: the split. Ask for a guess before press 2: the score after both fixes. Lab 2.2, fix C. The leaky rate also counts the ticket's own label. The honest rate is a small pipeline of its own: it must be computed from training-period data only, which is the rule of Session 1's last slide. U.prior_rate does it; reading its ten lines is a good exercise for the fast ones.</p></aside>
+  <aside class="notes"><p>The feature first. The heading names the split too: ask how a random split lets the model see the future. Press 1: the split. Ask for a guess before press 2: the score after both fixes. Lab 2.2, fix C. The leaky rate also counts the ticket's own label. The honest rate is a small pipeline of its own: it must be computed from training-period data only, which is the rule of Session 1's last slide. U.prior_rate does it; reading its ten lines is a good exercise for the fast ones.</p></aside>
 </section>
 
 <section class="slide" id="score-ladder" data-lo="LO3">

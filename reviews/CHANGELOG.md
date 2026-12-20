@@ -1,5 +1,12 @@
 # Changes
 
+## 2027.3.1 (2026-12-20)
+
+Source: a check of the questions in the trainer notes against what the room can already read on the slides.
+
+- Fixed (trainer notes only): questions whose answer was already on screen or on the section slide now ask for something the room has not been shown (`reduce-the-loss`, `choose-then-test`, `too-good`, `three-leaks`, `temporal-leak`, `generation-loop`).
+- Fixed (trainer notes only): `sycophancy` (day 3) has the trainer read the leading question aloud before asking for the reply, because both appear with the same press.
+
 ## 2027.3.0 (2026-12-15)
 
 Source: the editorial pass on pacing (terms introduced before use, recaps, reveals in speaking order).
