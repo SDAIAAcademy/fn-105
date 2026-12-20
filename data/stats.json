@@ -1,17 +1,17 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T01:27:01Z",
-    "version": "2027.3.1",
-    "commit": "ca50366"
+    "at": "2026-12-20T11:24:03Z",
+    "version": "2027.3.2",
+    "commit": "a44aff0"
   },
   "lang": "en",
   "dir": "ltr",
   "totals": {
     "decks": 4,
     "slides": 137,
-    "words": 10091,
+    "words": 10098,
     "notes": 124,
     "notes_ratio": 0.91,
     "activities": 14,
@@ -467,7 +467,7 @@
       "label": "Day 3",
       "title": "Language models and their limits",
       "slides": 40,
-      "words": 3174,
+      "words": 3181,
       "notes": 36,
       "notes_ratio": 0.9,
       "activities": 5,
@@ -630,7 +630,7 @@
           "label": "Session 4",
           "title": "Reading AI evidence",
           "slides": 11,
-          "words": 880,
+          "words": 887,
           "notes": 10,
           "notes_ratio": 0.91,
           "activities": 1,

@@ -1,7 +1,7 @@
 ---
 course: "How Machine Learning and Language Models Work"
 code: "FN-105"
-version: "2027.3.1"
+version: "2027.3.2"
 deck: "day2"
 day: 2
 language: "en"
@@ -231,7 +231,7 @@ Course map: Day 2 of 3, session 2 of 4
 | One row per ticket | 0.805 |
 | Past predicts future, honest rate | 0.757 |
 
-> **The last number is the first true one.** It is also lower than Session 1's 0.789: yesterday's random split was a little optimistic too.
+> **The last number is the first true one.** It is also lower than Session 1's 0.789: those random folds were a little optimistic too.
 
 #### [day2#known-at-dispatch] Ask one question of every column: does it exist at dispatch?
 

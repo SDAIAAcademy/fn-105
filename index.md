@@ -1,7 +1,7 @@
 ---
 course: "How Machine Learning and Language Models Work"
 code: "FN-105"
-version: "2027.3.1"
+version: "2027.3.2"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/fn-105/index.html"
@@ -187,4 +187,4 @@ A modelling report on a new synthetic dataset (baseline, two models, threshold, 
 
 SDAIA Academy · Data & AI Foundations Track · How Machine Learning and Language Models Work
 
-Course version 2027.3.1 · engine 1.1.1 · built 2026-12-20 · commit ca50366
+Course version 2027.3.2 · engine 1.1.2 · built 2026-12-20 · commit a44aff0

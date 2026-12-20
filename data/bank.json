@@ -6,7 +6,7 @@
     "code": "FN-105",
     "title": "How Machine Learning and Language Models Work",
     "lang": "en",
-    "version": "2027.3.1"
+    "version": "2027.3.2"
   },
   "questions": [
     {
@@ -26,7 +26,7 @@
       "misconceptions": [
         "",
         "Takes the training score as the score on new data: the rule has seen every one of these labels",
-        "Blames the sample size alone: with 5,000 tickets the rule would still score 100% on its own training tickets",
+        "Blames the sample size alone: with 5,000 tickets the score would still be measured on tickets the rule has seen",
         "Treats a perfect training score as a fault of this rule: any model must be scored on tickets it has not seen"
       ],
       "lo": [
@@ -492,7 +492,7 @@
     {
       "id": "q-train-01",
       "type": "single",
-      "prompt": "A one-nearest-neighbour rule built from 400 tickets is scored on those same 400 tickets. What will the accuracy be, and why?",
+      "prompt": "A one-nearest-neighbour rule built from 400 tickets, no two with the same features, is scored on those same 400 tickets. What will the accuracy be, and why?",
       "options": [
         "100%, because every ticket is its own nearest neighbour",
         "About the share of the majority class, because the rule guesses",
@@ -502,7 +502,7 @@
       "correct": [
         0
       ],
-      "explanation": "Each training ticket is at distance zero from itself, so the rule returns the label it was given. The score was certain before running anything.",
+      "explanation": "Each training ticket is at distance zero from itself and from no other ticket, so the rule returns the label it was given. The score was certain before running anything.",
       "misconceptions": [
         "",
         "Confuses a rule that looks up neighbours with a rule that knows nothing",
@@ -1486,7 +1486,7 @@
     {
       "id": "q-ctx-02",
       "type": "single",
-      "prompt": "The service head wants an assistant that answers technicians' questions from a 400-page service manual, and asks the team which plan to test first. The manual is about 160,000 tokens long, and the chosen model has a context window of 128,000 tokens. Plan 1 pastes the whole manual into every request. Plan 2 searches the manual first and sends only the three most relevant pages, about 2,400 tokens, with their page numbers. Input tokens cost SAR 0.30 per 1,000, and the service expects 5,000 questions a month. Each answer must let a technician check its source. What should the team recommend?",
+      "prompt": "The service head wants an assistant that answers technicians' questions from a 400-page service manual, and asks the team which plan to test first. The manual is about 160,000 tokens long, and the chosen model has a context window of 128,000 tokens. Plan 1 pastes the whole manual into every request. Plan 2 searches the manual first and sends only the six most relevant pages, about 2,400 tokens, with their page numbers. Input tokens cost SAR 0.30 per 1,000, and the service expects 5,000 questions a month. Each answer must let a technician check its source. What should the team recommend?",
       "options": [
         "Plan 1, because a fact anywhere in the window is used equally well by the model",
         "Plan 1 in two halves of 80,000 tokens, keeping the answer that sounds more confident",

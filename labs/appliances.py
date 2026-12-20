@@ -203,7 +203,8 @@ def prior_rate(df: pd.DataFrame, weight: int = 5) -> pd.Series:
     """For each ticket, the technician's second-visit rate over that technician's EARLIER tickets only.
 
     A technician with no earlier ticket gets the overall rate of the earlier tickets; `weight` pulls short
-    histories towards it. Nothing from the ticket's own day or from later days is used."""
+    histories towards it. Earlier means an earlier day, or the same day with a lower ticket number; nothing
+    from the ticket itself or from later tickets is used."""
     d = df.sort_values(["opened", "ticket_id"])
     g = d.groupby("technician_id")[TARGET]
     seen, hits = g.cumcount(), g.cumsum() - d[TARGET]

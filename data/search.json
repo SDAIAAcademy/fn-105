@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T01:27:01Z",
-    "version": "2027.3.1",
-    "commit": "ca50366"
+    "at": "2026-12-20T11:24:03Z",
+    "version": "2027.3.2",
+    "commit": "a44aff0"
   },
   "lang": "en",
   "dir": "ltr",
@@ -555,7 +555,7 @@
       "n": 19,
       "session": 2,
       "title": "Each fix takes away score the model never earned",
-      "text": "Score ladder Each fix takes away score the model never earned As received 0.979 Without the post-outcome column 0.911 One row per ticket 0.805 Past predicts future, honest rate 0.757 The last number is the first true one. It is also lower than Session 1's 0.789: yesterday's random split was a little optimistic too.",
+      "text": "Score ladder Each fix takes away score the model never earned As received 0.979 Without the post-outcome column 0.911 One row per ticket 0.805 Past predicts future, honest rate 0.757 The last number is the first true one. It is also lower than Session 1's 0.789: those random folds were a little optimistic too.",
       "href": "../slides/day2.html#score-ladder"
     },
     {
@@ -1068,7 +1068,7 @@
       "n": 33,
       "session": 4,
       "title": "How should a half-done task count?",
-      "text": "Same logs, three counts How should a half-done task count? Llama 3.1 405B on TheAgentCompany, 175 tasks, each graded at several checkpoints Percent Completed tasks: every checkpoint passed (13 of 175) 7.4 Partial completion score: the paper's headline score 14.1 Share of checkpoint points, no reward for finishing 20.8 Partial credit. A task with half its checkpoints passed scores 0.25 in the paper's formula. For the desk, the task is not done. Against the top model. On the same tasks and setup, Claude 3.5 Sonnet completed 24.0%.",
+      "text": "Same logs, three counts How should a half-done task count? Llama 3.1 405B on TheAgentCompany, 175 tasks, each graded at several checkpoints Percent Completed tasks: every checkpoint passed (13 of 175) 7.4 Partial completion score, as the paper reports it 14.1 Share of checkpoint points, no reward for finishing 20.8 Partial credit. A task with half its checkpoints passed scores 0.25 in the paper's formula. For the desk, the task is not done. Against the top model of the paper's first version. On the same tasks and setup, Claude 3.5 Sonnet completed 24.0%.",
       "href": "../slides/day3.html#three-ways"
     },
     {
@@ -1095,7 +1095,7 @@
       "n": 36,
       "session": 4,
       "title": "An evidence brief: what the numbers support and what they do not",
-      "text": "The deliverable An evidence brief: what the numbers support and what they do not Supports High scores on tool-call benchmarks (BFCL 88.5). On 175 work tasks, a partial completion score of 14.1%, which the logs reproduce. Does not support \"Rivals the top models\" as an agent: 7.4% of tasks completed, against 24.0%. The after-sales service's desk: Arabic not supported, card benchmarks older than the cut-off, one harness. End with a request. A run on the service's own desk tasks, in Arabic and English, scored as completed tasks, with logs.",
+      "text": "The deliverable An evidence brief: what the numbers support and what they do not Supports High scores on tool-call benchmarks (BFCL 88.5). On 175 work tasks, a partial completion score of 14.1%, which the logs reproduce. Does not support \"Rivals the top models\" as an agent: 7.4% of tasks completed, against 24.0%. The after-sales service's desk: Arabic not supported, three card benchmarks older than the cut-off, one harness. End with a request. A run on the service's own desk tasks, in Arabic and English, scored as completed tasks, with logs.",
       "href": "../slides/day3.html#evidence-brief"
     },
     {

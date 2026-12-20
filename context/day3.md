@@ -1,7 +1,7 @@
 ---
 course: "How Machine Learning and Language Models Work"
 code: "FN-105"
-version: "2027.3.1"
+version: "2027.3.2"
 deck: "day3"
 day: 3
 language: "en"
@@ -412,12 +412,12 @@ Course map: Day 3 of 3, session 4 of 4
 | Llama 3.1 405B on TheAgentCompany, 175 tasks, each graded at several checkpoints | Percent |
 | --- | --- |
 | Completed tasks: every checkpoint passed (13 of 175) | **7.4** |
-| Partial completion score: the paper's headline score | 14.1 |
+| Partial completion score, as the paper reports it | 14.1 |
 | Share of checkpoint points, no reward for finishing | 20.8 |
 
 > **Partial credit.** A task with half its checkpoints passed scores 0.25 in the paper's formula. For the desk, the task is not done.
 
-> **Against the top model.** On the same tasks and setup, Claude 3.5 Sonnet completed 24.0%.
+> **Against the top model of the paper's first version.** On the same tasks and setup, Claude 3.5 Sonnet completed 24.0%.
 
 #### [day3#contamination] Which of these tests could the model have seen in training?
 
@@ -450,7 +450,7 @@ Together: the harness, the program that runs and scores the tasks.
 *The deliverable*
 
 - **Supports.** High scores on tool-call benchmarks (BFCL 88.5). On 175 work tasks, a partial completion score of 14.1%, which the logs reproduce.
-- **Does not support.** "Rivals the top models" as an agent: 7.4% of tasks completed, against 24.0%. The after-sales service's desk: Arabic not supported, card benchmarks older than the cut-off, one harness.
+- **Does not support.** "Rivals the top models" as an agent: 7.4% of tasks completed, against 24.0%. The after-sales service's desk: Arabic not supported, three card benchmarks older than the cut-off, one harness.
 
 > **End with a request.** A run on the service's own desk tasks, in Arabic and English, scored as completed tasks, with logs.
 
