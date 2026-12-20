@@ -398,14 +398,14 @@ run["seed"], run["temperature"]</code></pre>
   <table class="t">
     <tr><th>Llama 3.1 405B on TheAgentCompany, 175 tasks, each graded at several checkpoints</th><th class="num">Percent</th></tr>
     <tr class="hl"><td>Completed tasks: every checkpoint passed (13 of 175)</td><td class="num"><b>7.4</b></td></tr>
-    <tr class="frag"><td>Partial completion score: the paper's headline score</td><td class="num">14.1</td></tr>
+    <tr class="frag"><td>Partial completion score, as the paper reports it</td><td class="num">14.1</td></tr>
     <tr class="frag"><td>Share of checkpoint points, no reward for finishing</td><td class="num">20.8</td></tr>
   </table>
   <div class="cols cols-2 mt">
     <div class="callout note frag"><b><dfn>Partial credit</dfn>.</b> A task with half its checkpoints passed scores 0.25 in the paper's formula. For the desk, the task is not done.</div>
-    <div class="callout note frag"><b>Against the top model.</b> On the same tasks and setup, Claude 3.5 Sonnet completed 24.0%.</div>
+    <div class="callout note frag"><b>Against the top model of the paper's first version.</b> On the same tasks and setup, Claude 3.5 Sonnet completed 24.0%.</div>
   </div>
-  <aside class="notes"><p>Lab 3.4. The completed tasks first: 7.4%. Ask what the launch sentence needs, and what a half-done task should count for. Press 1: the paper's headline score. Press 2: the most generous count. Press 3: the name for counting half-done work. Press 4: the top model, in the same test. Computed in Lab 3.4 from the 175 public evaluator records of the paper's run. The published numbers (7.4% success, 14.1% score) are reproduced exactly: nothing was falsified, and the paper reports both. The paper's formula is half the share of points plus half for full completion, which rewards finishing; the plain share of points is the most generous count. The launch sentence about tool use needs the top row, and set beside the top model's 24.0% it does not read as "rivals".</p><p>Sources: Xu and others (2024), TheAgentCompany; TheAgentCompany experiment logs.</p></aside>
+  <aside class="notes"><p>Lab 3.4. The completed tasks first: 7.4%. Ask what the launch sentence needs, and what a half-done task should count for. Press 1: the paper's partial completion score. Press 2: the most generous count. Press 3: the name for counting half-done work. Press 4: the top model of the paper's first version (December 2024), in the same test; later versions add newer models, run on a newer release of the harness. Computed in Lab 3.4 from the 175 public evaluator records of the paper's run. The published numbers (7.4% success, 14.1% score) are reproduced exactly: nothing was falsified, and the paper reports both. The paper's formula is half the share of points plus half for full completion, which rewards finishing; the plain share of points is the most generous count. The launch sentence about tool use needs the top row, and set beside the top model's 24.0% it does not read as "rivals".</p><p>Sources: Xu and others (2024), TheAgentCompany; TheAgentCompany experiment logs.</p></aside>
 </section>
 
 <section class="slide" id="contamination" data-lo="LO6">
@@ -443,7 +443,7 @@ run["seed"], run["temperature"]</code></pre>
   <h2>An evidence brief: what the numbers support and what they do not</h2>
   <div class="cols cols-2">
     <div class="card c-teal"><h4>Supports</h4><p class="small mb0">High scores on tool-call benchmarks (BFCL 88.5). On 175 work tasks, a partial completion score of 14.1%, which the logs reproduce.</p></div>
-    <div class="card c-coral frag"><h4>Does not support</h4><p class="small mb0">"Rivals the top models" as an agent: 7.4% of tasks completed, against 24.0%. The after-sales service's desk: Arabic not supported, card benchmarks older than the cut-off, one harness.</p></div>
+    <div class="card c-coral frag"><h4>Does not support</h4><p class="small mb0">"Rivals the top models" as an agent: 7.4% of tasks completed, against 24.0%. The after-sales service's desk: Arabic not supported, three card benchmarks older than the cut-off, one harness.</p></div>
   </div>
   <div class="callout tip mt frag"><b>End with a request.</b> A run on the service's own desk tasks, in Arabic and English, scored as completed tasks, with logs.</div>
   <aside class="notes"><p>Ask the room for one thing the numbers support. Press 1: what they do not. Press 2: the request that ends the brief. The brief is one page and is the evidence of outcome 6. Its tone matters: neither Meta nor the paper is accused of anything. Every number is true; the sentence on top of the numbers is larger than they are. A good brief makes the next step easy for the integrator too.</p></aside>

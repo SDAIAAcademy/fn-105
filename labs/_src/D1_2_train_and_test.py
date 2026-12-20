@@ -173,7 +173,7 @@ U.save("D1_2_results.md", "# Lab 1.2 results (accuracy, %)\n\n" + (results * 100
 
 # %% [markdown]
 # The head of after-sales asks: "Is it good?" One honest line: *the model is right on about
-# 79 tickets in 100, 5 more than a rule that never predicts a second visit; whether those 5 are worth money is
+# 78 tickets in 100, 5 more than a rule that never predicts a second visit; whether those 5 are worth money is
 # Session 4's question.*
 #
 # ## ✱ Stretch · Read the tree's first questions

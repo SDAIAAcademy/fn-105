@@ -85,8 +85,8 @@ U.check(tpw["ar"] > tpw["en"], "the Arabic sentence needs more tokens per word t
 
 # %% [markdown]
 # 🔍 **Look at** where the Arabic words are cut. An Arabic word often carries an article, a preposition and a
-# pronoun in one written word, and the vocabulary was built from text that is mostly English, so Arabic words
-# are cut into more pieces.
+# pronoun in one written word, and this vocabulary holds fewer whole Arabic words than English ones, so Arabic
+# words are cut into more pieces.
 #
 # ## 2 · Sixteen parallel clauses (6')
 #

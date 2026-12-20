@@ -1,5 +1,17 @@
 # Changes
 
+## 2027.3.2 (2026-12-20)
+
+Source: a facts check of every figure and statement against full-mode runs of the labs and the published sources.
+
+- Fixed: `check-training-score` (day 1, a reason and the notes) no longer says that the nearest-neighbour rule would score 100% on 5,000 tickets; tickets that share their features make it lower.
+- Fixed (trainer notes only): `threshold-table` (day 1) compares the thresholds 0.5 and 0.20 with matching numbers, 284 more false alarms and 150 fewer misses; `probability-to-decision` (day 1) names the rows of the predictions file its tickets come from.
+- Fixed: `score-ladder` (day 2) says that the 0.789 comes from the random folds of Session 1, not from Day 1's split.
+- Fixed: `three-ways` (day 3) calls 14.1% the partial completion score the paper reports, not its headline, and dates "the top model" to the paper's first version; Lab 3.4 and its source extract do the same.
+- Fixed: `evidence-brief` (day 3) says that three card benchmarks, not all of them, are older than the cut-off.
+- Fixed: Lab 1.2 says about 78 tickets in 100, as the run and the slide do; Lab 2.2 compares the contractor's 0.98 with the AUC of Lab 2.1, about 0.79; Lab 2.4 no longer says that the tokeniser's vocabulary was built from mostly English text; the docstring of `prior_rate` says how tickets of the same day are treated. No lab result changed.
+- Fixed: the practice items `q-train-01` (the tickets have distinct features, so only one answer holds) and `q-ctx-02` (six pages, which matches the 2,400 tokens). Keys unchanged.
+
 ## 2027.3.1 (2026-12-20)
 
 Source: a check of the questions in the trainer notes against what the room can already read on the slides.

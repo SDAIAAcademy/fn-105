@@ -8,7 +8,7 @@
 # Day 2 · Session 2 (How leakage inflates a score) · 25 min.
 #
 # A contractor hands the after-sales service of a home-appliance retailer (the case organisation) a pipeline that
-# predicts second visits with an AUC of 0.98. Yesterday's honest models reached about 0.78. The export and the
+# predicts second visits with an AUC of 0.98. This morning's honest models reached about 0.79. The export and the
 # pipeline carry three kinds of leakage. This lab **shows** each kind once: the fix is already written, you name the
 # kind and run it. Then you do the part that prevents leakage in the first place: you mark which columns exist at
 # the moment the model must decide.
@@ -90,7 +90,7 @@ print("AUC as received:", log["as received"])
 U.check(log["as received"] > 0.95, "the pipeline as received scores above 0.95")
 
 # %% [markdown]
-# An AUC of 0.98 on a problem where a careful model reaches 0.78 is not good news. It is a reason to look.
+# An AUC of 0.98 on a problem where a careful model reaches 0.79 is not good news. It is a reason to look.
 #
 # ## 2 · Three fixes, one kind of leak each (8')
 #

@@ -147,7 +147,8 @@ print(logs.assign(full=logs.points_awarded == logs.points_total).groupby("catego
 
 # %% [markdown]
 # 🔍 **Look at** the three rows. Same model, same logs, same tasks: 7.4%, 14.1% or 20.8%, depending only on how a
-# half-done task is counted. On the same harness the top model of the paper completed 24.0% (`agent_result.md`).
+# half-done task is counted. On the same harness the top model of the paper's first version completed 24.0%
+# (`agent_result.md`).
 #
 # ## 4 · Date the benchmarks against the cut-off (4')
 #

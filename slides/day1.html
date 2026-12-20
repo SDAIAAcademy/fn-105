@@ -165,12 +165,12 @@ loss = mean((prediction - minutes) ** 2)</code></pre>
     <div class="opts">
       <div class="opt" data-ok>Nothing yet: each ticket was matched with itself, so the score had to be 12 of 12</div>
       <div class="opt" data-why="Takes the training score as the score on new data: the rule has seen every one of these labels">The rule will be right on almost every new ticket</div>
-      <div class="opt" data-why="Blames the sample size alone: with 5,000 tickets the rule would still score 100% on its own training tickets">The score is unreliable only because twelve tickets are few</div>
+      <div class="opt" data-why="Blames the sample size alone: with 5,000 tickets the score would still be measured on tickets the rule has seen">The score is unreliable only because twelve tickets are few</div>
       <div class="opt" data-why="Treats a perfect training score as a fault of this rule: any model must be scored on tickets it has not seen">The rule is broken, because no model should score 100%</div>
     </div>
     <div class="callout tip why"><b>Why.</b> A training score measures memory as well as learning. Only tickets the model has not seen say how it will do next week.</div>
   </div>
-  <aside class="notes"><p>Answer: A. If many choose C, ask what the training score of the same rule would be on 5,000 tickets: still 100%. The fault is where the score was measured, not how many tickets there were.</p></aside>
+  <aside class="notes"><p>Answer: A. If many choose C, ask what would change if the rule were built from 5,000 tickets and scored on the same 5,000: it would still be scored on tickets it has seen. The fault is where the score was measured, not how many tickets there were.</p></aside>
 </section>
 
 <section class="slide lab" id="lab-1-1" data-auto="lab" data-lab="1.1">
@@ -419,7 +419,7 @@ model.score(X_test, y_test)        # the test tickets are scaled with the traini
       <tr><td>RC-102011</td><td class="num">0.44</td><td>no</td><td>yes</td></tr>
     </table>
   </div>
-  <aside class="notes"><p>Ask first: the model says 0.49 for a ticket; does dispatch prepare the visit? Press 1: the threshold, and four tickets flagged at 0.5 and at 0.2. The four tickets are the first rows of data/val_predictions.csv. A prepared visit means a senior technician and the likely parts are sent. Press 2: 0.5 is a habit. Ask: who should set the threshold? Press 3: the costs; hold the full answer until the cost slide.</p></aside>
+  <aside class="notes"><p>Ask first: the model says 0.49 for a ticket; does dispatch prepare the visit? Press 1: the threshold, and four tickets flagged at 0.5 and at 0.2. The four tickets are rows 1, 2, 3 and 5 of data/val_predictions.csv. A prepared visit means a senior technician and the likely parts are sent. Press 2: 0.5 is a habit. Ask: who should set the threshold? Press 3: the costs; hold the full answer until the cost slide.</p></aside>
 </section>
 
 <section class="slide" id="confusion-matrix" data-lo="LO4">
@@ -479,7 +479,7 @@ model.score(X_test, y_test)        # the test tickets are scaled with the traini
     <div class="callout note frag"><b>No model.</b> Prepare nothing: SAR 90,440. Prepare everything: SAR 70,000.</div>
     <div class="callout tip frag"><b>The cheapest: 0.20, far below 0.5.</b> SAR 53,590: SAR 16,410 less than the better simple policy.</div>
   </div>
-  <aside class="notes"><p>Let the room find the cheapest row before pressing. Press 1: the two policies with no model. Press 2: the answer, 0.20, and what it saves. Five of the nine rows of the lab's table. At 0.5 the model costs more than preparing every visit. A miss costs almost five times a false alarm, so the cheapest threshold accepts 299 false alarms to avoid 150 misses. 0.25 costs SAR 53,780, almost the same: say so, the choice is not sharp.</p></aside>
+  <aside class="notes"><p>Let the room find the cheapest row before pressing. Press 1: the two policies with no model. Press 2: the answer, 0.20, and what it saves. Five of the nine rows of the lab's table. At 0.5 the model costs more than preparing every visit. A miss costs almost five times a false alarm, so it pays to move from 0.5 to 0.20: 284 more false alarms (299 in place of 15), 150 fewer misses (52 in place of 202). 0.25 costs SAR 53,780, almost the same: say so, the choice is not sharp.</p></aside>
 </section>
 
 <section class="slide" id="who-pays" data-lo="LO4">
