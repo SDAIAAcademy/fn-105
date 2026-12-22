@@ -2,7 +2,7 @@
 
 ## 2027.5.0 (2026-12-22)
 
-Source: the Director's answers of 22 Dec 2026. No course outcome, data file, checkpoint key or practice key changed.
+No course outcome, data file, checkpoint key or practice key changed.
 
 - Passing needs 70% overall, with at least 60% on the capstone repository (it was 70% overall alone). The capstone brief and the capstone slide say so. The 60% is counted on the repository's own marks, not on the defence.
 - Lab 2.2: the honest technician rate uses tickets of earlier days only. It used to count tickets opened earlier on the same day, whose outcome may not be known at dispatch. The last score of the ladder is now 0.750 (it was 0.757); the other four scores are the same. The lab prints three decimals, and Day 2, the answer key, the reference results and the practice question `q-leak-04` (0.75 in place of 0.76) follow.
