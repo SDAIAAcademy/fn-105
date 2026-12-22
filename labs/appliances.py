@@ -200,17 +200,20 @@ def confusion(y_true, flagged) -> dict:
 
 
 def prior_rate(df: pd.DataFrame, weight: int = 5) -> pd.Series:
-    """For each ticket, the technician's second-visit rate over that technician's EARLIER tickets only.
+    """For each ticket, the technician's second-visit rate over the tickets that technician got on EARLIER DAYS only.
 
-    A technician with no earlier ticket gets the overall rate of the earlier tickets; `weight` pulls short
-    histories towards it. Earlier means an earlier day, or the same day with a lower ticket number; nothing
-    from the ticket itself or from later tickets is used."""
-    d = df.sort_values(["opened", "ticket_id"])
-    g = d.groupby("technician_id")[TARGET]
-    seen, hits = g.cumcount(), g.cumsum() - d[TARGET]
-    overall = (d[TARGET].cumsum() - d[TARGET]) / np.maximum(1, np.arange(len(d)))
-    rate = (hits + weight * overall) / (seen + weight)
-    return rate.round(3).reindex(df.index)
+    A technician with no earlier ticket gets the overall rate of the earlier days; `weight` pulls short
+    histories towards it. Tickets opened on the same day are left out, because their outcome may not be known
+    yet; nothing from the ticket itself or from later tickets is used."""
+    mine = df.groupby(["technician_id", "opened"])[TARGET].agg(["size", "sum"])      # one row per technician and day
+    mine = mine.groupby(level="technician_id").cumsum() - mine                       # the days before, without the day
+    everyone = df.groupby("opened")[TARGET].agg(["size", "sum"])
+    everyone = everyone.cumsum() - everyone
+    past = mine.loc[pd.MultiIndex.from_frame(df[["technician_id", "opened"]])]
+    before = everyone.loc[df.opened]
+    overall = before["sum"].to_numpy() / np.maximum(1, before["size"].to_numpy())
+    rate = (past["sum"].to_numpy() + weight * overall) / (past["size"].to_numpy() + weight)
+    return pd.Series(rate, index=df.index).round(3)
 
 
 # ---------------------------------------------------------------------------------------------------------------

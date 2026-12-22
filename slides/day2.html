@@ -214,11 +214,11 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
   <div class="kicker">Temporal leak</div>
   <h2>A feature and a split that both use the future</h2>
   <div class="cols cols-2">
-    <div class="card c-purple"><h4>In a feature</h4><p class="small mb0"><code>tech_repeat_rate</code>: the technician's second-visit rate in the 45 days <b>before and after</b> the ticket. Fix: earlier tickets only.</p></div>
+    <div class="card c-purple"><h4>In a feature</h4><p class="small mb0"><code>tech_repeat_rate</code>: the technician's second-visit rate in the 45 days <b>before and after</b> the ticket. Fix: tickets of earlier days only.</p></div>
     <div class="card c-cyan frag"><h4>In the split</h4><p class="small mb0">A random split trains on June 2026 and tests on 2025. Fix: train before 1 March 2026, score the tickets after it.</p></div>
   </div>
-  <div class="callout tip mt frag"><b>Both fixes:</b> AUC 0.805 → 0.757. The time split alone gives 0.788.</div>
-  <aside class="notes"><p>The feature first. The heading names the split too: ask how a random split lets the model see the future. Press 1: the split. Ask for a guess before press 2: the score after both fixes. Lab 2.2, fix C. The leaky rate also counts the ticket's own label. The honest rate is a small pipeline of its own: it must be computed from training-period data only, which is the rule of Session 1's last slide. U.prior_rate does it; reading its ten lines is a good exercise for the fast ones.</p></aside>
+  <div class="callout tip mt frag"><b>Both fixes:</b> AUC 0.805 → 0.750. The time split alone gives 0.788.</div>
+  <aside class="notes"><p>The feature first. The heading names the split too: ask how a random split lets the model see the future. Press 1: the split. Ask for a guess before press 2: the score after both fixes. Lab 2.2, fix C. The leaky rate also counts the ticket's own label. The honest rate leaves out tickets opened the same day, whose outcome may not be known yet. The honest rate is a small pipeline of its own: it must be computed from training-period data only, which is the rule of Session 1's last slide. U.prior_rate does it; reading its ten lines is a good exercise for the fast ones.</p></aside>
 </section>
 
 <section class="slide" id="score-ladder" data-lo="LO3">
@@ -228,7 +228,7 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
     <div class="row"><span>As received</span><div class="bar c-coral" style="--w:97.9%"></div><span class="val">0.979</span></div>
     <div class="row frag"><span>Without the post-outcome column</span><div class="bar c-amber" style="--w:91.1%"></div><span class="val">0.911</span></div>
     <div class="row frag"><span>One row per ticket</span><div class="bar c-purple" style="--w:80.5%"></div><span class="val">0.805</span></div>
-    <div class="row frag"><span>Past predicts future, honest rate</span><div class="bar c-teal" style="--w:75.7%"></div><span class="val">0.757</span></div>
+    <div class="row frag"><span>Past predicts future, honest rate</span><div class="bar c-teal" style="--w:75%"></div><span class="val">0.750</span></div>
   </div>
   <div class="callout note mt frag"><b>The last number is the first true one.</b> It is also lower than Session 1's 0.789: those random folds were a little optimistic too.</div>
   <aside class="notes"><p>One press per fix, then the lesson; before the last press ask which of these numbers the service should expect in use. The note of outcome 3 has one row per leak: kind, where, score before, score after. Let the last line sink in: the course's own Day 1 split ignored time. That is deliberate, and it is the bridge to Session 3.</p></aside>
@@ -265,7 +265,7 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
 </section>
 
 <section class="slide lab" id="lab-2-2" data-auto="lab" data-lab="2.2">
-  <aside class="notes"><p>AI-off: no assistants; this is one of the two AI-off labs of the course, with Lab 1.1. The fixes are written: participants name the kind of each, write a guess of the new score, then run it. Expected log: 0.979, 0.911, 0.805, 0.788, 0.757; ten columns marked, nine needed to pass. The forest is fitted five times: about two minutes in full mode. Typical problems: marking both technician rates as known, and a "two sentences" answer that quotes 0.979 as the expected score. The saved note is the evidence of outcome 3.</p></aside>
+  <aside class="notes"><p>AI-off: no assistants; this is one of the two AI-off labs of the course, with Lab 1.1. The fixes are written: participants name the kind of each, write a guess of the new score, then run it. Expected log: 0.979, 0.911, 0.805, 0.788, 0.750; ten columns marked, nine needed to pass. The forest is fitted five times: about two minutes in full mode. Typical problems: marking both technician rates as known, and a "two sentences" answer that quotes 0.979 as the expected score. The saved note is the evidence of outcome 3.</p></aside>
 </section>
 
 <!-- Session 3 -->
@@ -340,7 +340,7 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
       <li class="frag">A random split hides the shift; a time split shows it</li>
       <li class="frag">After launch: keep measuring on recent tickets, by group</li>
     </ul>
-    <div class="card c-teal frag"><h4>At the after-sales service</h4><p class="small mb0">Lab 2.2 measured it: 0.805 with a random split, 0.757 when the past predicts the tickets after 1 March 2026. Part of that drop is the leaky rate; part is the world moving.</p></div>
+    <div class="card c-teal frag"><h4>At the after-sales service</h4><p class="small mb0">Lab 2.2 measured it: 0.805 with a random split, 0.750 when the past predicts the tickets after 1 March 2026. Part of that drop is the leaky rate; part is the world moving.</p></div>
   </div>
   <aside class="notes"><p>Ask before press 1: which split would show a shift? Press 2: what to do after launch. Press 3: the shift in this morning's numbers. In the synthetic data two things change on 1 March 2026: a washer firmware fault raises second visits for washers with an error code, and a new parts hub improves stock in Region R2. The answer key lists them. Participants are not asked to find them; the stretch-minded can.</p></aside>
 </section>
@@ -531,7 +531,7 @@ run["logged_at"]  # when it ran</code></pre>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
     <div class="card c-teal"><h4>A score has a spread</h4><p class="small mb0">A gap smaller than the spread over folds is not a result.</p></div>
-    <div class="card c-coral frag"><h4>Ask "known when?" and "new to the model?"</h4><p class="small mb0">0.979 became 0.757 in three fixes. Then ask for whom the model is worse, with counts.</p></div>
+    <div class="card c-coral frag"><h4>Ask "known when?" and "new to the model?"</h4><p class="small mb0">0.979 became 0.750 in three fixes. Then ask for whom the model is worse, with counts.</p></div>
     <div class="card c-purple frag"><h4>A language model predicts the next token</h4><p class="small mb0">It reads tokens, and Arabic costs more of them. It writes; the second-visit model labels.</p></div>
   </div>
   <aside class="notes"><p>Before each press ask the room for the next thing to keep. Then ask each table which of today's numbers surprised them most. Usual answers: 0.979, the Region R1 flag, 1.73 tokens per word.</p></aside>

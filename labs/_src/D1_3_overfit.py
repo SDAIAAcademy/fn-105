@@ -148,7 +148,7 @@ U.check(2 <= best_depth <= 8, "the chosen depth is a shallow one")
 # %% [markdown]
 # The validation score of the chosen depth is slightly flattering: you picked the depth *because* its validation
 # score was the highest of twenty. The test score has no such advantage, as long as you look at it once and
-# change nothing afterwards.
+# change nothing afterwards. If you did Lab 1.2: this is the score it kept closed.
 #
 # ## 5 · A learning curve (4')
 #

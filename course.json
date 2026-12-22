@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "fn-105",
   "code": "FN-105",
-  "version": "2027.4.0",
+  "version": "2027.5.0",
   "lang": "en",
   "title": {
     "en": "How Machine Learning and Language Models Work",
@@ -146,7 +146,7 @@
           "outcomes": [
             "Split tickets into training, validation and test parts and say what each is for",
             "Compute a majority baseline and read every score against it",
-            "Train a logistic regression and a small tree and compare training and test scores"
+            "Train a logistic regression and a small tree, and compare a training score with a test score"
           ],
           "lo": [
             "LO1",
@@ -172,7 +172,7 @@
                 "minutes": 7
               },
               {
-                "text": "A decision tree of depth 4: the same two scores",
+                "text": "A decision tree of depth 4: its training accuracy only",
                 "minutes": 5
               },
               {

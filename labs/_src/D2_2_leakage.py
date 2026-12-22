@@ -105,7 +105,7 @@ U.check(log["as received"] > 0.95, "the pipeline as received scores above 0.95")
 #
 # - **Fix A.** Drop `parts_ordered_after_visit`. The share of second visits is 88% when it is 1 and 3% when it is 0.
 # - **Fix B.** Keep one row per `ticket_id`: the export ran twice and 1,489 tickets appear two times.
-# - **Fix C.** Replace `tech_repeat_rate` by the technician's rate on earlier tickets only, and train on tickets
+# - **Fix C.** Replace `tech_repeat_rate` by the technician's rate on tickets of earlier days only, and train on tickets
 #   before 1 March 2026 to score the tickets after it.
 
 # %%
@@ -143,16 +143,17 @@ log["without duplicates"] = score(clean, features)
 print("AUC without duplicates:", log["without duplicates"])
 
 # %% [markdown]
-# **Fix C** (the past predicts the future). `U.prior_rate(df)` computes the technician's rate from **earlier**
-# tickets only. The first line shows the time split alone; the second adds the honest rate.
+# **Fix C** (the past predicts the future). `U.prior_rate(df)` computes the technician's rate from tickets
+# of **earlier days** only: the outcome of a ticket opened the same day may not be known yet. The first
+# line shows the time split alone; the second adds the honest rate.
 
 # %%
 fixed = clean.copy()
 fixed["tech_prior_rate"] = U.prior_rate(fixed)
 log["time split, leaky rate kept"] = score(clean, features, split="time")
 log["time split, rate from earlier tickets only"] = score(fixed, ["tech_prior_rate"], split="time")
-print("AUC with a time split, the leaky rate kept: ", log["time split, leaky rate kept"])
-print("AUC with a time split and an honest rate:   ", log["time split, rate from earlier tickets only"])
+print(f"AUC with a time split, the leaky rate kept:  {log['time split, leaky rate kept']:.3f}")
+print(f"AUC with a time split and an honest rate:    {log['time split, rate from earlier tickets only']:.3f}")
 U.keep("d2_2_log", log)
 U.check(log["time split, rate from earlier tickets only"] < log["without duplicates"],
         "the honest score is below every leaky one")
@@ -178,7 +179,7 @@ CANDIDATES = {
     "prior_visits": "visits to this customer in the 12 months before the ticket",
     "parts_in_stock": "1 if the likely part is in the van's stock when the technician is sent",
     "warranty_end": "the date the customer's warranty ends",
-    "tech_prior_rate": "the technician's second-visit rate on tickets closed before this one",
+    "tech_prior_rate": "the technician's second-visit rate on tickets of earlier days",
     "repair_minutes": "the length of the first visit",
     "customer_rating": "the customer's rating of the first visit, sent by text message the next day",
     "invoice_total": "the amount billed when the ticket closes",
@@ -213,7 +214,7 @@ for c in key:
         print(f"  look again at {c}: {CANDIDATES[c]}")
 
 # %% [markdown]
-# **Look at.** Two pairs look alike and differ only in time: `tech_prior_rate` uses earlier tickets and is known;
+# **Look at.** Two pairs look alike and differ only in time: `tech_prior_rate` uses earlier days and is known;
 # `tech_repeat_rate` reaches 45 days into the future and is not. A rating sent the next day, a bill written at
 # closing and the length of a visit all exist only after the visit, and long visits go with second visits.
 #
@@ -241,7 +242,7 @@ def two_sentences() -> str:
     # BEGIN SOLUTION
     return (f"The contractor's {log['as received']} measured an easier problem: the model read a column written after "
             f"the visit, saw copies of its test tickets and used the future. With columns known at dispatch, one row "
-            f"per ticket and later tickets held out, the score is {log['time split, rate from earlier tickets only']}, "
+            f"per ticket and later tickets held out, the score is {log['time split, rate from earlier tickets only']:.3f}, "
             f"and that is what the after-sales service can expect in use.")
     # END SOLUTION
 
@@ -254,7 +255,7 @@ except NotImplementedError:
 print(sentences)
 U.check(str(log["time split, rate from earlier tickets only"]) in sentences, "the sentences quote the honest score")
 _ = U.save("D2_2_leakage_note.md", "# Leakage note, Lab 2.2\n\n" + note.to_markdown(index=False) + "\n\nEvery step: "
-       + "; ".join(f"{k} {v}" for k, v in log.items()) + ".\n\nColumns known at dispatch: "
+       + "; ".join(f"{k} {v:.3f}" for k, v in log.items()) + ".\n\nColumns known at dispatch: "
        + ", ".join(c for c, v in marks.items() if v) + ".\n\n" + sentences + "\n")
 
 # %% [markdown]

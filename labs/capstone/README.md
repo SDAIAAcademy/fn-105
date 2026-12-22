@@ -55,7 +55,7 @@ not count towards the mark.
 | Capstone repository (the rubric above) | 70% |
 | Defence of one result | 30% |
 
-Passing: 70% overall.
+Passing: 70% overall, with at least 60% on the capstone repository.
 
 ## The follow-up task
 

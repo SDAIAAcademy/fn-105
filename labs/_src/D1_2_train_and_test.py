@@ -8,9 +8,9 @@
 # Day 1 · Session 2 (Training and testing) · 25 min.
 #
 # The after-sales service of a home-appliance retailer (the case organisation) closed 5,000 repair tickets in 18
-# months. You train two classifiers that predict, at dispatch, whether a ticket will need a second visit, and you
-# compare each one's training score and test score with the score of a rule that knows nothing: "no ticket needs a
-# second visit".
+# months. You train two classifiers that predict, at dispatch, whether a ticket will need a second visit. You
+# compare the first one's training score and test score with the score of a rule that knows nothing: "no ticket
+# needs a second visit". The second one's test score stays closed: its depth is chosen in Lab 1.3.
 #
 # **AI policy: AI-tutor.** An assistant may explain an error message or a function; you write and run the code.
 #
@@ -20,7 +20,7 @@
 # - [ ] 1 · Load the tickets and the split; the share of second visits (4')
 # - [ ] 2 · The majority baseline (4')
 # - [ ] 3 · A logistic regression: training and test accuracy (7')
-# - [ ] 4 · A decision tree of depth 4: the same two scores (5')
+# - [ ] 4 · A decision tree of depth 4: its training accuracy only (5')
 # - [ ] 5 · The results table and one line for the head of after-sales (5')
 # - [ ] ✱ Stretch · Read the tree's first three questions
 
@@ -132,28 +132,29 @@ U.check(lr_test > base, "the logistic regression beats the baseline on the test 
 #
 # A tree asks yes/no questions about one feature at a time ("is the part in stock?") and ends in a leaf with a
 # share of second visits. `max_depth=4` allows four questions in a row.
+#
+# The depth is a setting, and 4 is only a first try: Lab 1.3 compares twenty depths. The test set is for the depth
+# chosen there, so this tree's test score stays closed today until that choice is made. Fit the tree, look at its
+# training accuracy, and write down your guess of its test accuracy.
 
 # %%
 tree = DecisionTreeClassifier(max_depth=4, random_state=U.SEED)
-try:
-    tree_train, tree_test = fit_and_score(tree)
-except NotImplementedError:
-    tree_train, tree_test = U.reference("d1_2_tree")
-    tree.fit(X_train, y_train)
-U.keep("d1_2_tree", [tree_train, tree_test])
-print(f"tree, depth 4: training {tree_train:.1%}, test {tree_test:.1%}")
+tree.fit(X_train, y_train)
+tree_train = float(tree.score(X_train, y_train))
+print(f"tree, depth 4: training {tree_train:.1%}, test: closed until Lab 1.3")
 
 # %% [markdown]
 # ## 5 · The results table and one line for the head of after-sales (5')
 #
 # ✏️ **Exercise** · Build `results`: a DataFrame with one row per model (`baseline`, `logistic regression`,
 # `tree, depth 4`) and the columns `train`, `test` and `gain` (test accuracy minus the baseline's).
+# For the tree, put `np.nan` in `test`: the table then shows "closed".
 
 # %%
 def results_table() -> pd.DataFrame:
     # BEGIN SOLUTION
     rows = {"baseline": [float((y_train == y_train.mode()[0]).mean()), base],
-            "logistic regression": [lr_train, lr_test], "tree, depth 4": [tree_train, tree_test]}
+            "logistic regression": [lr_train, lr_test], "tree, depth 4": [tree_train, np.nan]}
     table = pd.DataFrame(rows, index=["train", "test"]).T
     table["gain"] = table.test - base
     return table
@@ -166,13 +167,15 @@ try:
 except NotImplementedError:
     results = U.reference("d1_2_results")
 U.keep("d1_2_results", results)
-print((results * 100).round(1))
-U.check(abs(results.loc["baseline", "gain"]) < 1e-9 and (results.gain.iloc[1:] > 0).all(),
-        "both models gain over the baseline; the baseline gains nothing")
-U.save("D1_2_results.md", "# Lab 1.2 results (accuracy, %)\n\n" + (results * 100).round(1).to_markdown() + "\n")
+shown = (results * 100).round(1).astype(object).where(results.notna(), "closed")
+print(shown)
+U.check(abs(results.loc["baseline", "gain"]) < 1e-9 and results.loc["logistic regression", "gain"] > 0,
+        "the logistic regression gains over the baseline; the baseline gains nothing")
+U.check(pd.isna(results.loc["tree, depth 4", "test"]), "the tree's test score is still closed")
+U.save("D1_2_results.md", "# Lab 1.2 results (accuracy, %)\n\n" + shown.to_markdown() + "\n")
 
 # %% [markdown]
-# The head of after-sales asks: "Is it good?" One honest line: *the model is right on about
+# The head of after-sales asks: "Is it good?" One honest line: *the logistic regression is right on about
 # 78 tickets in 100, 5 more than a rule that never predicts a second visit; whether those 5 are worth money is
 # Session 4's question.*
 #

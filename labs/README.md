@@ -86,7 +86,7 @@ The people, by role: the head of after-sales service (decides), the dispatch lea
 | Helper | What it does |
 |---|---|
 | `tickets()`, `split()`, `matrix(df)` | the tickets, the fixed split, the feature table a model reads |
-| `confusion(y, flagged)`, `prior_rate(df)` | the four counts of a decision; a technician's rate from earlier tickets only |
+| `confusion(y, flagged)`, `prior_rate(df)` | the four counts of a decision; a technician's rate from tickets of earlier days only |
 | `tokens(text)`, `count_tokens(text)` | the tokens of a text with the hosted model's tokeniser (`"o200k"` for a second one) |
 | `ask(lab, case, messages, …)` | a logged run: from your log, from the supplied log, or from the hosted model (then logged) |
 | `fresh(…)`, `call_model(…)`, `runs(lab)` | a live run that is skipped politely without a key; one raw request; all logged runs as a table |
