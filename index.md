@@ -1,7 +1,7 @@
 ---
 course: "How Machine Learning and Language Models Work"
 code: "FN-105"
-version: "2027.4.0"
+version: "2027.5.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/fn-105/index.html"
@@ -39,7 +39,7 @@ Slides: https://sdaiaacademy.github.io/fn-105/slides/day1.md
 - **Session 2: Training and testing**
   - Split tickets into training, validation and test parts and say what each is for
   - Compute a majority baseline and read every score against it
-  - Train a logistic regression and a small tree and compare training and test scores
+  - Train a logistic regression and a small tree, and compare a training score with a test score
   - [Lab 1.2: Train, test and a baseline](https://colab.research.google.com/github/SDAIAAcademy/fn-105/blob/main/labs/D1_2_train_and_test.ipynb)
 - **Session 3: Overfitting on purpose**
   - Produce training and validation curves over a model's capacity
@@ -187,4 +187,4 @@ A modelling report on a new synthetic dataset (baseline, two models, threshold, 
 
 SDAIA Academy · Data & AI Foundations Track · How Machine Learning and Language Models Work
 
-Course version 2027.4.0 · engine 1.1.2 · built 2026-12-20 · commit 42e4ebb
+Course version 2027.5.0 · engine 1.1.2 · built 2026-12-22 · commit f3ba994

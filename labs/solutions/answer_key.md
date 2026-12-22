@@ -27,11 +27,11 @@ to the generator and update the slides that quote it.
 | Lab | Result |
 |---|---|
 | 1.1 | Paper labels N1 0, N2 1, N3 0. Losses on six tickets: A 20.8, B 17.3; on twelve: A 37.5, B 24.2; least squares 25.7 + 6.06 × age, loss 23.1. Training 100%, new tickets 67% (4 of 6). |
-| 1.2 | Baseline 73.4%. Logistic regression 79.0% training, 78.4% test. Tree of depth 4: 78.8% and 75.1%. |
+| 1.2 | Baseline 73.4%. Logistic regression 79.0% training, 78.4% test. Tree of depth 4: 78.8% training; its test score stays closed until Lab 1.3. |
 | 1.3 | Depth 1: 74.1% and 74.0%. No limit: 100% and 71.7%. Validation peak at depth 4 (78.1%, tied with depth 6); test 75.1%. Learning curve gap at depth 8: 25.3 points with 200 tickets, 8.2 with 3,000. |
 | 1.4 | At 0.5: TP 64, FP 15, FN 202, TN 719; precision 81%, recall 24%. Cheapest threshold 0.20: SAR 53,590 per 1,000 tickets (0.25: SAR 53,780). Flag nothing SAR 90,440; flag everything SAR 70,000. |
 | 2.1 | Five splits: 0.766 to 0.803. Five folds: forest 0.789 (0.011), logistic regression 0.785 (0.014), tree 0.734 (0.016), baseline 0.500. The forest is ahead of the logistic regression in 2 of 5 folds. |
-| 2.2 | Fix A removes a target leak, fix B a duplicate leak, fix C a temporal leak. 0.979 as received; 0.911 without the post-outcome column; 0.805 without duplicates; 0.788 with a time split and the leaky rate; 0.757 with a time split and the rate from earlier tickets. Known at dispatch: appliance, prior_visits, parts_in_stock, warranty_end, tech_prior_rate; not known: repair_minutes, customer_rating, invoice_total, parts_ordered_after_visit, tech_repeat_rate (nine of ten pass). |
+| 2.2 | Fix A removes a target leak, fix B a duplicate leak, fix C a temporal leak. 0.979 as received; 0.911 without the post-outcome column; 0.805 without duplicates; 0.788 with a time split and the leaky rate; 0.750 with a time split and the rate from earlier days. Known at dispatch: appliance, prior_visits, parts_in_stock, warranty_end, tech_prior_rate; not known: repair_minutes, customer_rating, invoice_total, parts_ordered_after_visit, tech_repeat_rate (nine of ten pass). |
 | 2.3 | 1,091 later tickets, 289 second visits. Overall miss rate 19.4%, false-alarm rate 45.1%. Region R1: false-alarm rate 75.0%. Ovens: miss rate 37.5% (12 of 32). Dishwashers: false-alarm rate 71.1%. Stock flag: 1.000 in Region R1. |
 | 2.4 | 260 English words and 313 tokens; 202 Arabic words and 350 tokens (1.20 and 1.73 tokens per word). Clause 2.2: 22 tokens with diacritics, 21 without. Tokeniser: the vocabulary file of the default hosted model. |
 | 3.1 | Stand-in log: exact agreement 1.00, 0.75, 0.45; distinct answers 1, 3, 7; verdict "free" 20, 20, 15 of 20. |

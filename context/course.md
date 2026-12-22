@@ -1,7 +1,7 @@
 ---
 course: "How Machine Learning and Language Models Work"
 code: "FN-105"
-version: "2027.4.0"
+version: "2027.5.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -203,7 +203,7 @@ Classify twelve tickets with a nearest-neighbour rule and fit a line on paper, t
 
 - Split tickets into training, validation and test parts and say what each is for
 - Compute a majority baseline and read every score against it
-- Train a logistic regression and a small tree and compare training and test scores
+- Train a logistic regression and a small tree, and compare a training score with a test score
 
 Course map: Day 1 of 3, session 2 of 4
 
@@ -256,7 +256,7 @@ Course map: Day 1 of 3, session 2 of 4
 - Depth is how many questions may follow one another
 - A tree can find "air conditioner **and** summer"; a weighted sum cannot without help
 
-#### [day1#two-scores] How much do the two models add to a rule with no model?
+#### [day1#two-scores] How much does a model add to a rule with no model?
 
 *Gain over the baseline*
 
@@ -264,7 +264,7 @@ Course map: Day 1 of 3, session 2 of 4
 | --- | --- | --- | --- |
 | Majority baseline | 73.4% | 73.4% | 0.0 |
 | Logistic regression | 79.0% | 78.4% | +5.0 |
-| Tree, depth 4 | 78.8% | 75.1% | +1.7 |
+| Tree, depth 4 | 78.8% | closed until its depth is chosen |  |
 
 > **What goes wrong.** "78% accurate" in a report, with no baseline beside it. The reader hears 78 points of skill; the model has 5.
 
@@ -303,7 +303,7 @@ Train a classifier on the tickets and compare its training and test scores with 
 - [ ] Load the tickets and the split; the share of second visits (4 min)
 - [ ] The majority baseline (4 min)
 - [ ] A logistic regression: training and test accuracy (7 min)
-- [ ] A decision tree of depth 4: the same two scores (5 min)
+- [ ] A decision tree of depth 4: its training accuracy only (5 min)
 - [ ] The results table and one line for the head of service (5 min)
 - [ ] ✱ Stretch: Read the tree's first three questions
 
@@ -732,10 +732,10 @@ Course map: Day 2 of 3, session 2 of 4
 
 *Temporal leak*
 
-- **In a feature.** `tech_repeat_rate`: the technician's second-visit rate in the 45 days **before and after** the ticket. Fix: earlier tickets only.
+- **In a feature.** `tech_repeat_rate`: the technician's second-visit rate in the 45 days **before and after** the ticket. Fix: tickets of earlier days only.
 - **In the split.** A random split trains on June 2026 and tests on 2025. Fix: train before 1 March 2026, score the tickets after it.
 
-> **Both fixes:** AUC 0.805 → 0.757. The time split alone gives 0.788.
+> **Both fixes:** AUC 0.805 → 0.750. The time split alone gives 0.788.
 
 #### [day2#score-ladder] Each fix takes away score the model never earned
 
@@ -746,7 +746,7 @@ Course map: Day 2 of 3, session 2 of 4
 | As received | 0.979 |
 | Without the post-outcome column | 0.911 |
 | One row per ticket | 0.805 |
-| Past predicts future, honest rate | 0.757 |
+| Past predicts future, honest rate | 0.750 |
 
 > **The last number is the first true one.** It is also lower than Session 1's 0.789: those random folds were a little optimistic too.
 
@@ -858,7 +858,7 @@ Lab 2.3: false-alarm rate by region at threshold 0.20, tickets opened from 1 Mar
 - A random split hides the shift; a time split shows it
 - After launch: keep measuring on recent tickets, by group
 
-- **At the after-sales service.** Lab 2.2 measured it: 0.805 with a random split, 0.757 when the past predicts the tickets after 1 March 2026. Part of that drop is the leaky rate; part is the world moving.
+- **At the after-sales service.** Lab 2.2 measured it: 0.805 with a random split, 0.750 when the past predicts the tickets after 1 March 2026. Part of that drop is the leaky rate; part is the world moving.
 
 #### [day2#who-is-affected] Say who a wrong prediction affects, group by group
 
@@ -1043,7 +1043,7 @@ Count tokens on parallel Arabic and English texts and read next-token probabilit
 *Day 2 · wrap-up*
 
 - **A score has a spread.** A gap smaller than the spread over folds is not a result.
-- **Ask "known when?" and "new to the model?".** 0.979 became 0.757 in three fixes. Then ask for whom the model is worse, with counts.
+- **Ask "known when?" and "new to the model?".** 0.979 became 0.750 in three fixes. Then ask for whom the model is worse, with counts.
 - **A language model predicts the next token.** It reads tokens, and Arabic costs more of them. It writes; the second-visit model labels.
 
 #### [day2#next] Day 3: Language models and their limits
@@ -1577,14 +1577,14 @@ Data & AI Foundations Track · 3 teaching days + capstone day · 6 min talk and 
 
 > **A claim without a logged number is a plan, not a result.** Every figure in the README points to a cell or a run that produced it.
 
-#### [capstone#assessment] Two parts, and one condition to pass
+#### [capstone#assessment] Two parts, and two conditions to pass
 
 *The course mark*
 
 - **70%** the capstone repository, by the rubric
 - **30%** the defence of one result
 
-> **To pass.** 70% overall.
+> **To pass.** 70% overall, with at least 60% on the capstone repository.
 
 #### [capstone#format] 10 minutes for each defence
 

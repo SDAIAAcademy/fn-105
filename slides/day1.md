@@ -1,7 +1,7 @@
 ---
 course: "How Machine Learning and Language Models Work"
 code: "FN-105"
-version: "2027.4.0"
+version: "2027.5.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -187,7 +187,7 @@ Classify twelve tickets with a nearest-neighbour rule and fit a line on paper, t
 
 - Split tickets into training, validation and test parts and say what each is for
 - Compute a majority baseline and read every score against it
-- Train a logistic regression and a small tree and compare training and test scores
+- Train a logistic regression and a small tree, and compare a training score with a test score
 
 Course map: Day 1 of 3, session 2 of 4
 
@@ -240,7 +240,7 @@ Course map: Day 1 of 3, session 2 of 4
 - Depth is how many questions may follow one another
 - A tree can find "air conditioner **and** summer"; a weighted sum cannot without help
 
-#### [day1#two-scores] How much do the two models add to a rule with no model?
+#### [day1#two-scores] How much does a model add to a rule with no model?
 
 *Gain over the baseline*
 
@@ -248,7 +248,7 @@ Course map: Day 1 of 3, session 2 of 4
 | --- | --- | --- | --- |
 | Majority baseline | 73.4% | 73.4% | 0.0 |
 | Logistic regression | 79.0% | 78.4% | +5.0 |
-| Tree, depth 4 | 78.8% | 75.1% | +1.7 |
+| Tree, depth 4 | 78.8% | closed until its depth is chosen |  |
 
 > **What goes wrong.** "78% accurate" in a report, with no baseline beside it. The reader hears 78 points of skill; the model has 5.
 
@@ -287,7 +287,7 @@ Train a classifier on the tickets and compare its training and test scores with 
 - [ ] Load the tickets and the split; the share of second visits (4 min)
 - [ ] The majority baseline (4 min)
 - [ ] A logistic regression: training and test accuracy (7 min)
-- [ ] A decision tree of depth 4: the same two scores (5 min)
+- [ ] A decision tree of depth 4: its training accuracy only (5 min)
 - [ ] The results table and one line for the head of service (5 min)
 - [ ] ✱ Stretch: Read the tree's first three questions
 

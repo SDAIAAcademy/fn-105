@@ -6,7 +6,7 @@
     "code": "FN-105",
     "title": "How Machine Learning and Language Models Work",
     "lang": "en",
-    "version": "2027.4.0"
+    "version": "2027.5.0"
   },
   "questions": [
     {
@@ -864,12 +864,12 @@
     {
       "id": "q-leak-04",
       "type": "single",
-      "prompt": "A leakage note reads: as received 0.98; without a post-outcome column 0.91; one row per ticket 0.80; past predicts future 0.76. Which number should the service expect in use?",
+      "prompt": "A leakage note reads: as received 0.98; without a post-outcome column 0.91; one row per ticket 0.80; past predicts future 0.75. Which number should the service expect in use?",
       "options": [
         "0.98, the score of the full pipeline",
         "0.86, the average of the four",
         "0.91, because only the first fix removed a real error",
-        "0.76, the only score with no leak left"
+        "0.75, the only score with no leak left"
       ],
       "correct": [
         3

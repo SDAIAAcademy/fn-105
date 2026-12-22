@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:24:00Z",
-    "version": "2027.4.0",
-    "commit": "42e4ebb"
+    "at": "2026-12-22T13:30:02Z",
+    "version": "2027.5.0",
+    "commit": "f3ba994"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "fn-105",
     "code": "FN-105",
-    "version": "2027.4.0",
+    "version": "2027.5.0",
     "title": "How Machine Learning and Language Models Work",
     "tagline": "Train, validate and question a model on 5,000 repair tickets, then measure a language model before trusting it",
     "description": "Participants find out how models are made and where they fail by doing the work in small steps. The case is the after-sales service of a fictional home-appliance retailer. They fit a nearest-neighbour rule and a line by hand, then train and validate a classifier that predicts which repair tickets need a second visit, overfit it on purpose, see how leakage inflates a score and tell predictive tasks from generative ones. They then count tokens in Arabic and English, sample from a small open-weight model, test recall across a long warranty document, and check a published model claim against its evidence.",
@@ -158,7 +158,7 @@
             "outcomes": [
               "Split tickets into training, validation and test parts and say what each is for",
               "Compute a majority baseline and read every score against it",
-              "Train a logistic regression and a small tree and compare training and test scores"
+              "Train a logistic regression and a small tree, and compare a training score with a test score"
             ],
             "lo": [
               "LO1",
@@ -185,7 +185,7 @@
                   "minutes": 7
                 },
                 {
-                  "text": "A decision tree of depth 4: the same two scores",
+                  "text": "A decision tree of depth 4: its training accuracy only",
                   "minutes": 5
                 },
                 {
