@@ -7,6 +7,7 @@ Source: the Director's answers of 22 Dec 2026. No course outcome, data file, che
 - Passing needs 70% overall, with at least 60% on the capstone repository (it was 70% overall alone). The capstone brief and the capstone slide say so. The 60% is counted on the repository's own marks, not on the defence.
 - Lab 2.2: the honest technician rate uses tickets of earlier days only. It used to count tickets opened earlier on the same day, whose outcome may not be known at dispatch. The last score of the ladder is now 0.750 (it was 0.757); the other four scores are the same. The lab prints three decimals, and Day 2, the answer key, the reference results and the practice question `q-leak-04` (0.75 in place of 0.76) follow.
 - Lab 1.2 and the slide `two-scores` no longer show the test score of the tree of depth 4 (75.1%). Its depth is chosen in Lab 1.3, so the score stays closed until that choice is made, as the course's own rule says. Participants write down a guess instead. The logistic regression keeps its test score. The third session outcome of Day 1 Session 2 and one lab step in the course plan are reworded to match.
+- Review: the notes of the slide `temporal-leak` say what the honest rate counts, tickets of earlier days. They used to say that it needs data of the training period only, which is not what the lab does.
 
 ## 2027.4.0 (2026-12-20)
 

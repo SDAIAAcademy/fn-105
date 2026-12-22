@@ -218,7 +218,7 @@ scores = cross_val_score(model, X, y, cv=folds, scoring="roc_auc")
     <div class="card c-cyan frag"><h4>In the split</h4><p class="small mb0">A random split trains on June 2026 and tests on 2025. Fix: train before 1 March 2026, score the tickets after it.</p></div>
   </div>
   <div class="callout tip mt frag"><b>Both fixes:</b> AUC 0.805 → 0.750. The time split alone gives 0.788.</div>
-  <aside class="notes"><p>The feature first. The heading names the split too: ask how a random split lets the model see the future. Press 1: the split. Ask for a guess before press 2: the score after both fixes. Lab 2.2, fix C. The leaky rate also counts the ticket's own label. The honest rate leaves out tickets opened the same day, whose outcome may not be known yet. The honest rate is a small pipeline of its own: it must be computed from training-period data only, which is the rule of Session 1's last slide. U.prior_rate does it; reading its ten lines is a good exercise for the fast ones.</p></aside>
+  <aside class="notes"><p>The feature first. The heading names the split too: ask how a random split lets the model see the future. Press 1: the split. Ask for a guess before press 2: the score after both fixes. Lab 2.2, fix C. The leaky rate also counts the ticket's own label. The honest rate is a small pipeline of its own: for each ticket it counts only the tickets of earlier days. Tickets opened the same day are left out, because their outcome may not be known yet. U.prior_rate does it; reading its code is a good exercise for the fast ones.</p></aside>
 </section>
 
 <section class="slide" id="score-ladder" data-lo="LO3">
