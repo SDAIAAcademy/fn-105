@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "fn-105",
   "code": "FN-105",
-  "version": "2027.5.0",
+  "version": "2027.5.1",
   "lang": "en",
   "title": {
     "en": "How Machine Learning and Language Models Work",
@@ -27,7 +27,7 @@
   "badge": {
     "name": "Foundations"
   },
-  "audience": "Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.",
+  "audience": "Practitioners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.",
   "prerequisites": [
     "FN-101 Python for Data and AI Work",
     "FN-103 Mathematics for Machine Learning: Vectors, Gradients and Probability",
