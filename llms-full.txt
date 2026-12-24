@@ -1,7 +1,7 @@
 ---
 course: "How Machine Learning and Language Models Work"
 code: "FN-105"
-version: "2027.5.0"
+version: "2027.5.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -14,7 +14,7 @@ Train, validate and question a model on 5,000 repair tickets, then measure a lan
 
 Participants find out how models are made and where they fail by doing the work in small steps. The case is the after-sales service of a fictional home-appliance retailer. They fit a nearest-neighbour rule and a line by hand, then train and validate a classifier that predicts which repair tickets need a second visit, overfit it on purpose, see how leakage inflates a score and tell predictive tasks from generative ones. They then count tokens in Arabic and English, sample from a small open-weight model, test recall across a long warranty document, and check a published model claim against its evidence.
 
-- **Audience:** Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.
+- **Audience:** Practitioners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.
 - **Prerequisites:** FN-101 Python for Data and AI Work; FN-103 Mathematics for Machine Learning: Vectors, Gradients and Probability; Loads a table into a dataframe and computes a proportion; Pre-work: a guided dataframe notebook that ends in an entry quiz (labs/00_prework_dataframes.ipynb); Setup: a laptop processor with uv, or Google Colab. The language model labs read supplied logged runs and add a few live calls to a free hosted model with a free key. Nothing downloads a model. See labs/README.md.
 - **Case study:** A home-appliance retailer's after-sales service: The case organisation is a fictional home-appliance retailer and its after-sales service, which repairs appliances at home in five coded regions. Participants work on 5,000 synthetic repair tickets, the second-visit model that predicts which tickets need a second visit, the bilingual warranty policy that a small open-weight language model, the warranty assistant, is measured on, and, in the last session, a real published launch claim read against its model card and an independent agent result recomputed from its public per-task logs. All case data are synthetic and generated with a fixed seed.
 

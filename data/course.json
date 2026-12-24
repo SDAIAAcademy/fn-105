@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-22T13:30:02Z",
-    "version": "2027.5.0",
-    "commit": "f3ba994"
+    "at": "2026-12-24T03:02:59Z",
+    "version": "2027.5.1",
+    "commit": "7217cf2"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "fn-105",
     "code": "FN-105",
-    "version": "2027.5.0",
+    "version": "2027.5.1",
     "title": "How Machine Learning and Language Models Work",
     "tagline": "Train, validate and question a model on 5,000 repair tickets, then measure a language model before trusting it",
     "description": "Participants find out how models are made and where they fail by doing the work in small steps. The case is the after-sales service of a fictional home-appliance retailer. They fit a nearest-neighbour rule and a line by hand, then train and validate a classifier that predicts which repair tickets need a second visit, overfit it on purpose, see how leakage inflates a score and tell predictive tasks from generative ones. They then count tokens in Arabic and English, sample from a small open-weight model, test recall across a long warranty document, and check a published model claim against its evidence.",
@@ -26,7 +26,7 @@
       "name": "Foundations",
       "level": ""
     },
-    "audience": "Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.",
+    "audience": "Practitioners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.",
     "prerequisites": [
       "FN-101 Python for Data and AI Work",
       "FN-103 Mathematics for Machine Learning: Vectors, Gradients and Probability",

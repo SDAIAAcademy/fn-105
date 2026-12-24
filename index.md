@@ -1,7 +1,7 @@
 ---
 course: "How Machine Learning and Language Models Work"
 code: "FN-105"
-version: "2027.5.0"
+version: "2027.5.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/fn-105/index.html"
@@ -17,7 +17,7 @@ Train, validate and question a model on 5,000 repair tickets, then measure a lan
 
 Participants find out how models are made and where they fail by doing the work in small steps. The case is the after-sales service of a fictional home-appliance retailer. They fit a nearest-neighbour rule and a line by hand, then train and validate a classifier that predicts which repair tickets need a second visit, overfit it on purpose, see how leakage inflates a score and tell predictive tasks from generative ones. They then count tokens in Arabic and English, sample from a small open-weight model, test recall across a long warranty document, and check a published model claim against its evidence.
 
-**Who it is for:** Beginners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.
+**Who it is for:** Practitioners. Graduates and career changers entering the AI Engineering or Data Science track; computing and data graduates who pass the placement test skip the courses it covers.
 
 **Format:** Intensive: 3 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -187,4 +187,4 @@ A modelling report on a new synthetic dataset (baseline, two models, threshold, 
 
 SDAIA Academy · Data & AI Foundations Track · How Machine Learning and Language Models Work
 
-Course version 2027.5.0 · engine 1.1.2 · built 2026-12-22 · commit f3ba994
+Course version 2027.5.1 · engine 1.1.2 · built 2026-12-24 · commit 7217cf2

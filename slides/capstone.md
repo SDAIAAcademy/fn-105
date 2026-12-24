@@ -1,7 +1,7 @@
 ---
 course: "How Machine Learning and Language Models Work"
 code: "FN-105"
-version: "2027.5.0"
+version: "2027.5.1"
 deck: "capstone"
 day: 4
 language: "en"
